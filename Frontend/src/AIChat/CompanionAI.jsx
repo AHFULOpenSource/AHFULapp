@@ -15,6 +15,7 @@ export function CompanionAI() {
   const gainNodeRef = useRef(null);
   const [responses, setResponses] = useState([]);
   const [isMuted, setIsMuted] = useState(false);
+  const [isCharacterVisible, setIsCharacterVisible] = useState(true);
 
   // Initialize Web Audio API for global muting
   useEffect(() => {
@@ -139,7 +140,18 @@ export function CompanionAI() {
       <header className="ai-chat-header">
         <h1>AI Companion</h1>
       </header>
-      <div className="ai-character-viewer">
+      <div className="ai-character-toggle-row">
+        <button
+          type="button"
+          className="ai-character-toggle-btn"
+          onClick={() => setIsCharacterVisible(prev => !prev)}
+          title={isCharacterVisible ? 'Hide companion' : 'Show companion'}
+          aria-expanded={isCharacterVisible}
+        >
+          {isCharacterVisible ? '▲ Hide Companion' : '▼ Show Companion'}
+        </button>
+      </div>
+      <div className={`ai-character-viewer ${isCharacterVisible ? '' : 'collapsed'}`}>
         <img
           ref={imgRef}
           id="ai-character-image"
@@ -147,9 +159,6 @@ export function CompanionAI() {
           alt="WakuWaku"
         />
       </div>
-      <p ref={statusRef} id="ai-status">
-        Ask me something!
-      </p>
       <div className="ai-response-history" ref={responsesContainerRef}>
         {responses.length === 0 ? (
           <p className="ai-no-responses">No responses yet. Start chatting!</p>
@@ -158,6 +167,7 @@ export function CompanionAI() {
             <div key={response.id} className="ai-response-box">
               <p className="ai-response-text">{response.text}</p>
               <button
+                type="button"
                 className="ai-delete-button"
                 onClick={() => handleDeleteResponse(response.id)}
                 title="Delete this response"
@@ -169,7 +179,11 @@ export function CompanionAI() {
         )}
       </div>
       <footer className="ai-chat-input-area">
+        <span ref={statusRef} id="ai-status" className="ai-status-inline">
+          Ask me something!
+        </span>
         <button
+          type="button"
           className={`ai-mute-button ${isMuted ? 'muted' : ''}`}
           onClick={handleMuteToggle}
           title={isMuted ? 'Unmute AI' : 'Mute AI'}
@@ -181,7 +195,7 @@ export function CompanionAI() {
           id="ai-text-input"
           placeholder="Ask me anything..."
         />
-        <button ref={sendRef} id="ai-send-button">
+        <button type="button" ref={sendRef} id="ai-send-button">
           <svg
             xmlns="https://www.w3.org/2000/svg"
             viewBox="0 0 24 24"

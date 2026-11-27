@@ -1,6 +1,9 @@
 .ai-chat-container {
   width: 100%;
   max-width: 800px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
   background-color: var(--color-surface);
   border-radius: 12px;
   display: flex;
@@ -10,20 +13,49 @@
 }
 
 .ai-chat-header {
+  flex-shrink: 0;
   padding: 1rem;
   background-color: var(--color-primary);
   text-align: center;
   border-bottom: 1px solid var(--color-border);
 }
 
+.ai-character-toggle-row {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.35rem 0.5rem 0;
+}
+
+.ai-character-toggle-btn {
+  font-size: var(--text-xs);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ai-character-toggle-btn:hover {
+  background-color: var(--button-hover);
+  color: var(--text-primary);
+}
+
 .ai-character-viewer {
+  flex-shrink: 0;
   text-align: center;
-  padding: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.ai-character-viewer.collapsed {
+  display: none;
 }
 
 .ai-character-viewer #ai-character-image {
-  width: 600px;
-  height: 600px;
+  width: min(260px, 40vw, 30vh);
+  height: min(260px, 40vw, 30vh);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -41,18 +73,9 @@
   -webkit-text-fill-color: transparent;
 }
 
-#ai-status {
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-}
-
 .ai-response-history {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 1rem;
   display: flex;
@@ -145,15 +168,30 @@
 }
 
 .ai-chat-input-area {
+  flex-shrink: 0;
+  box-sizing: border-box;
   display: flex;
-  padding: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0.75rem 1rem 1rem;
   border-top: 1px solid var(--color-border);
   background-color: var(--color-primary);
   gap: 0.5rem;
 }
 
+.ai-status-inline {
+  flex: 0 0 100%;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  padding: 0 0.25rem 0.15rem;
+  text-align: left;
+}
+
 #ai-text-input {
-  flex-grow: 1;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
   background-color: var(--input-bg);
   color: var(--text-primary);
   border: 1px solid var(--color-border);
@@ -223,7 +261,7 @@
 }
 
 #ai-send-button:hover {
-  color: var(--secondary-accent);
+  color: var(--accent-blue-dark);
 }
 
 #ai-send-button svg {
@@ -231,14 +269,22 @@
   height: 24px;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
+/* Tablet Responsiveness */
+@media (max-width: 1024px) {
   .ai-chat-container {
     max-width: 100%;
     border-radius: 0;
     box-shadow: none;
   }
 
+  .ai-character-viewer #ai-character-image {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
   .ai-chat-header {
     padding: 0.75rem;
   }
@@ -248,18 +294,12 @@
   }
 
   .ai-character-viewer {
-    padding: 0.75rem;
-    flex-shrink: 0;
+    padding: 0.5rem;
   }
 
   .ai-character-viewer #ai-character-image {
-    width: 250px;
-    height: 250px;
-  }
-
-  #ai-status {
-    padding: 1rem;
-    font-size: 0.85rem;
+    width: 130px;
+    height: 130px;
   }
 
   .ai-response-history {
@@ -282,8 +322,14 @@
   }
 
   .ai-chat-input-area {
-    padding: 0.75rem;
-    gap: 0.3rem;
+    padding: 0.65rem 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .ai-mute-button {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
   }
 
   #ai-text-input {
@@ -304,8 +350,8 @@
 
 @media (max-width: 480px) {
   .ai-character-viewer #ai-character-image {
-    width: 180px;
-    height: 180px;
+    width: 96px;
+    height: 96px;
   }
 
   .ai-chat-header h1 {
@@ -316,19 +362,25 @@
     padding: 0.5rem;
   }
 
-  #ai-status {
-    padding: 0.75rem;
-    font-size: 0.8rem;
-  }
-
   .ai-chat-input-area {
     padding: 0.5rem;
-    gap: 0.2rem;
+    gap: 0.25rem;
+  }
+
+  .ai-status-inline {
+    font-size: 0.72rem;
+  }
+
+  .ai-mute-button {
+    width: 40px;
+    height: 40px;
+    padding: 0.4rem;
+    font-size: 1.1rem;
   }
 
   #ai-text-input {
     height: 40px;
-    padding: 0.5rem;
+    padding: 0.45rem 0.6rem;
     font-size: 0.85rem;
   }
 

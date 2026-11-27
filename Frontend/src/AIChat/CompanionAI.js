@@ -120,7 +120,7 @@ export function initCompanionAI({ textInput, sendButton, characterImage, voiceSe
         if (!message) return;
 
         textInput.value = '';
-        textInput.style.height = '50px';
+        textInput.style.height = '';
         if (status) status.textContent = "Thinking...";
 
         try {

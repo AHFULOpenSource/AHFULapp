@@ -45,7 +45,6 @@ export function Layout() {
             <Header onMenuToggle={toggleNav} isMenuOpen={isNavOpen} onNavClick={closeNav} />
             <Navbar isOpen={isNavOpen} onNavClick={closeNav} />
             <div className="page-content">
-                <CalendarButton />
                 <Outlet />
                 {tutorialActive && currentStepData && (
                     <TutorialOverlay
