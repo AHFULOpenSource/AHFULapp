@@ -39,7 +39,7 @@ export const pullUserFood = createAsyncThunk(
         carbs: e.carbs,
         protein: e.protein,
         fat: e.fat,
-        fdcID: e.fdcId,
+        fdcId: e.fdcId,
         servingSize: e.servingSize ?? 0,
         servingUnit: e.servingUnit ?? "",
         favorite: e.favorite ?? false,
@@ -63,7 +63,7 @@ const pullUserFoodSlice = createSlice({
     addFood: (state, action) => {
       state.food.push(action.payload);
     },
-    updateSliceFood: (state, action) => {
+    updateFood: (state, action) => {
       const index = state.food.findIndex((f) => f._id === action.payload._id);
       if (index !== -1) {
         state.food[index] = action.payload;
