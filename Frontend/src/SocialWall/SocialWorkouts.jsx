@@ -110,7 +110,7 @@ export function SocialWorkouts() {
       setGymLoading(true);
       setGymError(null);
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULgyms/${gymId}` , {
+        const res = await fetch(`https://api.ahful.app/api/AHFULgyms/${gymId}` , {
           method: "GET",
           credentials: "include",
         });
@@ -159,7 +159,7 @@ export function SocialWorkouts() {
       setPersonalExLoading(true);
       setPersonalExError(null);
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULpersonalEx/workout/${workoutId}`, {
+        const res = await fetch(`https://api.ahful.app/api/AHFULpersonalEx/workout/${workoutId}`, {
           method: "GET",
           credentials: "include",
         });

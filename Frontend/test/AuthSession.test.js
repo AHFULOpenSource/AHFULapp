@@ -98,23 +98,23 @@ test("AuthSlice state transitions and resetAppSession", async (t) => {
 test("SessionManager URL scoping, response inspection, interceptor, and extension", async (t) => {
   await t.test("isProtectedApiRequest only matches non-auth backend API routes", () => {
     assert.strictEqual(
-      isProtectedApiRequest("http://localhost:5000/api/AHFULworkouts/userid"),
+      isProtectedApiRequest("https://api.ahful.app/api/AHFULworkouts/userid"),
       true
     );
     assert.strictEqual(
-      isProtectedApiRequest("http://localhost:5000/api/AHFULsocial/conversations"),
+      isProtectedApiRequest("https://api.ahful.app/api/AHFULsocial/conversations"),
       true
     );
     assert.strictEqual(
-      isProtectedApiRequest("http://localhost:5000/api/AHFULauth/whoami"),
+      isProtectedApiRequest("https://api.ahful.app/api/AHFULauth/whoami"),
       false
     );
     assert.strictEqual(
-      isProtectedApiRequest("http://localhost:5000/api/AHFULauth/firebase-login"),
+      isProtectedApiRequest("https://api.ahful.app/api/AHFULauth/firebase-login"),
       false
     );
     assert.strictEqual(
-      isProtectedApiRequest("http://localhost:5000/api/AHFULauth/logout"),
+      isProtectedApiRequest("https://api.ahful.app/api/AHFULauth/logout"),
       false
     );
     assert.strictEqual(isProtectedApiRequest("https://example.com/api/test"), false);
@@ -187,8 +187,8 @@ test("SessionManager URL scoping, response inspection, interceptor, and extensio
     manager.installFetchInterceptor(fakeTarget);
 
     await Promise.all([
-      fakeTarget.fetch("http://localhost:5000/api/AHFULworkouts/userid"),
-      fakeTarget.fetch("http://localhost:5000/api/AHFULfoods/userid"),
+      fakeTarget.fetch("https://api.ahful.app/api/AHFULworkouts/userid"),
+      fakeTarget.fetch("https://api.ahful.app/api/AHFULfoods/userid"),
     ]);
 
     assert.strictEqual(testStore.getState().auth.status, "unauthenticated");
@@ -208,7 +208,7 @@ test("SessionManager URL scoping, response inspection, interceptor, and extensio
       signOutHandler: async () => {},
       getFreshIdToken: async () => "new-id-token",
       fetchImpl: async (url, init) => {
-        assert.strictEqual(url, "http://localhost:5000/api/AHFULauth/firebase-login");
+        assert.strictEqual(url, "https://api.ahful.app/api/AHFULauth/firebase-login");
         assert.strictEqual(JSON.parse(init.body).token, "new-id-token");
         return new Response(
           JSON.stringify({

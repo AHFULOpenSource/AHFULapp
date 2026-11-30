@@ -1,6 +1,6 @@
 import { resetAppSession, setAuthenticated, setUnverified } from "./AuthSlice.js";
 
-export const API_BASE_URL = "http://localhost:5000/api";
+export const API_BASE_URL = "https://api.ahful.app/api";
 export const SESSION_WARNING_LEAD_SECONDS = 300; // 5 minutes before expiry
 
 const EXCLUDED_AUTH_PATHS = [

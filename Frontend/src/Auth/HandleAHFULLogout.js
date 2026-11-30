@@ -12,7 +12,7 @@ import { resetAppSession } from "./AuthSlice.js";
  * 4. Signs out the user from Firebase authentication.
  */
 export async function HandleAHFULSignOut({ sessionNotice = null } = {}) {
-  const backendPOSTURL = `http://localhost:5000/api/AHFULauth/logout`;
+  const backendPOSTURL = `https://api.ahful.app/api/AHFULauth/logout`;
 
   // Synchronously clear UI session & cached user slices first
   store.dispatch(clearSocialWall());

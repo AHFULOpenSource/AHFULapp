@@ -22,7 +22,7 @@ export async function WhoAmI(dispatch, { currentUser } = {}) {
 
   try {
     const backendVerificationResponse = await fetch(
-      "http://localhost:5000/api/AHFULauth/whoami",
+      "https://api.ahful.app/api/AHFULauth/whoami",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
