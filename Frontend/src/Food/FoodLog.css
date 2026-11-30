@@ -716,3 +716,81 @@
     background: rgba(59, 130, 246, 0.2);
     color: var(--accent-blue);
 }
+
+/* ── Macro Input Row (Add / Edit form) ───────────────────────────────────── */
+.macros-group > label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.macro-optional {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-left: 0.25rem;
+}
+
+.macros-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.macro-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.macro-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ── Macro Totals Row (Summary panel) ────────────────────────────────────── */
+.macro-totals-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.macro-total-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.macro-total-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.macro-total-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Stack macro rows on small screens */
+@media (max-width: 480px) {
+    .macros-row {
+        grid-template-columns: 1fr;
+    }
+
+    .macro-totals-row {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}

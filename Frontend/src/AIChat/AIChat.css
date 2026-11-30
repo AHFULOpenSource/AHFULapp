@@ -1,21 +1,18 @@
 .ai-chat-page {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
+    align-items: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(100vh - 7vh);
+    height: calc(100dvh - 7vh);
+    overflow: hidden;
     padding: 1rem;
-    background-color: var(--background-color);
+    background-color: var(--color-bg);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .ai-chat-page {
         padding: 0;
-    }
-}
-
-@media (max-width: 480px) {
-    .ai-chat-page {
-        padding: 0;
-        align-items: stretch;
     }
 }

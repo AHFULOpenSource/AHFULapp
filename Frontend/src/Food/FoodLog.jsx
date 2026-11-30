@@ -4,7 +4,6 @@
 import React, {useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import "./FoodLog.css";
-import "../siteStyles.css";
 import DateNavigation from "../Calendar/DateNavigation";
 import { selectSelectedDateOrToday } from "../Calendar/CalendarSlicer";
 import { toLocalDateString } from "../Calendar/UseCalendar";
@@ -55,6 +54,9 @@ export function FoodLog() {
     const [errors, setErrors] = useState("");
     const [timePeriod, setTimePeriod] = useState("daily");
     const [searchTerm, setSearchTerm] = useState("");
+    const [macroCarbs, setMacroCarbs] = useState("");
+    const [macroFat, setMacroFat] = useState("");
+    const [macroProtein, setMacroProtein] = useState("");
     const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
     // USDA Food Search States
@@ -111,6 +113,9 @@ export function FoodLog() {
             setCalories("");
         }
         setSelectedUSDAFood(food);
+        setMacroCarbs(food.carbs != null ? String(food.carbs) : "");
+        setMacroFat(food.fat != null ? String(food.fat) : "");
+        setMacroProtein(food.protein != null ? String(food.protein) : "");
         setServings("1");
         setUsda_searchInput("");
         setUsda_searchResults([]);
@@ -173,6 +178,20 @@ export function FoodLog() {
             return;
         }
 
+        // Validate macros — must be non-negative if provided
+        if (macroCarbs !== "" && parseFloat(macroCarbs) < 0) {
+            setErrors("Carbs cannot be negative");
+            return;
+        }
+        if (macroFat !== "" && parseFloat(macroFat) < 0) {
+            setErrors("Fat cannot be negative");
+            return;
+        }
+        if (macroProtein !== "" && parseFloat(macroProtein) < 0) {
+            setErrors("Protein cannot be negative");
+            return;
+        }
+
         // If editing, call update instead
         if (editingId) {
             await saveEdit();
@@ -185,9 +204,9 @@ export function FoodLog() {
                 calories: parseInt(calories),
                 servings: parseInt(servings),
                 type: mealType,
-                carbs: selectedUSDAFood?.carbs ?? null,
-                fat: selectedUSDAFood?.fat ?? null,
-                protein: selectedUSDAFood?.protein ?? null,
+                carbs: macroCarbs !== "" ? parseFloat(macroCarbs) : null,
+                fat: macroFat !== "" ? parseFloat(macroFat) : null,
+                protein: macroProtein !== "" ? parseFloat(macroProtein) : null,
                 fdcId: selectedUSDAFood?.fdcId ?? null,
                 servingSize: selectedUSDAFood?.servingSize ?? null,
                 servingUnit: selectedUSDAFood?.servingUnit ?? null,
@@ -218,6 +237,10 @@ export function FoodLog() {
         setCalories("");
         setServings("1");
         setMealType("Lunch");
+        setMacroCarbs("");
+        setMacroFat("");
+        setMacroProtein("");
+        setSelectedUSDAFood(null);
     };
 
     const removeFood = async (id) => {
@@ -245,6 +268,9 @@ export function FoodLog() {
         setCalories(String(food.calories));
         setServings(String(food.servings));
         setMealType(food.mealType);
+        setMacroCarbs(food.carbs != null ? String(food.carbs) : "");
+        setMacroFat(food.fat != null ? String(food.fat) : "");
+        setMacroProtein(food.protein != null ? String(food.protein) : "");
     };
 
     const cancelEdit = () => {
@@ -254,6 +280,10 @@ export function FoodLog() {
         setCalories("");
         setServings("1");
         setMealType("Lunch");
+        setMacroCarbs("");
+        setMacroFat("");
+        setMacroProtein("");
+        setSelectedUSDAFood(null);
     };
 
     const saveEdit = async () => {
@@ -262,9 +292,9 @@ export function FoodLog() {
             calories: parseInt(calories),
             servings: parseInt(servings),
             type: mealType,
-            carbs: editFood?.carbs ?? null,
-            fat: editFood?.fat ?? null,
-            protein: editFood?.protein ?? null,
+            carbs: macroCarbs !== "" ? parseFloat(macroCarbs) : null,
+            fat: macroFat !== "" ? parseFloat(macroFat) : null,
+            protein: macroProtein !== "" ? parseFloat(macroProtein) : null,
             fdcId: editFood?.fdcId ?? null,
             servingSize: editFood?.servingSize ?? null,
             servingUnit: editFood?.servingUnit ?? null,
@@ -282,6 +312,12 @@ export function FoodLog() {
     };
 
     const periodTotalCalories = filteredFoods.reduce((sum, food) => sum + food.totalCalories, 0);
+
+    // Sum macros — only count foods that actually have the field (non-null)
+    const periodTotalCarbs = filteredFoods.reduce((sum, food) => sum + (food.carbs != null ? food.carbs * food.servings : 0), 0);
+    const periodTotalFat = filteredFoods.reduce((sum, food) => sum + (food.fat != null ? food.fat * food.servings : 0), 0);
+    const periodTotalProtein = filteredFoods.reduce((sum, food) => sum + (food.protein != null ? food.protein * food.servings : 0), 0);
+    const hasMacroData = filteredFoods.some((food) => food.carbs != null || food.fat != null || food.protein != null);
 
 
 
@@ -399,6 +435,48 @@ export function FoodLog() {
                                 onChange={(e) => setServings(e.target.value)}
                             />
                         </div>
+                        {/* Macro Nutrients (optional) */}
+                        <div className="form-group macros-group">
+                            <label>Macros per Serving <span className="macro-optional">(optional)</span></label>
+                            <div className="macros-row">
+                                <div className="macro-input-wrapper">
+                                    <label htmlFor="macroCarbs" className="macro-label">Carbs (g)</label>
+                                    <input
+                                        id="macroCarbs"
+                                        type="number"
+                                        min="0"
+                                        step="0.1"
+                                        placeholder="0"
+                                        value={macroCarbs}
+                                        onChange={(e) => setMacroCarbs(e.target.value)}
+                                    />
+                                </div>
+                                <div className="macro-input-wrapper">
+                                    <label htmlFor="macroFat" className="macro-label">Fat (g)</label>
+                                    <input
+                                        id="macroFat"
+                                        type="number"
+                                        min="0"
+                                        step="0.1"
+                                        placeholder="0"
+                                        value={macroFat}
+                                        onChange={(e) => setMacroFat(e.target.value)}
+                                    />
+                                </div>
+                                <div className="macro-input-wrapper">
+                                    <label htmlFor="macroProtein" className="macro-label">Protein (g)</label>
+                                    <input
+                                        id="macroProtein"
+                                        type="number"
+                                        min="0"
+                                        step="0.1"
+                                        placeholder="0"
+                                        value={macroProtein}
+                                        onChange={(e) => setMacroProtein(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+                        </div>
                         {errors && <div className="error-message">{errors}</div>}
                         <div className="form-group">
                             <label htmlFor="mealType">Meal Category</label>
@@ -477,6 +555,23 @@ export function FoodLog() {
                         </span>
                       </div>
                     </div>
+
+                    {hasMacroData && (
+                        <div className="macro-totals-row">
+                            <div className="macro-total-item">
+                                <span className="macro-total-label">Carbs</span>
+                                <span className="macro-total-value">{Math.round(periodTotalCarbs)}g</span>
+                            </div>
+                            <div className="macro-total-item">
+                                <span className="macro-total-label">Fat</span>
+                                <span className="macro-total-value">{Math.round(periodTotalFat)}g</span>
+                            </div>
+                            <div className="macro-total-item">
+                                <span className="macro-total-label">Protein</span>
+                                <span className="macro-total-value">{Math.round(periodTotalProtein)}g</span>
+                            </div>
+                        </div>
+                    )}
 
                     </div>
                     <div className="food-count">
