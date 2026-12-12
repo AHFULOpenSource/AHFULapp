@@ -101,6 +101,10 @@ Place a `.env` file in the root of `Backend/` with all required keys. Ask your t
 - `SECRET_KEY` -- Flask secret key
 - Firebase credentials
 
+Optional production URL override (defaults to `localhost` for local development):
+
+- `CORS_ORIGINS` -- Comma-separated allowed CORS origins (defaults to `http://localhost:5173,http://localhost:5000`)
+
 ### Troubleshooting
 
 - **Python not found**: If `python3`/`python` is missing, download Python 3.13+ from https://www.python.org/downloads/

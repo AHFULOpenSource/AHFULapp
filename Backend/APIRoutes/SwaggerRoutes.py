@@ -461,86 +461,10 @@ swaggerConfig = {
  }
 },
 
-"/AHFULverify/verify/email/user_id/": {
-  "post": {
-    "summary": "Verify user email by id (User or Dev/Admin)",
-    "description": "Starts email verification process for email on user obj",
-    "tags": ["Verify"],
-    "security":[{"userIdHeader":[]},{"bearerAuth":[]}],
-    "requestBody": {
-      "required": True,
-      "content": {
-        "application/json": {
-          "schema": {
-            "type": "object",
-            "properties": {
-              "user_id": {
-                "type": "string",
-                "example": "69af32adf43f4d34477c849d"
-              }
-            },
-            "required": ["user_id"]
-          }
-        }
-      }
-    },
-    "responses": {
-      "200": {
-        "description": "Email successfully verified or already verified",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "message": {
-                  "type": "string",
-                  "example": "Email successfully verified"
-                }
-              }
-            }
-          }
-        }
-      },
-      "400": {
-        "description": "Invalid request or email not verifiable",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "error": {
-                  "type": "string",
-                  "example": "user_id is required"
-                }
-              }
-            }
-          }
-        }
-      },
-      "404": {
-        "description": "User not found",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "error": {
-                  "type": "string",
-                  "example": "User not found"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-},
-
 "/AHFULverify/verify/phone/user_id/": {
   "post": {
-    "summary": "Verify user phone number by id (User or Dev/Admin)",
-    "description": "Starts email verification process for email on user obj",
+    "summary": "Verify user phone number by id (TODO - Not Implemented)",
+    "description": "Placeholder for future Firebase Phone Auth verification once phone numbers are collected.",
     "tags": ["Verify"],
     "security":[{"userIdHeader":[]},{"bearerAuth":[]}],
     "requestBody": {
@@ -561,16 +485,16 @@ swaggerConfig = {
       }
     },
     "responses": {
-      "200": {
-        "description": "Phone number verified successfully or already verified",
+      "501": {
+        "description": "Phone verification is not enabled yet (planned for Firebase Phone Auth)",
         "content": {
           "application/json": {
             "schema": {
               "type": "object",
               "properties": {
-                "message": {
+                "error": {
                   "type": "string",
-                  "example": "Phone number verified successfully"
+                  "example": "Phone verification is not enabled yet; planned for Firebase Phone Auth."
                 }
               }
             }
@@ -578,7 +502,7 @@ swaggerConfig = {
         }
       },
       "400": {
-        "description": "Invalid request or verification failed",
+        "description": "Invalid request",
         "content": {
           "application/json": {
             "schema": {
@@ -586,23 +510,7 @@ swaggerConfig = {
               "properties": {
                 "error": {
                   "type": "string",
-                  "example": "user_id is required"
-                }
-              }
-            }
-          }
-        }
-      },
-      "404": {
-        "description": "User not found",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "error": {
-                  "type": "string",
-                  "example": "User not found"
+                  "example": "No data provided"
                 }
               }
             }
@@ -616,7 +524,7 @@ swaggerConfig = {
 "/AHFULverify/deverify/user_id/": {
   "post": {
     "summary": "Disable user verification by user id (Admin)",
-    "description": "Disables a user's email or phone verification status.",
+    "description": "Admin-only endpoint that disables a user's email or phone verification status in MongoDB and syncs email_verified=False to Firebase Auth.",
     "tags": ["Verify"],
     "security":[{"userIdHeader":[]},{"bearerAuth":[]}],
     "requestBody": {
@@ -712,47 +620,10 @@ swaggerConfig = {
   }
 },
 
-"/AHFULverify/verify/email/{token_id}/{token}": {
-  "get": {
-    "summary": "Confirm email verification token (Public)",
-    "description": "Validates an email verification token, enables email verification, deletes the token, and redirects to the frontend result page.",
-    "tags": ["Verify"],
-    "parameters": [
-      {
-        "name": "token_id",
-        "in": "path",
-        "required": True,
-        "schema": { "type": "string" },
-        "description": "Verification token ObjectId"
-      },
-      {
-        "name": "token",
-        "in": "path",
-        "required": True,
-        "schema": { "type": "string" },
-        "description": "Verification token value"
-      }
-    ],
-    "responses": {
-      "302": {
-        "description": "Redirect to email verification frontend",
-        "headers": {
-          "Location": {
-            "schema": {
-              "type": "string",
-              "example": "http://localhost:5173/EmailVerification?status=success"
-            }
-          }
-        }
-      }
-    }
-  }
-},
-
 "/AHFULverify/verify/phone/{token_id}/{token}": {
   "get": {
-    "summary": "Confirm phone verification token (Public)",
-    "description": "Validates a phone verification token, enables phone verification, deletes the token, and redirects to the frontend result page.",
+    "summary": "Confirm phone verification token (TODO - Not Implemented)",
+    "description": "Placeholder endpoint for future Firebase Phone Auth verification.",
     "tags": ["Verify"],
     "parameters": [
       {
@@ -769,16 +640,8 @@ swaggerConfig = {
       }
     ],
     "responses": {
-      "302": {
-        "description": "Redirect to phone verification frontend",
-        "headers": {
-          "Location": {
-            "schema": {
-              "type": "string",
-              "example": "http://localhost:5173/PhoneVerification?status=success"
-            }
-          }
-        }
+      "501": {
+        "description": "Phone verification is not enabled yet (planned for Firebase Phone Auth)"
       }
     }
   }
@@ -3233,71 +3096,6 @@ swaggerConfig = {
       }
     },
     
-    "/AHFULverify/email_flow/{user_id}": {
-      "get": {
-        "summary": "Trigger email verification flow (Admin)",
-        "description": "Initiates or verifies the email verification flow for a specified user. Requires admin authentication.",
-        "tags": ["Verify"],
-        "security":[{"userIdHeader":[]},{"bearerAuth":[]}],
-        "parameters": [
-          {
-            "name": "user_id",
-            "in": "path",
-            "required": True,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Target user ID whose email verification flow is being triggered"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Email verification triggered successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "description": "Verification service response"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized or insufficient permissions",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string",
-                      "example": "Missing or invalid Authorization header"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "User not found or verification failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string",
-                      "example": "User not found"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
     "/AHFULtasks/": {
       "get": {
         "summary": "Get all tasks (Dev/Admin)",

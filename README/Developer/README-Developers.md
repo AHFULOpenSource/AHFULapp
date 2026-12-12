@@ -1,7 +1,7 @@
 ## Architecture
 
-- Frontend: Node.js, React, & Vite (see [Frontend Setup](Frontend/FrontendSetup.md))
-- Backend: Python Flask API Blueprints (see [Backend Setup](Backend/BackendSetup.md))
+- Frontend: Node.js, React, & Vite hosted on Firebase Hosting (see [Frontend Setup](Frontend/FrontendSetup.md) and [Hosting & CI/CD Guide](Frontend/FirebaseHostingAndDeploy.md))
+- Backend: Python Flask API Blueprints hosted on a GCP VM (see [Backend Setup](Backend/BackendSetup.md))
 - Database: Externally Hosted MongoDB via PyMongo Python Library
 - Notification Service Workers: Hosted GCP Project with Firebase Integration
 - AI Chatbot: Hosted GCP Project with Vertex AI Integration (Received Credits for Student GenAI App Builder Integration)
@@ -10,6 +10,7 @@
 
 - [Frontend Setup](Frontend/FrontendSetup.md) -- Installing dependencies, running the dev server, testing, CSS conventions
 - [Frontend File Structure](Frontend/FileStructure.md) -- Directory layout and component organization
+- [Firebase Hosting & Production CI/CD](Frontend/FirebaseHostingAndDeploy.md) -- Local-first dev flow, `main` → `Production` releases, Workload Identity Federation, and ad-hoc preview channels
 - [Backend Setup](Backend/BackendSetup.md) -- Virtual environment, Flask setup, environment variables
 - [Backend File Structure](Backend/FileStructure.md) -- Backend directory layout
 - [Backend Testing](Backend/Testing.md) -- Running tests and CI notes
@@ -52,18 +53,19 @@ We host documentation for backend routes with Swagger. See more at: https://www.
 6. Open a pull request with a clear description of what changed and why
 7. PRs to main require review from a Team Owner before they can be merged
 
-### Automated
+### Automated Release (`main` → `Production`)
 
-8. Closed PRs to main will generate PRs to Production in prod-staging
-9. PRs to Prod Require Team Owners to sign off on the Bot's Updates
-10. Approved PRs to Prod Staging will be automatically bundled and pushed to Production
-11. Wait for updates to cook for 3 minutes
-12. Visit https://www.ahful.app
+8. PRs into `main` run `.github/workflows/ci-checks.yml` (Frontend tests/build/`npm audit` and Backend compile/`pip-audit`).
+9. When ready to release, open a Pull Request from `main` → `Production` and request maintainer review.
+10. Merging into `Production` triggers `.github/workflows/deploy-production.yml`:
+    - `Frontend/**` changes build and deploy to Firebase Hosting (`live`) via Workload Identity Federation.
+    - `Backend/**` changes pull `Production` on the GCP VM, update Python dependencies, and restart the service.
+11. Visit https://www.ahful.app (or https://ahful.app, which redirects to `www`).
 
 ## Troubleshooting
 
 - If the backend fails to connect to the database, verify your `.env` is updated with the current SECRETS
-- If the frontend fails to connect to Firebase Authentication or Messaging, verify `Frontend/.env` is updated with the current SECRETS
+- If the frontend fails to connect to Firebase Authentication or Messaging, verify the public Firebase config in `Frontend/src/firebase.js` (and `Frontend/public/firebase-messaging-sw.js`) matches the Firebase Console project settings
 - If the frontend fails to compile, remove `node_modules/` and run `npm install` again. Ensure your Node version matches the one required by `Frontend/package.json`.
 
 ## External APIs

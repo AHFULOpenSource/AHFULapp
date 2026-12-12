@@ -40,13 +40,13 @@
   - Open your browser to the URL shown in the terminal (typically `http://localhost:5173`)
   - Press `Ctrl+C` in the terminal to stop the server
 
-### Build for Production
+### Build for Production & Deployment
 
 ```bash
 npm run build
 ```
 
-Output will be in the `dist/` folder.
+Output will be in the `dist/` folder. Local development stays 100% local (`http://localhost:5173` ↔ `http://localhost:5000`); production deploys and ad-hoc Firebase Hosting preview channels are documented in [Firebase Hosting & Production CI/CD](FirebaseHostingAndDeploy.md).
 
 ### Images & Static Assets (`images/` vs. `public/`)
 
@@ -84,15 +84,9 @@ Current ES Lint Setup:
 
 ### Environment Variables
 
-Create a `.env` file in `Frontend/` with the Firebase configuration keys used by `Frontend/src/firebase.js` (ask your team for the project values — never commit `.env`):
+Optional `Frontend/.env` variable:
 
-- `VITE_FIREBASE_API_KEY`
-- `VITE_FIREBASE_AUTH_DOMAIN`
-- `VITE_FIREBASE_PROJECT_ID`
-- `VITE_FIREBASE_STORAGE_BUCKET`
-- `VITE_FIREBASE_SENDER_ID`
-- `VITE_FIREBASE_APP_ID`
-- `VITE_FIREBASE_MEASUREMENT_ID`
+- `VITE_API_BASE_URL` *(optional locally; defaults to `http://localhost:5000/api` via `Frontend/src/ApiConfig.js`, and set to `https://api.ahful.app/api` during Production CI builds)*
 
 ### CSS & Styling Structure
 

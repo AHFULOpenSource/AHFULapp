@@ -521,3 +521,117 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Email Verification & Post-Signup Gate */
+.not-verified-page,
+.email-verification-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.verification-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: var(--border-thin);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.verification-card h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+}
+
+.verification-eyebrow {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--button-bg);
+  color: var(--text-secondary);
+  border: var(--border-thin);
+}
+
+.verification-subtitle {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.verification-email-pill {
+  align-self: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--button-bg);
+  border: var(--border-thin);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.verification-status {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.verification-status.success {
+  background: var(--success-bg);
+  border: 1px solid var(--accent-green, #2e7d32);
+  color: var(--text-primary);
+}
+
+.verification-status.info {
+  background: var(--warning-bg);
+  border: 1px solid var(--accent-yellow);
+  color: var(--text-primary);
+}
+
+.verification-status.error {
+  background: var(--error-bg);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red-dark);
+}
+
+.dark .verification-status.error {
+  color: var(--text-primary);
+}
+
+.verification-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.verification-signout-link {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.verification-signout-link:hover {
+  color: var(--text-primary);
+}
