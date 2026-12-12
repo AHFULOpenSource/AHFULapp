@@ -48,6 +48,7 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
 
   const reduxWorkouts = useSelector((state) => state.pullWorkout?.workouts);
   const reduxLoading = useSelector((state) => state.pullWorkout?.loading);
+  const reduxHasFetched = useSelector((state) => state.pullWorkout?.hasFetched);
   const userId = useSelector((state) => state.setting?.user_id);
 
   // Use props if provided, otherwise Redux store
@@ -57,12 +58,12 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
     return [];
   }, [propWorkouts, reduxWorkouts]);
 
-  // If Redux has no workouts yet, dispatch pullWorkouts()
+  // Fetch workouts once per session when Redux hasn't attempted a fetch yet
   useEffect(() => {
-    if (!propWorkouts && (!reduxWorkouts || reduxWorkouts.length === 0)) {
+    if (!propWorkouts && userId && !reduxHasFetched && !reduxLoading) {
       dispatch(pullWorkouts());
     }
-  }, [dispatch, propWorkouts, reduxWorkouts]);
+  }, [dispatch, propWorkouts, userId, reduxHasFetched, reduxLoading]);
 
   // Fallback direct fetch if requested
   const handleRetry = useCallback(async () => {

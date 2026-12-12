@@ -84,5 +84,6 @@ export const { addWorkout, updateWorkout } = pullWorkoutSlice.actions;
 export const selectWorkouts = (state) => state.pullWorkout.workouts;
 export const selectWorkoutsLoading = (state) => state.pullWorkout.loading;
 export const selectWorkoutsError = (state) => state.pullWorkout.error;
+export const selectWorkoutsHasFetched = (state) => state.pullWorkout.hasFetched;
 
 export default pullWorkoutSlice.reducer;

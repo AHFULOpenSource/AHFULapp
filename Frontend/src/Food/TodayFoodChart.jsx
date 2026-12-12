@@ -13,13 +13,14 @@ export function TodayFoodChart() {
 
   const cachedFoods = useSelector((state) => state.pullUserFood?.food || []);
   const foodLoading = useSelector((state) => state.pullUserFood?.loading);
+  const foodHasFetched = useSelector((state) => state.pullUserFood?.hasFetched);
   const userId = useSelector((state) => state.setting?.user_id);
 
   useEffect(() => {
-    if (cachedFoods.length === 0) {
+    if (userId && !foodHasFetched && !foodLoading) {
       dispatch(pullUserFood());
     }
-  }, [dispatch, cachedFoods.length]);
+  }, [dispatch, userId, foodHasFetched, foodLoading]);
 
   useEffect(() => {
     const today = new Date();

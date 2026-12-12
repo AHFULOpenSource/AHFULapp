@@ -99,6 +99,7 @@ export const { addFood, updateFood, removeFood } = pullUserFoodSlice.actions;
 export const selectFood = (state) => state.pullUserFood.food;
 export const selectFoodLoading = (state) => state.pullUserFood.loading;
 export const selectFoodError = (state) => state.pullUserFood.error;
+export const selectFoodHasFetched = (state) => state.pullUserFood.hasFetched;
 
 // Derived/normalized selector — computes display-ready fields (including Date
 // objects) on read, so the Redux store itself only ever holds serializable data.
