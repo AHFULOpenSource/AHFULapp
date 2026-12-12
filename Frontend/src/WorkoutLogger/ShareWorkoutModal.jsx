@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { getFriendsForCurrentUser } from "../SocialWall/socialApi.js";
 import { auth } from "../firebase.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function ShareWorkoutModal({ workout, onClose }) {
   const [email, setEmail] = useState("");
@@ -59,7 +60,7 @@ export function ShareWorkoutModal({ workout, onClose }) {
     setStatus({ type: "", message: "" });
 
     try {
-      const res = await fetch("http://localhost:5000/api/AHFULsocial/shared-workouts", {
+      const res = await fetch(`${API_BASE_URL}/AHFULsocial/shared-workouts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

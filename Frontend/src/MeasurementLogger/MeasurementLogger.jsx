@@ -4,8 +4,9 @@ import { useSelector } from "react-redux";
 import "./MeasurementLogger.css";
 import "../siteStyles.css";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { API_BASE_URL } from "../ApiConfig.js";
 
-const API_BASE = "http://localhost:5000/api/AHFULmeasurements";
+const API_BASE = `${API_BASE_URL}/AHFULmeasurements`;
 
 export function MeasurementLogger() {
     const [measurements, setMeasurements] = useState([]);

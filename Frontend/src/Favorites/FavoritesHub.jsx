@@ -7,6 +7,7 @@ import { getWorkoutFavorites} from "./QueryFunctions-Favorties.js";
 import { toggleTaskFavorite, getTaskFavorites } from "../Tasks/QueryFunctions-Tasks";
 import { getFoodFavorites, toggleFoodFavorite, createFood } from "../Food/QueryFunctions-Food";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function FavoritesHub() {
   const { user, loading: authLoading } = GetFirebaseUser();
@@ -134,7 +135,7 @@ export function FavoritesHub() {
 
     try {
       const now = Math.floor(Date.now() / 1000);
-      const res = await fetch(`http://localhost:5000/api/AHFULworkouts/create`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULworkouts/create`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -168,7 +169,7 @@ export function FavoritesHub() {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULtasks/create/${userId}`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULtasks/create/${userId}`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

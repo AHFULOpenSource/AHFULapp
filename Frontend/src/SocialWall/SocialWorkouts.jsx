@@ -6,6 +6,7 @@ import "../siteStyles.css";
 import "./SocialWall.css";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
 import * as socialApi from "./socialApi.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 import { PublicWallTab } from "./PublicWallTab.jsx";
 import { PrivateMessagesTab } from "./PrivateMessagesTab.jsx";
 import {
@@ -110,7 +111,7 @@ export function SocialWorkouts() {
       setGymLoading(true);
       setGymError(null);
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULgyms/${gymId}` , {
+        const res = await fetch(`${API_BASE_URL}/AHFULgyms/${gymId}` , {
           method: "GET",
           credentials: "include",
         });
@@ -159,7 +160,7 @@ export function SocialWorkouts() {
       setPersonalExLoading(true);
       setPersonalExError(null);
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULpersonalEx/workout/${workoutId}`, {
+        const res = await fetch(`${API_BASE_URL}/AHFULpersonalEx/workout/${workoutId}`, {
           method: "GET",
           credentials: "include",
         });

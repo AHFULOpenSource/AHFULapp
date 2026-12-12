@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { selectPersonalExercises } from "../HistoryPRs/PullPersonalExerciseSlice.js";
 import {pullTemplates, selectTemplates} from "./PullTemplateSlice.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 
 export function Templates() {
@@ -61,7 +62,7 @@ export function Templates() {
       for (const id of missingIds) {
         try {
           const response = await fetch(
-            `http://localhost:5000/api/AHFULexercises/id/${id}`,
+            `${API_BASE_URL}/AHFULexercises/id/${id}`,
             { credentials: "include" }
           );
           if (!response.ok) {

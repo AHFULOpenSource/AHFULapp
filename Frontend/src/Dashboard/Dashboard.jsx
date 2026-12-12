@@ -12,6 +12,7 @@ import { StreakCounter } from "./StreakCounter";
 import "../siteStyles.css";
 import { auth } from "../firebase.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function Dashboard() {
   const [workoutStreak, setWorkoutStreak] = useState({
@@ -27,8 +28,8 @@ export function Dashboard() {
       const fetchStreaks = async () => {
         try {
           const [workoutRes, foodRes] = await Promise.all([
-            fetch(`http://localhost:5000/api/AHFULworkouts/streak/${userID}`, {credentials: "include"}),
-            fetch(`http://localhost:5000/api/AHFULfoods/streak/${userID}`, {credentials: "include"}),
+            fetch(`${API_BASE_URL}/AHFULworkouts/streak/${userID}`, {credentials: "include"}),
+            fetch(`${API_BASE_URL}/AHFULfoods/streak/${userID}`, {credentials: "include"}),
           ]);
 
           const workoutData = await workoutRes.json();

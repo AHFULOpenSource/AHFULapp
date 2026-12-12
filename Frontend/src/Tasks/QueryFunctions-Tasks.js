@@ -1,7 +1,9 @@
+import { API_BASE_URL } from "../ApiConfig.js";
+
 export async function updateTask(taskId, updates) {
   try {
     const res = await fetch(
-      `http://localhost:5000/api/AHFULtasks/update/${taskId}`,
+      `${API_BASE_URL}/AHFULtasks/update/${taskId}`,
       {
         method: "PUT",
         credentials: 'include',
@@ -21,7 +23,7 @@ export async function updateTask(taskId, updates) {
 export async function toggleTaskFavorite(taskId) {
   try {
     const res = await fetch(
-      `http://localhost:5000/api/AHFULtasks/${taskId}/favorite`,
+      `${API_BASE_URL}/AHFULtasks/${taskId}/favorite`,
       {
         method: "PUT",
         mode: "cors",
@@ -48,7 +50,7 @@ export async function toggleTaskFavorite(taskId) {
 export async function getTaskFavorites(userId) {
   try {
     const res = await fetch(
-      `http://localhost:5000/api/AHFULtasks/favorites/${userId}`,
+      `${API_BASE_URL}/AHFULtasks/favorites/${userId}`,
       {
         method: "GET",
         mode: "cors",

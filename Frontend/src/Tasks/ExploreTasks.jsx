@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import "./ExploreTasks.css";
 import "../siteStyles.css";
 import { updateTask, toggleTaskFavorite } from "./QueryFunctions-Tasks";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function ExploreTasks() {
   const [tasks, setTasks] = useState([]);
@@ -31,7 +32,7 @@ export function ExploreTasks() {
         throw new Error("User ID not found. Please log in to view your tasks.");
       }
 
-      const res = await fetch(`http://localhost:5000/api/AHFULtasks/user/${userId}`, {credentials: "include"});
+      const res = await fetch(`${API_BASE_URL}/AHFULtasks/user/${userId}`, {credentials: "include"});
 
       if (!res.ok) {
         let bodyText = "";
@@ -84,7 +85,7 @@ export function ExploreTasks() {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULtasks/create/${userId}`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULtasks/create/${userId}`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

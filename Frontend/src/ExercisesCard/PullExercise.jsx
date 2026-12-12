@@ -1,8 +1,9 @@
 import { store } from "../store";
 import { setExercises, setError } from "./PullExerciseSlice";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 async function fetchExercisesFromBackend() {
-  const res = await fetch("http://localhost:5000/api/AHFULexercises", {credentials: 'include'});
+  const res = await fetch(`${API_BASE_URL}/AHFULexercises`, {credentials: 'include'});
   if (!res.ok) {
     let bodyText = "";
     try {

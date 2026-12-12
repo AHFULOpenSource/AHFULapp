@@ -11,6 +11,7 @@ import {
 } from "../QueryFunctions.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
 import { selectWorkouts } from "../WorkoutLogger/PullWorkoutSlice.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 /**
  * History & PRs (Personal Exercise Records) - Workout History exploration and Personal Exercise history page
@@ -57,7 +58,7 @@ export function HistoryPRsPage() {
     setFriendsLoading(true);
     setFriendsError(null);
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULsocial/user`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULsocial/user`, {
         method: "GET",
         credentials: "include",
       });
@@ -136,7 +137,7 @@ export function HistoryPRsPage() {
             continue;
           }
           try {
-            const response = await fetch(`http://localhost:5000/api/AHFULexercises/id/${id}`, {credentials: "include"});
+            const response = await fetch(`${API_BASE_URL}/AHFULexercises/id/${id}`, {credentials: "include"});
 
             if (!response.ok) {
               results[id] = "Unknown Exercise";
@@ -215,7 +216,7 @@ export function HistoryPRsPage() {
     setShareError(null);
     try {
       const workoutId = selectedWorkout._id;
-      const res = await fetch(`http://localhost:5000/api/AHFULsocial/shared-workouts`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULsocial/shared-workouts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

@@ -43,7 +43,7 @@ The project integrates with several external services. Some require configuratio
 - **Endpoint**: `https://fcm.googleapis.com` (via Firebase SDK)
 - **Auth method**: Firebase project API key + VAPID key for web push
 - **Libraries used**: `firebase` (frontend), `firebase-admin` (backend)
-- **Config vars**: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID`
+- **Config vars**: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID`
 - **Usage**: Frontend requests FCM tokens via service worker; backend `NotificationScheduler.py` sends messages via `firebase_admin.messaging`
 
 ### Google Gemini / Vertex AI — AI Chat Companion

@@ -1,8 +1,9 @@
 // ──  Authentication  functions ─────────────────────────────────────────────────────────
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export async function updateUserSettings(userId, settings) {
   const res = await fetch(
-    `http://localhost:5000/api/AHFULuserSettings/update/${userId}`,
+    `${API_BASE_URL}/AHFULuserSettings/update/${userId}`,
     {
       method: "PUT",
       credentials: 'include',

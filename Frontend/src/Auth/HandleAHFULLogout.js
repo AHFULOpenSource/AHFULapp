@@ -3,6 +3,7 @@ import { signOut } from "firebase/auth";
 import { store } from "../store.jsx";
 import { clearSocialWall } from "../SocialWall/SocialWallSlice.js";
 import { resetAppSession } from "./AuthSlice.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 /**
  * Handles the logout process for AHFUL users. This function performs the following steps:
@@ -12,7 +13,7 @@ import { resetAppSession } from "./AuthSlice.js";
  * 4. Signs out the user from Firebase authentication.
  */
 export async function HandleAHFULSignOut({ sessionNotice = null } = {}) {
-  const backendPOSTURL = `http://localhost:5000/api/AHFULauth/logout`;
+  const backendPOSTURL = `${API_BASE_URL}/AHFULauth/logout`;
 
   // Synchronously clear UI session & cached user slices first
   store.dispatch(clearSocialWall());

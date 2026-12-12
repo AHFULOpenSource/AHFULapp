@@ -7,6 +7,7 @@ import {
   setUnverified,
 } from "./AuthSlice.js";
 import { completeBackendLogin } from "./CompleteBackendLogin.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 /**
  * Verifies the active Firebase user against the backend session cookie on startup/refresh.
@@ -22,7 +23,7 @@ export async function WhoAmI(dispatch, { currentUser } = {}) {
 
   try {
     const backendVerificationResponse = await fetch(
-      "http://localhost:5000/api/AHFULauth/whoami",
+      `${API_BASE_URL}/AHFULauth/whoami`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

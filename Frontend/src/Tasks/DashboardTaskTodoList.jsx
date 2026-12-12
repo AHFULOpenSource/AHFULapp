@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import "../siteStyles.css";
 import { DashboardTaskTodoItem } from "./DashboardTaskTodoItem";
 import { updateTask, toggleTaskFavorite } from "./QueryFunctions-Tasks";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function DashboardTaskTodoList() {
   const [tasks, setTasks] = useState([]);
@@ -19,7 +20,7 @@ export function DashboardTaskTodoList() {
 
     const fetchTasks = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULtasks/user/${userId}`, {credentials: "include"});
+        const res = await fetch(`${API_BASE_URL}/AHFULtasks/user/${userId}`, {credentials: "include"});
         if (res.ok) {
           const data = await res.json();
           const sorted = (Array.isArray(data) ? data : [])

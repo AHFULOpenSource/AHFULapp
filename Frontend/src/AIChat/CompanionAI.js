@@ -1,5 +1,6 @@
 import openMouthImg from '../../images/char-mouth-open.png';
 import closedMouthImg from '../../images/char-mouth-closed.png';
+import { API_BASE_URL } from '../ApiConfig.js';
 
 export function initCompanionAI({ textInput, sendButton, characterImage, voiceSelect, status, responsesContainer, isMutedRef, onResponseAdded }) {
     let voices = [];
@@ -124,7 +125,7 @@ export function initCompanionAI({ textInput, sendButton, characterImage, voiceSe
         if (status) status.textContent = "Thinking...";
 
         try {
-            const response = await fetch('http://localhost:5000/api/AHFULchats/', {
+            const response = await fetch(`${API_BASE_URL}/AHFULchats/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message }),

@@ -23,6 +23,7 @@ import { useAutosave } from "./useAutosave.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
 import { WorkoutLandingView } from "./WorkoutLandingView.jsx";
 import { ActiveWorkoutView } from "./ActiveWorkoutView.jsx";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function WorkoutLogger() {
   // ─── Redux & Auth State ──────────────────────────────────────────────────
@@ -478,7 +479,7 @@ export function WorkoutLogger() {
         setDetails: ex.setDetails || [],
       }));
 
-      const res = await fetch("http://localhost:5000/api/AHFULtemplate/create", {
+      const res = await fetch(`${API_BASE_URL}/AHFULtemplate/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

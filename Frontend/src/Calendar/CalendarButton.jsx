@@ -8,6 +8,7 @@ import { fetchGym } from "../Gyms/QueryFunctions-Gym.js";
 import { DashboardWorkoutTodoItem } from "../HistoryPRs/DashboardWorkoutTodoItem.jsx";
 import { DashboardFoodTodoItem } from "../Food/DashboardFoodTodoItem";
 import { selectSelectedDateOrToday } from "./CalendarSlicer";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function CalendarButton({ trigger = undefined, setTrigger = undefined, todoPosition = { top5Rows: "61%", top6Rows: "69.5%" } }) {
     const [open, setOpen] = useState(Boolean(trigger));
@@ -98,7 +99,7 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
                         continue;
                     }
                     try {
-                        const response = await fetch(`http://localhost:5000/api/AHFULexercises/id/${id}`, {credentials: "include"});
+                        const response = await fetch(`${API_BASE_URL}/AHFULexercises/id/${id}`, {credentials: "include"});
                         if (!response.ok) {
                             results[id] = "Unknown Exercise";
                             continue;

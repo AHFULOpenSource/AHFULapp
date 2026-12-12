@@ -1,11 +1,12 @@
 // PullUserFoodSlice.js
 import { createSlice, createAsyncThunk, createSelector } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export const pullUserFood = createAsyncThunk(
   "pullUserFood/pullUserFood",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULfoods/userid`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULfoods/userid`, {
         method: "GET",
         credentials: "include",
       });
