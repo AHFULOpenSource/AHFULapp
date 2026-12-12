@@ -7,6 +7,10 @@ import { pullUserFood } from "../Food/PullUserFoodSlice.js";
 import { pullPublicPosts, pullConversations } from "../SocialWall/SocialWallSlice.js";
 
 export function onLoginCache() {
+  if (store.getState()?.auth?.status !== "authenticated") {
+    return;
+  }
+
   // console.log("onLoginCache fired")
   store.dispatch(pullWorkouts());
   store.dispatch(pullPersonalExercises());

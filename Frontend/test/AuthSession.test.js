@@ -290,4 +290,15 @@ test("Unified Firebase email verification flow invariants", () => {
   assert.ok(verifyEmailJsx.includes("applyActionCode"));
   assert.ok(verifyEmailJsx.includes("refreshAndCompleteVerification"));
   assert.ok(verifyEmailJsx.includes("/__/auth/action"));
+
+  const loginJsx = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/Login.jsx"),
+    "utf8"
+  );
+  const onLoginCacheJsx = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/OnLoginCache.jsx"),
+    "utf8"
+  );
+  assert.ok(loginJsx.includes("loggedInUser?.emailVerified"));
+  assert.ok(onLoginCacheJsx.includes('store.getState()?.auth?.status !== "authenticated"'));
 });

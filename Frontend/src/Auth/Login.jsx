@@ -90,8 +90,10 @@ export function Login() {
     dispatch(clearSessionNotice());
 
     try{
-      await HandleAHFULEmailLogin(navigate, dispatch, email, password);
-      onLoginCache(); // Call the onLoginCache function after successful login
+      const loggedInUser = await HandleAHFULEmailLogin(navigate, dispatch, email, password);
+      if (loggedInUser?.emailVerified) {
+        onLoginCache(); // Only warm protected caches once email is verified
+      }
     }catch (error) {
       console.error('Login Login Page Failed:', error);
       setLoginError(error);
@@ -188,8 +190,10 @@ export function Login() {
                 setLoginError(null);
                 dispatch(clearSessionNotice());
                 try {
-                  await HandleAHFULGoogleLogin(navigate, dispatch);
-                  onLoginCache(); // Call the onLoginCache function after successful login
+                  const loggedInUser = await HandleAHFULGoogleLogin(navigate, dispatch);
+                  if (loggedInUser?.emailVerified) {
+                    onLoginCache(); // Only warm protected caches once email is verified
+                  }
                 } catch (error) {
                   console.error('Sign in failed:', error);
                   setLoginError(error);
