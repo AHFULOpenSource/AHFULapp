@@ -5,13 +5,11 @@ importScripts('https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-com
 // your app's Firebase config object.
 // https://firebase.google.com/docs/web/setup#config-object
 firebase.initializeApp({
-  apiKey: "REDACTED",
-  authDomain: "REDACTED",
-  projectId: "REDACTED",
-  storageBucket: "REDACTED.firebasestorage.app",
-  messagingSenderId: "REDACTED",
-  appId: "1:REDACTED:web:ca5268e9602f1b7dcadf74",
-  measurementId: "REDACTED"
+  apiKey: "AIzaSyBEMyDCvc9CojFoPuk8IEXh-u7aoyW0mZ4",
+  authDomain: "www.ahful.app",
+  projectId: "hello-world-311604",
+  messagingSenderId: "178689462685",
+  appId: "1:178689462685:web:ca5268e9602f1b7dcadf74"
 });
 
 // Retrieve an instance of Firebase Messaging so that it can handle background
