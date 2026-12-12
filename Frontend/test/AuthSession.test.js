@@ -255,3 +255,39 @@ test("Route gate, WhoAmI, and Backend 401 structural invariants", () => {
   assert.ok(storeJsx.includes("withSessionReset"));
   assert.ok(storeJsx.includes("auth: authReducer"));
 });
+
+test("Unified Firebase email verification flow invariants", () => {
+  const signUpJs = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/HandleAHFULEmailSignUp.js"),
+    "utf8"
+  );
+  const completeLoginJs = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/CompleteBackendLogin.js"),
+    "utf8"
+  );
+  const notVerifiedJsx = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/NotVerified.jsx"),
+    "utf8"
+  );
+  const verifyEmailJsx = fs.readFileSync(
+    path.join(__dirname, "../src/Auth/VerifyEmail.jsx"),
+    "utf8"
+  );
+
+  assert.ok(signUpJs.includes("sendEmailVerification"));
+  assert.ok(signUpJs.includes("getVerificationActionCodeSettings"));
+  assert.ok(signUpJs.includes("fromSignUp: true"));
+
+  assert.ok(completeLoginJs.includes("getVerificationActionCodeSettings"));
+  assert.ok(completeLoginJs.includes("refreshAndCompleteVerification"));
+  assert.ok(completeLoginJs.includes("reload("));
+
+  assert.ok(notVerifiedJsx.includes("Thank you for signing up to AHFUL!"));
+  assert.ok(notVerifiedJsx.includes("refreshAndCompleteVerification"));
+  assert.ok(notVerifiedJsx.includes("sendEmailVerification"));
+  assert.ok(!notVerifiedJsx.toLowerCase().includes("log out and log back in"));
+
+  assert.ok(verifyEmailJsx.includes("applyActionCode"));
+  assert.ok(verifyEmailJsx.includes("refreshAndCompleteVerification"));
+  assert.ok(verifyEmailJsx.includes("/__/auth/action"));
+});
