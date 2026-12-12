@@ -155,9 +155,9 @@ export function NotVerified() {
   };
 
   return (
-    <div className="not-verified-page">
-      <div className="verification-card">
-        <span className="verification-eyebrow">
+    <div className="auth-not-verified-page">
+      <div className="auth-verification-card">
+        <span className="auth-verification-eyebrow">
           {fromSignUp ? "Account Created" : "Verification Required"}
         </span>
         <h1>
@@ -165,26 +165,26 @@ export function NotVerified() {
             ? "Thank you for signing up to AHFUL!"
             : "Verify your email to continue"}
         </h1>
-        <p className="verification-subtitle">
+        <p className="auth-verification-subtitle">
           {fromSignUp
             ? "Your account is ready, and access to AHFUL workouts, nutrition, and social features will unlock as soon as you verify your email."
             : "Access to AHFUL features is restricted until your email address is verified."}
         </p>
 
         {displayEmail && (
-          <div className="verification-email-pill">{displayEmail}</div>
+          <div className="auth-verification-email-pill">{displayEmail}</div>
         )}
 
         {statusMessage && (
-          <div className={`verification-status ${statusMessage.type}`}>
+          <div className={`auth-verification-status ${statusMessage.type}`}>
             {statusMessage.text}
           </div>
         )}
 
-        <div className="verification-actions">
+        <div className="auth-verification-actions">
           <button
             type="button"
-            className="login-button"
+            className="auth-login-button"
             onClick={() => checkVerification({ silent: false })}
             disabled={checking || authLoading}
           >
@@ -193,7 +193,7 @@ export function NotVerified() {
 
           <button
             type="button"
-            className="login-google-button"
+            className="auth-login-google-button"
             onClick={handleResendEmail}
             disabled={sending || cooldown > 0 || authLoading}
           >
@@ -208,7 +208,7 @@ export function NotVerified() {
 
           <button
             type="button"
-            className="verification-signout-link"
+            className="auth-verification-signout-link"
             onClick={() => HandleAHFULSignOut()}
           >
             Sign out or use a different account

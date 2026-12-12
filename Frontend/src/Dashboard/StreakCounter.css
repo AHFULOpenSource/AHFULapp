@@ -1,6 +1,8 @@
-.streak-counter {
+/* Dashboard Streak Counter Styles (.dash-*) — Mobile-First */
+
+.dash-streak-counter {
   background: var(--gradient-card);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   color: var(--text-primary);
   display: flex;
@@ -13,8 +15,8 @@
   box-shadow: var(--shadow-md);
 }
 
-.streak-counter::before {
-  content: '';
+.dash-streak-counter::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -22,107 +24,120 @@
   height: 3px;
   background: var(--accent-yellow);
   background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
+  animation: dashShimmer 2s linear infinite;
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+@keyframes dashShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
-.streak-workout {
+.dash-streak-workout {
   border: 2px solid var(--accent-blue);
 }
 
-.streak-food {
+.dash-streak-food {
   border: 2px solid var(--accent-green);
 }
 
-.streak-icon {
+.dash-streak-icon {
   font-size: 2.5rem;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
-.streak-value {
+.dash-streak-value {
   display: flex;
   align-items: baseline;
-  gap: 4px;
-  margin-bottom: 4px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
 }
 
-.streak-number {
+.dash-streak-number {
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   color: var(--text-primary);
   line-height: 1;
 }
 
-.streak-period {
+.dash-streak-period {
   font-size: 0.875rem;
   color: var(--text-secondary);
   text-transform: lowercase;
 }
 
-.streak-label {
+.dash-streak-label {
   font-size: 0.875rem;
   color: var(--text-secondary);
   text-align: center;
 }
 
-.streak-flame {
+.dash-streak-flame {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--space-sm);
+  right: var(--space-sm);
   font-size: 1.25rem;
-  animation: pulse 1s ease-in-out infinite;
+  animation: dashPulse 1s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
+@keyframes dashPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
 }
 
 /* Loading state */
-.streak-loading {
+.dash-streak-loading {
   background: var(--gradient-card);
 }
 
-.streak-icon-loading,
-.streak-value-loading,
-.streak-label-loading {
+.dash-streak-icon-loading,
+.dash-streak-value-loading,
+.dash-streak-label-loading {
   background: var(--color-surface);
   border-radius: 4px;
-  animation: loading-pulse 1.5s ease-in-out infinite;
+  animation: dashLoadingPulse 1.5s ease-in-out infinite;
 }
 
-.streak-icon-loading {
+.dash-streak-icon-loading {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
-.streak-value-loading {
+.dash-streak-value-loading {
   width: 60px;
   height: 40px;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-xs);
 }
 
-.streak-label-loading {
+.dash-streak-label-loading {
   width: 80px;
   height: 14px;
 }
 
-@keyframes loading-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.8; }
+@keyframes dashLoadingPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
-/* Empty state */
-.streak-counter.empty {
+.dash-streak-counter.dash-streak-empty {
   opacity: 0.7;
 }
 
-.streak-counter.empty .streak-number {
+.dash-streak-counter.dash-streak-empty .dash-streak-number {
   color: var(--text-secondary);
 }

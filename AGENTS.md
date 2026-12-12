@@ -8,12 +8,12 @@ Always-on rules for agents working in this repository. For detailed architecture
 
 ## 2. Naming & Style Conventions (New Code & Files)
 Follow `README/Developer/CodingStyle.md` for all newly created code and files:
-- **Folders & files**: `PascalCase` (e.g., `WorkoutLogger/`, `UserProfile.jsx`, `UserDriver.py`). Leave existing legacy lowercase/camelCase filenames (`navbar.jsx`, `store.jsx`, `siteStyles.css`, `firebase.js`, `socialApi.js`) unchanged unless explicitly asked to rename them.
+- **Folders & files**: `PascalCase` (e.g., `WorkoutLogger/`, `UserProfile.jsx`, `UserDriver.py`). Leave existing legacy lowercase/camelCase filenames (`navbar.jsx`, `store.jsx`, `firebase.js`, `socialApi.js`) unchanged unless explicitly asked to rename them.
 - **Variables & attributes (JS & Python)**: `camelCase`
 - **Python functions & methods**: `snake_case`
 - **Classes & Python modules**: `PascalCase`; **Constants**: `UPPER_CASE`
 - **Python comments**: Use `#` comments above modules, classes, and functions instead of `"""` triple-quoted docstrings.
-- **Frontend CSS**: Use CSS custom properties (`var(--...)`) from `Frontend/src/Stylesheets/Themes/` (`Lightmode.css` / `Darkmode.css`), reuse `Frontend/src/siteStyles.css` layout classes, and keep feature styles in `Frontend/src/<Feature>/<Feature>.css`.
+- **Frontend CSS**: Follow the 4-layer mobile-first standard (`Stylesheets/Themes/` tokens, `Stylesheets/Base.css`, `Stylesheets/Layout.css`, `Stylesheets/Components.css` including `.ahful-card`/`.ahful-grid`/`.ahful-fab-*`, imported once in `Frontend/src/Main.jsx`). Keep feature styles in `PascalCase` `.css` files under `Frontend/src/<Feature>/` scoped with that folder's 3–6 letter prefix (`Frontend/test/CssStandard.test.js`), using mobile-first `@media (min-width: 768px)` and `@media (min-width: 1200px)` breakpoints, zero inline `style={{...}}`, zero `!important`, and zero hardcoded colors outside `Themes/`.
 
 ## 3. Architecture & Auth Invariants
 - **Frontend (`Frontend/src/`)**: Feature-folder organization (`<Feature>/` groups `.jsx` components, `QueryFunctions-<Feature>.js` fetch helpers, Redux slices, and `.css`).

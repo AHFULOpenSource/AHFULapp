@@ -1,5 +1,3 @@
-import veniceDesktop from "../../images/Login/Backgrounds/venice desktop with overlay.jpg";
-import veniceMobile from "../../images/Login/Backgrounds/venice mobile with overlay.jpg";
 import "./Auth.css";
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
@@ -22,7 +20,6 @@ export function Login() {
   const [showContent, setShowContent] = useState(false);
   const [showScrollText, setShowScrollText] = useState(true);
   const [typedText, setTypedText] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showTOS, setShowTOS] = useState(false);
   const [browser, setBrowser] = useState('');
@@ -31,16 +28,6 @@ export function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
-
-  //Check if we are on a mobile device and if so resize. 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,27 +104,27 @@ export function Login() {
   
   // ----- LOGIN Page HTML ---------------------------------------------------------------------------
   return (
-    <div className={`login-page ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="login-background" style={{ backgroundImage: `url(${isMobile ? veniceMobile : veniceDesktop})` }}></div>
+    <div className={`auth-login-page ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="auth-login-background"></div>
 
 
 
-      <div className="login-top-overlay">
-        <div className={`login-content ${showContent ? 'fade-in' : ''}`}>
-          <div className="login-title">
+      <div className="auth-login-top-overlay">
+        <div className={`auth-login-content ${showContent ? 'fade-in' : ''}`}>
+          <div className="auth-login-title">
             <div>
               <h1>AHFUL</h1>
-              A Helpful Fitness Utilization Logger App
+              <div className="auth-login-subtitle">A Helpful Fitness Utilization Logger App</div>
             </div>
           </div>
 
-          <div className="solo-page-container">
+          <div className="auth-login-card">
             {sessionNotice && (
-              <div className="session-notice-banner" role="alert">
+              <div className="auth-session-notice-banner" role="alert">
                 <span>{sessionNotice}</span>
                 <button
                   type="button"
-                  className="session-notice-close"
+                  className="auth-session-notice-close"
                   onClick={() => dispatch(clearSessionNotice())}
                   aria-label="Dismiss session notice"
                 >
@@ -163,7 +150,7 @@ export function Login() {
                 required
               />
               <button
-                className="login-button"
+                className="auth-login-button"
                 type="submit"
                 disabled={!email.trim() || !password.trim()}
               >
@@ -173,7 +160,7 @@ export function Login() {
 
             <form onSubmit={handleSignUpSubmit}>
               <button
-                className="login-google-button"
+                className="auth-login-google-button"
                 type="submit"
                 disabled={!email.trim() || !password.trim()}
               >
@@ -181,10 +168,10 @@ export function Login() {
               </button>
             </form>
 
-            {loginError && <p className="error">There was an error during login: {loginError.message}</p>}
+            {loginError && <p className="auth-login-error">There was an error during login: {loginError.message}</p>}
 
             <button
-              className="login-google-button"
+              className="auth-login-google-button"
               type="button"
               onClick={async () => {
                 setLoginError(null);
@@ -205,87 +192,87 @@ export function Login() {
           </div>
 
 
-          <div className={`scroll-down-text ${showScrollText ? 'fade-in' : ''} ${isScrolled ? 'hidden' : ''}`}>
-            {typedText}<span className="typing-cursor"></span>
+          <div className={`auth-scroll-down-text ${showScrollText ? 'fade-in' : ''} ${isScrolled ? 'hidden' : ''}`}>
+            {typedText}
           </div>
         </div>
       </div>
-      <div className="login-dashboard-content">
-          <section className="section">
-            <div className="solo-page-container">
-              <div className="hero-eyebrow">Now in early access</div>
+      <div className="auth-login-dashboard-content">
+          <section className="auth-section">
+            <div className="auth-section-container">
+              <div className="auth-hero-eyebrow">Now in early access</div>
               <h1>Your Personal Fitness, Built for Habit, Now in One AHFUL App.</h1>
               <p>
                 AHFUL unites workout & food tracking, body metrics, AI coaching, and
                 a real community — turning miserable routines into amazing progress.
                 We say it's AHFUL-ly effective.
               </p>
-              <div className="streaks-wrapper">
+              <div className="auth-streaks-wrapper">
                 <StreakCounter count={3} type="workout" loading={false} />
                 <StreakCounter count={5} type="food" loading={false} />
               </div>
             </div>
           </section>
-          <section id="features" className="section">
-            <div className="solo-page-container">
-              <div className="label">What AHFUL does</div>
-              <div className="section-title">
+          <section id="features" className="auth-section">
+            <div className="auth-section-container">
+              <div className="auth-section-label">What AHFUL does</div>
+              <div className="auth-section-title">
                 Everything your fitness life needs
               </div>
-              <div className="section_grid">
-                <div className="section_card">
-                  <div className="section_icon">📊</div>
-                  <div className="section_name">Track & Log Anything</div>
-                  <div className="section_body">
+              <div className="auth-section-grid">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">📊</div>
+                  <div className="auth-section-name">Track & Log Anything</div>
+                  <div className="auth-section-body">
                     Log sets, reps, weights, food, measurements and more.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">🎯</div>
-                  <div className="section_name">Habit Coach</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">🎯</div>
+                  <div className="auth-section-name">Habit Coach</div>
+                  <div className="auth-section-body">
                     Micro-goals and reminders to keep momentum every day.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">🧠</div>
-                  <div className="section_name">Smart Programs</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">🧠</div>
+                  <div className="auth-section-name">Smart Programs</div>
+                  <div className="auth-section-body">
                     Adaptive plans that respect your schedule and progress.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">🏋️</div>
-                  <div className="section_name">Workout Planning</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">🏋️</div>
+                  <div className="auth-section-name">Workout Planning</div>
+                  <div className="auth-section-body">
                     Plan, record, and track your fitness journey with precision.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">🤖</div>
-                  <div className="section_name">AI Coaching</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">🤖</div>
+                  <div className="auth-section-name">AI Coaching</div>
+                  <div className="auth-section-body">
                     Get personalized workout and nutrition advice from our AI coach.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">📍</div>
-                  <div className="section_name">Gym Discovery</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">📍</div>
+                  <div className="auth-section-name">Gym Discovery</div>
+                  <div className="auth-section-body">
                     Find gyms near you and connect with fitness professionals.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">👨‍🏫</div>
-                  <div className="section_name">Trainer Tools</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">👨‍🏫</div>
+                  <div className="auth-section-name">Trainer Tools</div>
+                  <div className="auth-section-body">
                     Personal trainers can manage clients and assign workouts.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_icon">🔔</div>
-                  <div className="section_name">Real Time Task Notifications</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-icon">🔔</div>
+                  <div className="auth-section-name">Real Time Task Notifications</div>
+                  <div className="auth-section-body">
                     Stay on track with reminders and motivational alerts.
                   </div>
                 </div>
@@ -293,29 +280,29 @@ export function Login() {
             </div>
           </section>
         </div>
-        <div className="login-dashboard-content">
-          <section id="features" className="section">
-            <div className="solo-page-container">
-              <div className="label">Who is it for?</div>
-              <div className="section-title">
+        <div className="auth-login-dashboard-content">
+          <section className="auth-section">
+            <div className="auth-section-container">
+              <div className="auth-section-label">Who is it for?</div>
+              <div className="auth-section-title">
                 One app, every role
               </div>
-              <div className="section_grid">
-                <div className="section_card">
-                  <div className="section_name">Gym Member & Home Users</div>
-                  <div className="section_body">
+              <div className="auth-section-grid">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">Gym Member & Home Users</div>
+                  <div className="auth-section-body">
                     Private tracking, habit streaks, body metrics, and a customizable dashboard for your goals.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_name">Personal trainers</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">Personal trainers</div>
+                  <div className="auth-section-body">
                     Manage clients, assign workouts, schedule sessions, and track client progress — all in one place.
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_name">Gym owners</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">Gym owners</div>
+                  <div className="auth-section-body">
                     Create events, publish workout calendars, and promote your gym to AHFUL's growing user base.
                   </div>
                 </div>
@@ -323,29 +310,29 @@ export function Login() {
             </div>
           </section>
         </div>
-        <div className="login-dashboard-content">
-          <section id="features" className="section">
-            <div className="solo-page-container">
-              <div className="label">By the numbers</div>
-              <div className="section-title">
+        <div className="auth-login-dashboard-content">
+          <section className="auth-section">
+            <div className="auth-section-container">
+              <div className="auth-section-label">By the numbers</div>
+              <div className="auth-section-title">
                 Built to move with you
               </div>
-              <div className="section_grid">
-                <div className="section_card">
-                  <div className="section_name">Two Factor Verification</div>
-                  <div className="section_body">
+              <div className="auth-section-grid">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">Two Factor Verification</div>
+                  <div className="auth-section-body">
                     Account security built in
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_name">User Roles</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">User Roles</div>
+                  <div className="auth-section-body">
                     Member, Trainer, Gym Owner, Gym Admins, Developers
                   </div>
                 </div>
-                <div className="section_card">
-                  <div className="section_name">Always on</div>
-                  <div className="section_body">
+                <div className="auth-section-card">
+                  <div className="auth-section-name">Always on</div>
+                  <div className="auth-section-body">
                     Live notifications & reminders
                   </div>
                 </div>
@@ -353,8 +340,8 @@ export function Login() {
             </div>
           </section>
         </div> 
-        <div className="login-tos-button">
-          <button onClick={() => setShowTOS(true)} className="tos-link">Terms of Service</button>
+        <div className="auth-login-tos-button">
+          <button type="button" onClick={() => setShowTOS(true)} className="auth-tos-link">Terms of Service</button>
         </div>
         <TOS isOpen={showTOS} onClose={() => setShowTOS(false)} />
         

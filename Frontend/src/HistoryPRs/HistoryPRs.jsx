@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import "./ExploreWorkouts.css";
-import "../siteStyles.css";
 import { CalendarButton } from "../Calendar/CalendarButton.jsx";
 import { fetchGym } from "../Gyms/QueryFunctions-Gym.js";
 import { 
@@ -273,35 +272,35 @@ export function HistoryPRsPage() {
 
   // ─── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="explore-root">
+    <div className="hisprs-root">
       {/* Page Header with Title, Toggle, and Refresh Button */}
-      <header className="explore-header">
-        <h1>Workout History & Personal Exercise Records</h1>
-        <div className="header-controls">
-            <button className={`favorite-filter-btn ${showFavoritesOnly ? "active" : ""}`} onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}>
+      <header className="hisprs-header">
+        <h1>Workout History &amp; Personal Exercise Records</h1>
+        <div className="hisprs-header-controls">
+            <button type="button" className={`hisprs-filter-btn ${showFavoritesOnly ? "active" : ""}`} onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}>
               {showFavoritesOnly ? "⭐ Favorites" : "☆ All"}
             </button>
-          <button onClick={() => dispatch(pullWorkouts())} disabled={loading} className="refresh-btn">
+          <button type="button" onClick={() => dispatch(pullWorkouts())} disabled={loading} className="ahful-btn ahful-btn-success">
             {loading ? "Refreshing..." : "Refresh"}
           </button>
         </div>
       </header>
 
       {/* Main Content Grid */}
-      <div className="explore-content">
+      <div className="hisprs-content">
         {/* Left Column: Workout List */}
-        <div className="explore-left">
+        <div className="hisprs-main-col">
           {/* Error Message */}
-          {error && <div className="explore-error">No Workouts currently saved! Check out the Workout Logger to create a Workout!</div>}
+          {error && <div className="ahful-alert-error">No Workouts currently saved! Check out the Workout Logger to create a Workout!</div>}
 
           {!error && (
-            <div className="exercise-list">
+            <div className="hisprs-workout-list">
               {/* Loading State */}
               {loading && workouts.length === 0 ? (
-                <div className="explore-loading">Loading workouts…</div>
+                <div className="ahful-empty-state">Loading workouts…</div>
               ) : workouts.length === 0 ? (
                 /* Empty State - no workouts yet */
-                <div className="explore-empty">
+                <div className="ahful-empty-state">
                   {"No workouts found. Start a workout to see it here!"}
                 </div>
               ) : (
@@ -312,7 +311,7 @@ export function HistoryPRsPage() {
                   return (
                     <div
                       key={key}
-                      className="exercise-item"
+                      className="hisprs-workout-item"
                       onClick={() => setSelectedWorkout(workout)}
                       role="button"
                       tabIndex="0"
@@ -322,13 +321,13 @@ export function HistoryPRsPage() {
                         }
                       }}
                     >
-                      <div className="exercise-main">
+                      <div>
                         {/* Workout Title */}
-                        <div className="exercise-name">
+                        <div className="hisprs-workout-name">
                           {workout.title || "Untitled Workout"}
                         </div>
                         {/* Workout Metadata (start/end times, gym) */}
-                        <div className="exercise-meta">
+                        <div className="hisprs-workout-meta">
                           {workout.startTime && (
                             <span>Start: {new Date(workout.startTime * 1000).toLocaleDateString()}</span>
                           )}
@@ -337,8 +336,10 @@ export function HistoryPRsPage() {
                           )}
                           {workout.gym_id && <span> • Workout Gym : {workout.gym_id}</span>}
                           <button
-                          className="workout-favorite-btn"
-                          onClick={() => {
+                          type="button"
+                          className="hisprs-favorite-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
                             handleToggleFavorite(workout._id);
                           }}
                           title={
@@ -363,12 +364,13 @@ export function HistoryPRsPage() {
 
       {/* Workout Details Modal */}
       {selectedWorkout && (
-        <div className="workout-modal-overlay" onClick={() => setSelectedWorkout(null)}>
-          <div className="workout-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="workout-modal-header">
-              <h2>{selectedWorkout.title || "Untitled Workout"}</h2>
+        <div className="ahful-modal-overlay" onClick={() => setSelectedWorkout(null)}>
+          <div className="ahful-modal-content hisprs-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="ahful-modal-header">
+              <h2 className="hisprs-modal-title">{selectedWorkout.title || "Untitled Workout"}</h2>
               <button
-                className="workout-modal-close"
+                type="button"
+                className="ahful-modal-close"
                 onClick={() => setSelectedWorkout(null)}
                 aria-label="Close modal"
               >
@@ -376,55 +378,55 @@ export function HistoryPRsPage() {
               </button>
             </div>
 
-            <div className="workout-modal-body">
+            <div className="ahful-modal-body">
               {/* Workout Title */}
-              <div className="workout-detail-section">
-                <label className="workout-detail-label">Workout Title</label>
-                <p className="workout-detail-value">{selectedWorkout.title || "N/A"}</p>
+              <div className="hisprs-detail-section">
+                <label className="hisprs-detail-label">Workout Title</label>
+                <p className="hisprs-detail-value">{selectedWorkout.title || "N/A"}</p>
               </div>
 
               {/* Gym Information */}
               {selectedWorkout.gym_id && (
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Gym</label>
+                <div className="hisprs-detail-section">
+                  <label className="hisprs-detail-label">Gym</label>
                   {gymLoading ? (
-                    <p className="workout-gym-loading">Loading gym info…</p>
+                    <p className="hisprs-status-box">Loading gym info…</p>
                   ) : gymInfo ? (
-                    <div className="workout-gym-info">
+                    <div className="hisprs-gym-info">
                       {gymInfo.name && (
-                        <p className="workout-gym-name">{gymInfo.name}</p>
+                        <p className="hisprs-gym-name">{gymInfo.name}</p>
                       )}
                       {gymInfo.address && (
-                        <p className="workout-gym-location">{gymInfo.address}</p>
+                        <p className="hisprs-gym-location">{gymInfo.address}</p>
                       )}
                     </div>
                   ) : (
-                    <p className="workout-gym-unavailable">Gym info not available</p>
+                    <p className="hisprs-status-box">Gym info not available</p>
                   )}
                 </div>
               )}
 
               {/* Start Time */}
               {selectedWorkout.startTime && (
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Start Time</label>
-                  <p className="workout-detail-value">{formatDate(selectedWorkout.startTime)}</p>
+                <div className="hisprs-detail-section">
+                  <label className="hisprs-detail-label">Start Time</label>
+                  <p className="hisprs-detail-value">{formatDate(selectedWorkout.startTime)}</p>
                 </div>
               )}
 
               {/* End Time */}
               {selectedWorkout.endTime && (
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">End Time</label>
-                  <p className="workout-detail-value">{formatDate(selectedWorkout.endTime)}</p>
+                <div className="hisprs-detail-section">
+                  <label className="hisprs-detail-label">End Time</label>
+                  <p className="hisprs-detail-value">{formatDate(selectedWorkout.endTime)}</p>
                 </div>
               )}
 
               {/* Duration */}
               {selectedWorkout.startTime && selectedWorkout.endTime && (
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Duration</label>
-                  <p className="workout-detail-value">
+                <div className="hisprs-detail-section">
+                  <label className="hisprs-detail-label">Duration</label>
+                  <p className="hisprs-detail-value">
                     {calculateDuration(selectedWorkout.startTime, selectedWorkout.endTime)}
                   </p>
                 </div>
@@ -432,17 +434,17 @@ export function HistoryPRsPage() {
 
               {/* Instructions */}
               {selectedWorkout.instructions && (
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Instructions</label>
-                  <p className="workout-detail-value">{selectedWorkout.instructions}</p>
+                <div className="hisprs-detail-section">
+                  <label className="hisprs-detail-label">Instructions</label>
+                  <p className="hisprs-detail-value">{selectedWorkout.instructions}</p>
                 </div>
               )}
 
-              <div className="workout-detail-section">
-                <label className="workout-detail-label">Share this workout</label>
-                <div className="task-form" style={{ gap: 8 }}>
+              <div className="hisprs-detail-section">
+                <label className="hisprs-detail-label">Share this workout</label>
+                <div className="hisprs-share-form">
                   <select
-                    className="task-input"
+                    className="ahful-select"
                     value={shareTargetEmail}
                     onChange={(e) => setShareTargetEmail(e.target.value)}
                     disabled={friendsLoading}
@@ -454,63 +456,63 @@ export function HistoryPRsPage() {
                       </option>
                     ))}
                   </select>
-                  <button className="refresh-btn" onClick={shareWorkout} disabled={sharing}>
+                  <button type="button" className="ahful-btn ahful-btn-primary" onClick={shareWorkout} disabled={sharing}>
                     {sharing ? "Sharing..." : "Share"}
                   </button>
                 </div>
-                {friendsError && <div className="explore-error">{friendsError}</div>}
-                {shareError && <div className="explore-error">{shareError}</div>}
+                {friendsError && <div className="ahful-alert-error">{friendsError}</div>}
+                {shareError && <div className="ahful-alert-error">{shareError}</div>}
               </div>
 
               {/* Personal Exercises */}
-              <div className="workout-detail-section">
-                <label className="workout-detail-label">Exercises</label>
+              <div className="hisprs-detail-section">
+                <label className="hisprs-detail-label">Exercises</label>
                 {personalExercisesLoading ? (
-                  <p className="workout-exercises-loading">Loading exercises…</p>
+                  <p className="hisprs-status-box">Loading exercises…</p>
                 ) : personalExercises.length === 0 ? (
-                  <p className="workout-exercises-empty">No exercises recorded for this workout</p>
+                  <p className="hisprs-status-box">No exercises recorded for this workout</p>
                 ) : (
-                  <div className="workout-exercises-list">
+                  <div className="hisprs-exercises-list">
                     {personalExercises.map((exercise, idx) => (
-                      <div key={exercise._id || idx} className="workout-exercise-item">
-                        <div className="exercise-item-header">
-                          <span className="exercise-item-number">
+                      <div key={exercise._id || idx} className="hisprs-exercise-item">
+                        <div className="hisprs-exercise-header">
+                          <span className="hisprs-exercise-number">
                             {exerciseNames[exercise.exercise_id] || "Unknown Exercise"}
                           </span>
                         </div>
                         {exercise.weight && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-detail-label">Weight:</span>{" "}
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-detail-label">Weight:</span>{" "}
                             <span>{exercise.weight} lbs</span>
                           </div>
                         )}
                         {exercise.sets != null && exercise.sets !== undefined && exercise.sets !== "" && exercise.sets !== 0 && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-detail-label">Sets:</span>{" "}
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-detail-label">Sets:</span>{" "}
                             <span>{exercise.sets}</span>
                           </div>
                         )}
                         {exercise.reps != null && exercise.reps !== undefined && exercise.reps !== "" && exercise.reps !== 0 && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-detail-label">Reps:</span>{" "}
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-detail-label">Reps:</span>{" "}
                             <span>{exercise.reps}</span>
                           </div>
                         )}
                         {exercise.duration != null && exercise.duration !== undefined && Number(exercise.duration) > 0 && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-detail-label">Duration:</span>{" "}
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-detail-label">Duration:</span>{" "}
                             <span>{exercise.duration}s</span>
                           </div>
                         )}
                         {exercise.distance != null && exercise.distance !== undefined && Number(exercise.distance) > 0 && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-detail-label">Distance:</span>{" "}
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-detail-label">Distance:</span>{" "}
                             <span>{exercise.distance}m</span>
                           </div>
                         )}
                         {(exercise.complete || exercise.completed) && (
-                          <div className="exercise-item-detail">
-                            <span className="exercise-item-completed">✓ Completed</span>
+                          <div className="hisprs-exercise-detail">
+                            <span className="hisprs-exercise-completed">✓ Completed</span>
                           </div>
                         )}
                       </div>
@@ -520,17 +522,19 @@ export function HistoryPRsPage() {
               </div>
             </div>
 
-            <div className="workout-modal-actions">
+            <div className="ahful-modal-actions">
 
               <button
-                className="workout-modal-btn workout-modal-btn-delete"
+                type="button"
+                className="ahful-btn ahful-btn-danger"
                 onClick={handleDeleteWorkout}
               >
                 DELETE
               </button>
               
               <button
-                className="workout-modal-btn workout-modal-btn-close"
+                type="button"
+                className="ahful-btn ahful-btn-secondary"
                 onClick={() => setSelectedWorkout(null)}
               >
                 Close

@@ -1,175 +1,180 @@
-.calendar-container {
+/* Calendar Feature Stylesheet (.cal-*) — Mobile-First */
+
+.cal-container {
   width: 100%;
   max-width: 100%;
-  padding: clamp(10px, 1.5vw, 16px);
-  box-sizing: border-box;
+  padding: 12px;
   font-family: inherit;
-
   background: var(--color-surface);
-  border: clamp(2px, 0.3vw, 3px) solid var(--color-border);
-  border-radius: clamp(8px, 1vw, 12px);
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
 
-.calendar-header {
+.cal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: clamp(6px, 1vw, 12px);
-  padding: clamp(2px, 0.5vw, 4px) clamp(4px, 1vw, 8px);
-  border-bottom: 2px solid var(--color-border);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--border-medium);
   background: transparent;
-  border-radius: var(--radius-md);
 }
 
-.calendar-title {
-  font-size: clamp(16px, 2.5vw, 24px);
-  font-weight: 600;
+.cal-title {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
   user-select: none;
+  text-align: center;
 }
 
-.calendar-button {
-  padding: clamp(4px, 0.8vw, 8px) clamp(6px, 1.2vw, 12px);
-  border-radius: clamp(8px, 1.5vw, 16px);
-  border: 1px solid var(--color-border);
+.cal-button {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: var(--border-thin);
   background: var(--button-bg);
   color: var(--text-primary);
-  font-size: clamp(12px, 1.5vw, 14px);
+  font-size: var(--text-xs);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.calendar-button:hover {
+.cal-button:hover {
   background: var(--button-hover);
 }
 
-.calendar-weekdays {
+.cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: clamp(3px, 0.8vw, 6px);
-  font-size: clamp(12px, 1.8vw, 16px);
-  font-weight: bold;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
   color: var(--text-primary);
-  margin-bottom: clamp(2px, 0.5vw, 4px);
+  margin-bottom: var(--space-xs);
 }
 
-.calendar-weekday {
+.cal-weekday {
   text-align: center;
-  font-weight: bold;
-  padding: clamp(3px, 0.6vw, 6px) 0;
+  font-weight: var(--font-bold);
+  padding: var(--space-xs) 0;
   color: var(--text-primary);
 }
 
-.calendar-grid {
+.cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: clamp(3px, 0.8vw, 6px);
+  gap: var(--space-xs);
   justify-items: center;
 }
 
-.calendar-cell {
+.cal-cell {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   width: 100%;
   border-radius: var(--radius-sm);
   user-select: none;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease;
   cursor: pointer;
   background-color: var(--calendar-bg);
-  border: 2px solid var(--color-border);
+  border: var(--border-thin);
   color: var(--text-primary);
+  font-size: var(--text-xs);
 }
 
-.calendar-cell.other {
+.cal-cell.other {
   background-color: var(--color-border);
   opacity: 0.6;
 }
 
-.calendar-cell.today {
-  box-shadow: 0 0 0 clamp(1px, 0.5vw, 2.5px) var(--accent-blue);
+.cal-cell.today {
+  box-shadow: 0 0 0 2px var(--accent-blue);
   border-color: var(--accent-blue);
 }
 
-.calendar-cell.selected {
+.cal-cell.selected {
   background: var(--accent-blue);
-  font-weight: bold;
-  border: 3px solid var(--accent-blue);
-  color: var(--input-bg);
+  font-weight: var(--font-bold);
+  border: 2px solid var(--accent-blue);
+  color: var(--text-on-accent);
 }
 
-.calendar-today-badge {
+.cal-today-badge {
   position: absolute;
-  top: clamp(-4px, -0.8vw, -8px);
-  right: clamp(3px, 0.8vw, 6px);
-  font-size: clamp(9px, 1.2vw, 11px);
-  padding: clamp(2px, 0.4vw, 3px) clamp(3px, 0.8vw, 6px);
-  border-radius: clamp(3px, 0.6vw, 6px);
+  top: -4px;
+  right: 2px;
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
   background: var(--accent-blue);
-  color: var(--input-bg);
+  color: var(--text-on-accent);
+  line-height: 1.2;
 }
 
-.calendar-day-today {
-  font-weight: 700;
+.cal-day-today {
+  font-weight: var(--font-bold);
 }
 
-.calendar-cell:not(.today):hover {
+.cal-cell:not(.today):not(.selected):hover {
   background: var(--calendar-hover);
 }
 
-.workout-dot {
+.cal-workout-dot {
   position: absolute;
-  top: clamp(2px, 0.5vw, 4px);
-  left: clamp(2px, 0.5vw, 4px);
-  width: clamp(5px, 1vw, 8px);
-  height: clamp(5px, 1vw, 8px);
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: red;
+  background: var(--accent-red);
 }
 
-.food-dot {
+.cal-food-dot {
   position: absolute;
-  top: clamp(2px, 0.5vw, 4px);
-  right: clamp(2px, 0.5vw, 4px);
-  width: clamp(5px, 1vw, 8px);
-  height: clamp(5px, 1vw, 8px);
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: green;
+  background: var(--accent-green);
 }
 
-@media (max-width: 768px) {
-    .calendar-container {
-        width: 100%;
-        max-width: 100%;
-        padding: 8px;
-    }
+@media (min-width: 768px) {
+  .cal-container {
+    padding: var(--space-md);
+  }
 
-    .calendar-title {
-        font-size: 14px !important;
-    }
+  .cal-title {
+    font-size: var(--text-lg);
+  }
 
-    .calendar-button {
-        padding: 4px 6px !important;
-        font-size: 11px !important;
-    }
+  .cal-button {
+    padding: 6px 12px;
+    font-size: var(--text-sm);
+  }
 
-    .calendar-weekdays {
-        font-size: 11px !important;
-        gap: 2px !important;
-    }
+  .cal-weekdays {
+    font-size: var(--text-sm);
+    gap: 6px;
+  }
 
-    .calendar-cell {
-        font-size: 12px !important;
-        border-width: 1px !important;
-    }
+  .cal-grid {
+    gap: 6px;
+  }
 
-    .workout-dot,
-    .food-dot {
-        width: 5px !important;
-        height: 5px !important;
-    }
+  .cal-cell {
+    font-size: var(--text-sm);
+    border: var(--border-medium);
+  }
+
+  .cal-workout-dot,
+  .cal-food-dot {
+    width: 7px;
+    height: 7px;
+  }
 }

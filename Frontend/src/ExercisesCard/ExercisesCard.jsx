@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import "./ExercisesCard.css";
 import { createExercise, getDefaultNewExercise } from "./QueryFunctions-Exercises.js";
 import { pullExercises } from "./PullExercise.jsx";
 import {
@@ -25,6 +26,7 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
   const [newExercise, setNewExercise] = useState(getDefaultNewExercise());
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [gifLoadFailed, setGifLoadFailed] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -142,13 +144,14 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
   };
 
   return (
-    <div className="right-column">
-      <div className="add-exercise">
-        <div className="add-exercise-form">
-          <div className="dropdown-wrapper">
-            <div className="search-row">
+    <div className="execar-column">
+      <div className="ahful-card execar-card">
+        <div className="execar-form">
+          <div className="execar-dropdown-wrapper">
+            <div className="execar-search-row">
               <input
                 type="text"
+                className="ahful-input"
                 placeholder="Search exercises..."
                 value={exerciseName}
                 onChange={(e) => setExerciseName(e.target.value)}
@@ -162,20 +165,20 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
 
               <button
                 type="button"
-                className="search-btn"
+                className="ahful-btn ahful-btn-primary"
                 onClick={handleSearch}
               >
                 Search
               </button>
             </div>
 
-            <div className="dropdown-instructions">
+            <div className="execar-instructions">
               Click an exercise to select it
             </div>
 
-            <div className="dropdown">
+            <div className="execar-dropdown">
               {filteredExercises.length === 0 && (
-                <div className="dropdown-item">No exercises found</div>
+                <div className="execar-dropdown-item">No exercises found</div>
               )}
               {filteredExercises.map((exercise, index) => {
                 const selected = isSelected(exercise._id);
@@ -183,24 +186,31 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
                 return (
                   <div
                     key={exercise._id || `${exercise.name}-${index}`}
-                    className={`dropdown-item ${selected ? "selected" : ""}`}
+                    className={`execar-dropdown-item ${selected ? "selected" : ""}`}
                     onClick={() => toggleExerciseSelection(exercise)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        toggleExerciseSelection(exercise);
+                      }
+                    }}
                   >
                     <span>{exercise.name || "Unnamed Exercise"}</span>
-                    {selected && <span className="check">✓</span>}
+                    {selected && <span className="execar-check">✓</span>}
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div className="pending-list">
+          <div className="execar-pending-list">
             {selectedExercises.map((exercise) => (
-              <div key={exercise._id} className="pending-item">
+              <div key={exercise._id} className="execar-pending-item">
                 <span>{exercise.name || "Unnamed Exercise"}</span>
                 <button
                   type="button"
-                  className="remove-btn"
+                  className="execar-remove-btn"
                   onClick={() =>
                     setSelectedExercises((prev) =>
                       prev.filter((item) => item._id !== exercise._id),
@@ -213,10 +223,9 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
             ))}
           </div>
 
-          <div className="add-btn-wrapper" style={{ display: "flex", gap: "8px" }}>
+          <div className="execar-add-btn-row">
             <button
-              className="workout-add-selected-button add-btn"
-              id="add-exercises-btn"
+              className="ahful-btn ahful-btn-primary"
               type="button"
               onClick={handleAddSelectedExercises}
               disabled={selectedExercises.length === 0}
@@ -224,7 +233,7 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
               Add Selected Exercises
             </button>
             <button
-              className="workout-open-new-button add-btn"
+              className="ahful-btn ahful-btn-secondary"
               type="button"
               onClick={openNewExerciseModal}
             >
@@ -235,156 +244,151 @@ export function ExercisesCard({ AddSelectedExercises = () => {} }) {
       </div>
 
       {saveSuccess && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: 24,
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "#0a7b00",
-            color: "white",
-            padding: "12px 24px",
-            borderRadius: 8,
-            fontWeight: "bold",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-            zIndex: 3000,
-          }}
-        >
+        <div className="execar-toast-success">
           Exercise saved successfully!
         </div>
       )}
 
       {showNewExerciseModal && (
-        <div className="modal-overlay" onClick={closeNewExerciseModal}>
+        <div className="ahful-modal-overlay" onClick={closeNewExerciseModal}>
           <form
-            className="modal-content"
+            className="ahful-modal-content ahful-form"
             onClick={(event) => event.stopPropagation()}
             onSubmit={handleNewExerciseSave}
           >
-            <h3>Add New Exercise</h3>
+            <div className="ahful-modal-header">
+              <h3 className="execar-modal-title">Add New Exercise</h3>
+              <button
+                type="button"
+                className="ahful-modal-close"
+                onClick={closeNewExerciseModal}
+                aria-label="Close modal"
+              >
+                ✕
+              </button>
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>Name</label>
-            <input
-              type="text"
-              value={newExercise.name}
-              onChange={(event) =>
-                setNewExercise((prev) => ({ ...prev, name: event.target.value }))
-              }
-              style={{ width: "100%" }}
-              onKeyDown={exitOnEnter}
-            />
+            <div className="ahful-form-group">
+              <label className="ahful-label">Name</label>
+              <input
+                type="text"
+                className="ahful-input"
+                value={newExercise.name}
+                onChange={(event) =>
+                  setNewExercise((prev) => ({ ...prev, name: event.target.value }))
+                }
+                onKeyDown={exitOnEnter}
+              />
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>
-              GIF URL (optional)
-            </label>
-            <input
-              type="text"
-              value={newExercise.gifUrl}
-              onChange={(event) =>
-                setNewExercise((prev) => ({ ...prev, gifUrl: event.target.value }))
-              }
-              placeholder="https://..."
-              style={{ width: "100%" }}
-              onKeyDown={exitOnEnter}
-            />
-            {newExercise.gifUrl && newExercise.gifUrl.startsWith("http") && (
-              <div style={{ marginTop: 8, textAlign: "center" }}>
-                <img
-                  src={newExercise.gifUrl}
-                  alt="GIF Preview"
-                  style={{
-                    maxWidth: "100%",
-                    maxHeight: "150px",
-                    borderRadius: "8px",
-                    border: "2px solid #000",
-                  }}
-                  onError={(event) => {
-                    event.target.style.display = "none";
-                  }}
-                />
-              </div>
-            )}
+            <div className="ahful-form-group">
+              <label className="ahful-label">
+                GIF URL (optional)
+              </label>
+              <input
+                type="text"
+                className="ahful-input"
+                value={newExercise.gifUrl}
+                onChange={(event) => {
+                  setGifLoadFailed(false);
+                  setNewExercise((prev) => ({ ...prev, gifUrl: event.target.value }));
+                }}
+                placeholder="https://..."
+                onKeyDown={exitOnEnter}
+              />
+              {newExercise.gifUrl && newExercise.gifUrl.startsWith("http") && !gifLoadFailed && (
+                <div className="execar-gif-preview-wrap">
+                  <img
+                    src={newExercise.gifUrl}
+                    alt="GIF Preview"
+                    className="execar-gif-preview"
+                    onError={() => setGifLoadFailed(true)}
+                  />
+                </div>
+              )}
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>
-              Target Muscles
-            </label>
-            {muscleError && (
-              <div style={{ color: "red", marginBottom: 6 }}>{muscleError}</div>
-            )}
-            <select
-              multiple
-              value={newExercise.targetMuscles}
-              onChange={(event) => handleMultiSelectChange(event, "targetMuscles")}
-              style={{ width: "100%" }}
-            >
-              {(muscleOptions || []).map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            <div className="ahful-form-group">
+              <label className="ahful-label">
+                Target Muscles
+              </label>
+              {muscleError && (
+                <div className="ahful-alert-error">{muscleError}</div>
+              )}
+              <select
+                multiple
+                className="ahful-select"
+                value={newExercise.targetMuscles}
+                onChange={(event) => handleMultiSelectChange(event, "targetMuscles")}
+              >
+                {(muscleOptions || []).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>Body Parts</label>
-            {bodyPartError && (
-              <div style={{ color: "red", marginBottom: 6 }}>
-                {bodyPartError}
-              </div>
-            )}
-            <select
-              multiple
-              value={newExercise.bodyParts}
-              onChange={(event) => handleMultiSelectChange(event, "bodyParts")}
-              style={{ width: "100%" }}
-            >
-              {(bodyPartOptions || []).map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            <div className="ahful-form-group">
+              <label className="ahful-label">Body Parts</label>
+              {bodyPartError && (
+                <div className="ahful-alert-error">
+                  {bodyPartError}
+                </div>
+              )}
+              <select
+                multiple
+                className="ahful-select"
+                value={newExercise.bodyParts}
+                onChange={(event) => handleMultiSelectChange(event, "bodyParts")}
+              >
+                {(bodyPartOptions || []).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>Equipment</label>
-            {equipmentError && (
-              <div style={{ color: "red", marginBottom: 6 }}>
-                {equipmentError}
-              </div>
-            )}
-            <select
-              multiple
-              value={newExercise.equipments}
-              onChange={(event) => handleMultiSelectChange(event, "equipments")}
-              style={{ width: "100%" }}
-            >
-              {(equipmentOptions || []).map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            <div className="ahful-form-group">
+              <label className="ahful-label">Equipment</label>
+              {equipmentError && (
+                <div className="ahful-alert-error">
+                  {equipmentError}
+                </div>
+              )}
+              <select
+                multiple
+                className="ahful-select"
+                value={newExercise.equipments}
+                onChange={(event) => handleMultiSelectChange(event, "equipments")}
+              >
+                {(equipmentOptions || []).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <label style={{ display: "block", marginTop: 8 }}>
-              Instructions
-            </label>
-            <textarea
-              value={newExercise.instructions}
-              onChange={(event) =>
-                setNewExercise((prev) => ({ ...prev, instructions: event.target.value }))
-              }
-              style={{ width: "100%" }}
-            />
+            <div className="ahful-form-group">
+              <label className="ahful-label">
+                Instructions
+              </label>
+              <textarea
+                className="ahful-textarea"
+                value={newExercise.instructions}
+                onChange={(event) =>
+                  setNewExercise((prev) => ({ ...prev, instructions: event.target.value }))
+                }
+              />
+            </div>
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 8,
-                marginTop: 12,
-              }}
-            >
-              <button type="button" onClick={closeNewExerciseModal}>
+            <div className="ahful-modal-actions">
+              <button type="button" className="ahful-btn ahful-btn-secondary" onClick={closeNewExerciseModal}>
                 Cancel
               </button>
-              <button type="submit" disabled={isSaving}>
+              <button type="submit" className="ahful-btn ahful-btn-primary" disabled={isSaving}>
                 {isSaving ? "Saving..." : "Save"}
               </button>
             </div>

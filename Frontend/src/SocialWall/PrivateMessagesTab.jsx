@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import "./SocialWall.css";
 import * as socialApi from "./socialApi.js";
 import { selectAuthStatus } from "../Auth/AuthSlice.js";
 import {
@@ -238,34 +239,34 @@ export function PrivateMessagesTab({
   return (
     <div>
       {(localError || sliceError) && (
-        <div className="explore-error" style={{ marginBottom: 10 }}>
+        <div className="ahful-alert-error socwal-alert-gap">
           {localError || sliceError}
         </div>
       )}
 
-      <div className="pm-shell">
+      <div className="socwal-pm-shell">
         {/* Left Sidebar: Existing Conversations Only + New Message */}
-        <aside className={`pm-sidebar ${mobileShowThread ? "mobile-hidden" : ""}`}>
-          <div className="pm-sidebar-header">
-            <span className="pm-sidebar-title">Conversations</span>
+        <aside className={`socwal-pm-sidebar ${mobileShowThread ? "socwal-mobile-hidden" : ""}`}>
+          <div className="socwal-pm-sidebar-header">
+            <span className="socwal-pm-sidebar-title">Conversations</span>
             <button
               type="button"
-              className="social-btn-primary"
+              className="ahful-btn ahful-btn-primary"
               onClick={handleOpenNewMessage}
             >
               + New Message
             </button>
           </div>
 
-          <div className="pm-conv-list">
+          <div className="socwal-pm-conv-list">
             {loadingConversations && conversations.length === 0 ? (
-              <div className="pm-empty-state">Loading conversations...</div>
+              <div className="socwal-pm-empty-state">Loading conversations...</div>
             ) : conversations.length === 0 ? (
-              <div className="pm-empty-state">
+              <div className="socwal-pm-empty-state">
                 <span>No private conversations yet.</span>
                 <button
                   type="button"
-                  className="social-btn-secondary"
+                  className="ahful-btn ahful-btn-secondary"
                   onClick={handleOpenNewMessage}
                 >
                   Start a Conversation
@@ -282,18 +283,18 @@ export function PrivateMessagesTab({
                   <button
                     key={conv.conversation_id}
                     type="button"
-                    className={`pm-conv-item ${isActive ? "active" : ""}`}
+                    className={`socwal-pm-conv-item ${isActive ? "active" : ""}`}
                     onClick={() => handleSelectConversation(conv.conversation_id)}
                   >
-                    <div className="pm-conv-top">
-                      <span className="pm-conv-name">
+                    <div className="socwal-pm-conv-top">
+                      <span className="socwal-pm-conv-name">
                         {conv.title || conv.peer_user?.email || "Friend"}
                       </span>
-                      <span className="pm-conv-time">
+                      <span className="socwal-pm-conv-time">
                         {formatTimeShort(conv.last_message_at)}
                       </span>
                     </div>
-                    <div className="pm-conv-preview">{previewText}</div>
+                    <div className="socwal-pm-conv-preview">{previewText}</div>
                   </button>
                 );
               })
@@ -302,9 +303,9 @@ export function PrivateMessagesTab({
         </aside>
 
         {/* Right Pane: Selected Conversation Thread or Draft */}
-        <section className={`pm-thread-pane ${!mobileShowThread ? "mobile-hidden" : ""}`}>
+        <section className={`socwal-pm-thread-pane ${!mobileShowThread ? "socwal-mobile-hidden" : ""}`}>
           {!selectedConversationId && !draftEmail ? (
-            <div className="pm-empty-state">
+            <div className="socwal-pm-empty-state">
               <strong>Private Messages</strong>
               <span>
                 Select an existing conversation on the left, or click{" "}
@@ -313,29 +314,29 @@ export function PrivateMessagesTab({
             </div>
           ) : (
             <>
-              <div className="pm-thread-header">
-                <div className="pm-thread-title-group">
+              <div className="socwal-pm-thread-header">
+                <div className="socwal-pm-thread-title-group">
                   <button
                     type="button"
-                    className="social-btn-secondary pm-mobile-back"
+                    className="ahful-btn ahful-btn-secondary socwal-pm-mobile-back"
                     onClick={() => setMobileShowThread(false)}
                   >
                     ← Back
                   </button>
-                  <div style={{ minWidth: 0 }}>
+                  <div className="socwal-pm-thread-title-wrap">
                     <strong>{targetTitle}</strong>
                     {targetEmailDisplay && targetEmailDisplay !== targetTitle && (
-                      <div className="pm-thread-subtitle">{targetEmailDisplay}</div>
+                      <div className="socwal-pm-thread-subtitle">{targetEmailDisplay}</div>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="pm-messages-scroll">
+              <div className="socwal-pm-messages-scroll">
                 {loadingThread && activeMessages.length === 0 ? (
-                  <div className="pm-empty-state">Loading messages...</div>
+                  <div className="socwal-pm-empty-state">Loading messages...</div>
                 ) : activeMessages.length === 0 ? (
-                  <div className="pm-empty-state">
+                  <div className="socwal-pm-empty-state">
                     No messages yet with {targetTitle}. Send a private message below!
                   </div>
                 ) : (
@@ -346,10 +347,10 @@ export function PrivateMessagesTab({
                     return (
                       <div
                         key={msg._id}
-                        className={`pm-bubble-row ${isMine ? "mine" : "theirs"}`}
+                        className={`socwal-pm-bubble-row ${isMine ? "mine" : "theirs"}`}
                       >
-                        <div className="pm-bubble">{msg.notes}</div>
-                        <div className="pm-bubble-meta">
+                        <div className="socwal-pm-bubble">{msg.notes}</div>
+                        <div className="socwal-pm-bubble-meta">
                           <span>{formatTimeShort(msg.created_at)}</span>
                           {isMine && (
                             <>
@@ -357,14 +358,14 @@ export function PrivateMessagesTab({
                                 <>
                                   <button
                                     type="button"
-                                    className="social-btn-danger"
+                                    className="ahful-btn ahful-btn-danger socwal-btn-xs"
                                     onClick={() => handleDeleteMessage(msg._id)}
                                   >
                                     Confirm
                                   </button>
                                   <button
                                     type="button"
-                                    className="social-btn-secondary"
+                                    className="ahful-btn ahful-btn-secondary socwal-btn-xs"
                                     onClick={() => setConfirmDeleteId(null)}
                                   >
                                     Cancel
@@ -373,7 +374,7 @@ export function PrivateMessagesTab({
                               ) : (
                                 <button
                                   type="button"
-                                  className="social-btn-danger"
+                                  className="ahful-btn ahful-btn-danger socwal-btn-xs"
                                   onClick={() => setConfirmDeleteId(msg._id)}
                                 >
                                   Delete
@@ -389,16 +390,16 @@ export function PrivateMessagesTab({
                 <div ref={messagesEndRef} />
               </div>
 
-              <form className="pm-thread-composer" onSubmit={handleSendMessage}>
+              <form className="socwal-pm-thread-composer" onSubmit={handleSendMessage}>
                 <textarea
-                  className="task-input pm-thread-input"
+                  className="ahful-textarea socwal-pm-thread-input"
                   rows={2}
                   placeholder={`Message ${targetTitle}...`}
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   onKeyDown={handleComposerKeyDown}
                 />
-                <button type="submit" className="social-btn-primary" disabled={sending}>
+                <button type="submit" className="ahful-btn ahful-btn-primary" disabled={sending}>
                   {sending ? "Sending..." : "Send"}
                 </button>
               </form>
@@ -410,15 +411,15 @@ export function PrivateMessagesTab({
       {/* New Message Confirmed-Friend Picker Modal */}
       {showNewMessageModal && (
         <div
-          className="pm-modal-overlay"
+          className="ahful-modal-overlay"
           onClick={() => setShowNewMessageModal(false)}
         >
-          <div className="pm-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="pm-modal-header">
+          <div className="ahful-modal-content socwal-pm-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="socwal-pm-modal-header">
               <strong>New Private Message</strong>
               <button
                 type="button"
-                className="social-btn-secondary"
+                className="ahful-btn ahful-btn-secondary"
                 onClick={() => setShowNewMessageModal(false)}
               >
                 Close
@@ -427,6 +428,7 @@ export function PrivateMessagesTab({
 
             <input
               type="text"
+              className="ahful-input"
               placeholder="Filter confirmed friends by email..."
               value={friendSearch}
               onChange={(e) => setFriendSearch(e.target.value)}
@@ -434,24 +436,24 @@ export function PrivateMessagesTab({
 
             {friendsLoading && <div>Loading friends...</div>}
             {!friendsLoading && friendsError && (
-              <div className="explore-error">{friendsError}</div>
+              <div className="ahful-alert-error">{friendsError}</div>
             )}
             {!friendsLoading && !friendsError && filteredFriends.length === 0 && (
-              <div style={{ color: "var(--text-secondary)", fontSize: 13 }}>
+              <div className="socwal-pm-muted-note">
                 No matching confirmed friends found.
               </div>
             )}
 
-            <div className="pm-modal-friends-list">
+            <div className="socwal-pm-modal-friends-list">
               {filteredFriends.map((email) => (
                 <button
                   key={email}
                   type="button"
-                  className="pm-modal-friend-btn"
+                  className="socwal-pm-modal-friend-btn"
                   onClick={() => handlePickFriendEmail(email)}
                 >
                   <span>{email}</span>
-                  <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                  <span className="socwal-pm-friend-action">
                     Message →
                   </span>
                 </button>

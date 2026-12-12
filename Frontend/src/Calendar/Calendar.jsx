@@ -76,22 +76,22 @@ export function Calendar({ locale, todoPosition, onCalendarSizeChange }) {
 
 
   return (
-    <div className="calendar-container">
-      <div className="calendar-header">
-        <button className="calendar-button" onClick={goPrevious}>
+    <div className="cal-container">
+      <div className="cal-header">
+        <button type="button" className="cal-button" onClick={goPrevious}>
           ← Prev
         </button>
-        <div className="calendar-title">
+        <div className="cal-title">
           {monthFormatter.format(new Date(year, month, 1))}
         </div>
-        <button className="calendar-button" onClick={goNext}>
+        <button type="button" className="cal-button" onClick={goNext}>
           Next →
         </button>
       </div>
 
-      <div className="calendar-weekdays">
+      <div className="cal-weekdays">
         {weekdays.map((dayName) => (
-          <div key={dayName} className="calendar-weekday">
+          <div key={dayName} className="cal-weekday">
             {dayName}
           </div>
         ))}
@@ -104,7 +104,7 @@ export function Calendar({ locale, todoPosition, onCalendarSizeChange }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.15 }}
-          className="calendar-grid"
+          className="cal-grid"
         >
           {cells.map(({ date, currentMonth }, index) => {
             // Guard against invalid date objects
@@ -112,7 +112,7 @@ export function Calendar({ locale, todoPosition, onCalendarSizeChange }) {
               return (
                 <div 
                   key={`invalid-${index}`} 
-                  className="calendar-cell other"
+                  className="cal-cell other"
                 >
                   
                 </div>
@@ -125,7 +125,7 @@ export function Calendar({ locale, todoPosition, onCalendarSizeChange }) {
             const hasWorkout = hasWorkoutDates.has(dateStr);
             const hasFood = hasFoodDates.has(dateStr);
 
-            let cellClass = "calendar-cell";
+            let cellClass = "cal-cell";
             if (currentMonth) {
               cellClass += " current";
             } else {
@@ -141,12 +141,12 @@ export function Calendar({ locale, todoPosition, onCalendarSizeChange }) {
                 title={date.toLocaleDateString()}
                 onClick={() => handleDateClick(date)}
               >
-                {hasWorkout && <span className="workout-dot" />}
-                {hasFood && <span className="food-dot" />}
-                <span className={todayCell ? "calendar-day-today" : ""}>
+                {hasWorkout && <span className="cal-workout-dot" />}
+                {hasFood && <span className="cal-food-dot" />}
+                <span className={todayCell ? "cal-day-today" : ""}>
                   {date.getDate()}
                 </span>
-                {todayCell && <span className="calendar-today-badge">today</span>}
+                {todayCell && <span className="cal-today-badge">today</span>}
               </div>
             );
           })}

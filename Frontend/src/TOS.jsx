@@ -1,5 +1,4 @@
 import React from "react";
-import "./siteStyles.css";
 
 export function TOS({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -11,14 +10,14 @@ export function TOS({ isOpen, onClose }) {
   };
 
   return (
-    <div className="tos-modal" onClick={handleBackdropClick}>
-      <div className="tos-modal-content">
-        <button className="tos-close" onClick={onClose}>
+    <div className="ahful-tos-modal" onClick={handleBackdropClick}>
+      <div className="ahful-tos-modal-content">
+        <button type="button" className="ahful-tos-close" onClick={onClose} aria-label="Close Terms of Service">
           × 
         </button>
                 <h1>Terms of Service</h1>
 
-                <p className="tos-intro">
+                <p className="ahful-tos-intro">
                     These Terms of Service ("Terms") govern your access to and use of the AHFUL app and related services (the "Service"). By accessing or using the Service you agree to be bound by these Terms. If you do not agree to all of the terms, then you may not access the Service.
                 </p>
 
@@ -95,7 +94,7 @@ export function TOS({ isOpen, onClose }) {
                     If you have questions or concerns about AHFUL app, please contact AHFUL Open Source Group via the GitHub repository: https://github.com/AHFULOpenSource/AHFULapp.
                 </p>
 
-        <p className="tos-last-updated">Last updated: April 9, 2026</p>
+        <p className="ahful-tos-last-updated">Last updated: April 9, 2026</p>
       </div>
     </div>
   );

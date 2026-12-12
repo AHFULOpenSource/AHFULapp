@@ -146,9 +146,9 @@ export function HeatMap({ data = {} }) {
   // console.log('HeatMap bodyData:', bodyData);
 
   return (
-    <div className="heatmap-container">
-      <div className="heatmap-view">
-        <h4 className="heatmap-title">Front</h4>
+    <div className="worlog-heatmap-container">
+      <div className="worlog-heatmap-view">
+        <h4 className="worlog-heatmap-title">Front</h4>
         <Body
           data={bodyData}
           side="front"
@@ -161,8 +161,8 @@ export function HeatMap({ data = {} }) {
         />
       </div>
 
-      <div className="heatmap-view">
-        <h4 className="heatmap-title">Back</h4>
+      <div className="worlog-heatmap-view">
+        <h4 className="worlog-heatmap-title">Back</h4>
         <Body
           data={bodyData}
           side="back"

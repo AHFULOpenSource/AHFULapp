@@ -1,6 +1,7 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import "./Auth.css";
 
 export function VerifyPhoneNumber() {
   // ----- Verification STATE MANAGEMENT ---------------------------------------------------------------------------
@@ -10,16 +11,16 @@ export function VerifyPhoneNumber() {
 
 // ----- Verification Page HTML ---------------------------------------------------------------------------
   return (
-    <div className="phone-verification-page">
-      <div className="verification-card">
-        <div className="verification-title">
+    <div className="auth-phone-verification-page">
+      <div className="auth-verification-card">
+        <div>
           <h1>Phone Number Verification</h1>
         </div>
         <div>
           <h3>
             Your phone number was successfully verified! You can leave this page or proceed to login
           </h3>
-          <a href="/Login" className="primary-cta">Log In</a>
+          <a href="/Login" className="auth-primary-cta">Log In</a>
         </div>
       </div>
     </div>

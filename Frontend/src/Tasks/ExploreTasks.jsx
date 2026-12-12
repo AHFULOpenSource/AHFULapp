@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import "./ExploreTasks.css";
-import "../siteStyles.css";
 import { updateTask, toggleTaskFavorite } from "./QueryFunctions-Tasks";
 import { API_BASE_URL } from "../ApiConfig.js";
 
@@ -157,11 +156,11 @@ export function ExploreTasks() {
   };
 
   return (
-    <div className="explore-root">
-      <header className="explore-header">
+    <div className="tasks-root">
+      <header className="tasks-header">
         <h1>Explore Tasks</h1>
-        <div className="header-controls">
-          <button onClick={fetchTasks} disabled={loading} className="refresh-btn">
+        <div className="tasks-header-controls">
+          <button type="button" onClick={fetchTasks} disabled={loading} className="ahful-btn ahful-btn-success">
             {loading ? "Refreshing..." : "Refresh"}
           </button>
         </div>
@@ -169,33 +168,36 @@ export function ExploreTasks() {
 
       {/* Create Task Form */}
       {userId && (
-        <div className="add-task-section">
+        <div className="ahful-card tasks-add-section">
           <h2>Create New Task</h2>
-          <form onSubmit={createTask} className="task-form">
-            <div className="form-group">
-              <label htmlFor="taskName">Task Name</label>
+          <form onSubmit={createTask} className="ahful-form">
+            <div className="ahful-form-group">
+              <label className="ahful-label" htmlFor="taskName">Task Name</label>
               <input
                 id="taskName"
+                className="ahful-input"
                 type="text"
                 value={taskName}
                 onChange={(e) => setTaskName(e.target.value)}
                 placeholder="e.g., Morning Workout"
               />
             </div>
-            <div className="form-group">
-              <label htmlFor="taskNote">Note (optional)</label>
+            <div className="ahful-form-group">
+              <label className="ahful-label" htmlFor="taskNote">Note (optional)</label>
               <textarea
                 id="taskNote"
+                className="ahful-textarea"
                 value={taskNote}
                 onChange={(e) => setTaskNote(e.target.value)}
                 placeholder="Additional details..."
                 rows={2}
               />
             </div>
-            <div className="form-group">
-              <label htmlFor="taskDueDateTime">Due Date (optional)</label>
+            <div className="ahful-form-group">
+              <label className="ahful-label" htmlFor="taskDueDateTime">Due Date (optional)</label>
               <input
                 id="taskDueDateTime"
+                className="ahful-input"
                 type="datetime-local"
                 value={taskDueDateTime}
                 onChange={(e) => setTaskDueDateTime(e.target.value)}
@@ -203,24 +205,25 @@ export function ExploreTasks() {
             </div>
 
             {/* Recurring Task Options */}
-            <div className="form-group">
-              <label htmlFor="isRecurring">
+            <div className="ahful-form-group">
+              <label className="tasks-checkbox-label" htmlFor="isRecurring">
                 <input
                   id="isRecurring"
                   type="checkbox"
                   checked={isRecurring}
                   onChange={(e) => setIsRecurring(e.target.checked)}
                 />
-                {" "}Make this a repeating task
+                <span>Make this a repeating task</span>
               </label>
             </div>
 
             {isRecurring && (
               <>
-                <div className="form-group">
-                  <label htmlFor="recurrenceType">Repeat</label>
+                <div className="ahful-form-group">
+                  <label className="ahful-label" htmlFor="recurrenceType">Repeat</label>
                   <select
                     id="recurrenceType"
+                    className="ahful-select"
                     value={recurrenceType}
                     onChange={(e) => setRecurrenceType(e.target.value)}
                   >
@@ -230,10 +233,11 @@ export function ExploreTasks() {
                     <option value="yearly">Yearly</option>
                   </select>
                 </div>
-                <div className="form-group">
-                  <label htmlFor="recurrenceEndDate">End Date (optional)</label>
+                <div className="ahful-form-group">
+                  <label className="ahful-label" htmlFor="recurrenceEndDate">End Date (optional)</label>
                   <input
                     id="recurrenceEndDate"
+                    className="ahful-input"
                     type="date"
                     value={recurrenceEndDate}
                     onChange={(e) => setRecurrenceEndDate(e.target.value)}
@@ -242,66 +246,69 @@ export function ExploreTasks() {
               </>
             )}
 
-            {formError && <div className="error-message">{formError}</div>}
-            <button type="submit" className="btn-add">Create Task</button>
+            {formError && <div className="ahful-alert-error">{formError}</div>}
+            <button type="submit" className="ahful-btn ahful-btn-primary tasks-submit-btn">Create Task</button>
           </form>
         </div>
       )}
 
-      <div className="explore-content">
-        <div className="explore-left">
-          {error && <div className="explore-error">Error: {error}</div>}
+      <div className="tasks-content">
+        <div className="tasks-main-col">
+          {error && <div className="ahful-alert-error">Error: {error}</div>}
 
           {!error && (
             <>
-              <div className="favorite-filter-section">
+              <div className="tasks-filter-section">
                 <button
-                  className={`favorite-filter-btn ${showFavoritesOnly ? 'active' : ''}`}
+                  type="button"
+                  className={`tasks-filter-btn ${showFavoritesOnly ? 'active' : ''}`}
                   onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
                   title="Show favorites only"
                 >
                   {showFavoritesOnly ? '⭐ Favorites' : '☆ All'}
                 </button>
               </div>
-              <div className="exercise-list">
+              <div className="tasks-list">
                 {loading && tasks.length === 0 ? (
-                  <div className="explore-loading">Loading tasks…</div>
+                  <div className="ahful-empty-state">Loading tasks…</div>
                 ) : (showFavoritesOnly ? tasks.filter(t => t.favorite) : tasks).length === 0 ? (
-                  <div className="explore-empty">
+                  <div className="ahful-empty-state">
                     {showFavoritesOnly ? "No favorite tasks. Star a task to add it here!" : "No tasks found. Create a task to see it here!"}
                   </div>
                 ) : (
                   (showFavoritesOnly ? tasks.filter(t => t.favorite) : tasks).map((task, idx) => {
                     const key = task.id || task._id || task.name || `task-${idx}`;
                     return (
-                      <div key={key} className="exercise-item">
-                        <div className="exercise-main">
+                      <div key={key} className={`tasks-item ${task.completed ? 'tasks-item-completed' : ''}`}>
+                        <div className="tasks-item-main">
                           <button
-                            className="task-complete-btn"
+                            type="button"
+                            className="tasks-complete-btn"
                             onClick={() => toggleTaskCompletion(task._id, task.completed)}
                             title={task.completed ? "Mark as incomplete" : "Mark as complete"}
                           >
                             {task.completed ? "✅" : "❌"}
                           </button>
                           <button
-                            className="task-favorite-btn"
+                            type="button"
+                            className="tasks-favorite-btn"
                             onClick={() => handleToggleFavorite(task._id)}
                             title={task.favorite ? "Remove from favorites" : "Add to favorites"}
                           >
                             {task.favorite ? "⭐" : "☆"}
                           </button>
-                          <div className="exercise-name" style={{ textDecoration: task.completed ? 'line-through' : 'none', opacity: task.completed ? 0.6 : 1 }}>
+                          <div className={`tasks-name ${task.completed ? 'tasks-completed-title' : ''}`}>
                             {task.name || "Untitled Task"}
                           </div>
-                          <div className="exercise-meta">
+                          <div className="tasks-meta">
                             {task.note && <span>{task.note}</span>}
-                            {task.recurring && <span className="recurring-badge">🔄 {task.recurrenceType || "Repeating"}</span>}
+                            {task.recurring && <span className="tasks-recurring-badge">🔄 {task.recurrenceType || "Repeating"}</span>}
                             {task.dueTime !== undefined && (
                               <span> • Due: {formatDueDate(task.dueTime)}</span>
                             )}
                           </div>
                         </div>
-                        <div className="exercise-meta" style={{marginTop: '4px', fontSize: '12px'}}>
+                        <div className="tasks-timestamps">
                           Created: {task.created_at ? new Date(task.created_at).toLocaleString() : "Unknown"}
                           {task.updated_at && ` • Updated: ${new Date(task.updated_at).toLocaleString()}`}
                         </div>

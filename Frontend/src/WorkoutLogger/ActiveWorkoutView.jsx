@@ -74,34 +74,34 @@ export function ActiveWorkoutView({
 
   const saveStatusBadge = {
     idle: null,
-    pending: <span className="autosave-badge pending">Saving pending…</span>,
-    saving: <span className="autosave-badge saving">Saving…</span>,
-    saved: <span className="autosave-badge saved">Saved ✓</span>,
-    error: <span className="autosave-badge error">Save failed ✕</span>,
+    pending: <span className="worlog-autosave-badge worlog-pending">Saving pending…</span>,
+    saving: <span className="worlog-autosave-badge worlog-saving">Saving…</span>,
+    saved: <span className="worlog-autosave-badge worlog-saved">Saved ✓</span>,
+    error: <span className="worlog-autosave-badge worlog-error">Save failed ✕</span>,
   }[saveStatus];
 
   return (
-    <div className="active-workout-container">
+    <div className="worlog-active-container">
       {/* Top Bar with Navigation & Actions */}
-      <div className="active-workout-topbar">
-        <div className="topbar-left">
-          <button type="button" className="back-btn" onClick={onBack}>
+      <div className="worlog-active-topbar">
+        <div className="worlog-topbar-left">
+          <button type="button" className="worlog-back-btn" onClick={onBack}>
             ← Back to Workouts
           </button>
-          <div className="autosave-status-wrapper">{saveStatusBadge}</div>
+          <div className="worlog-autosave-status-wrapper">{saveStatusBadge}</div>
         </div>
 
-        <div className="topbar-right">
+        <div className="worlog-topbar-right">
           {/* Workout Timer */}
-          <div className="workout-timer-pill" onClick={onToggleTimer}>
-            <span className="timer-icon">{isRunning ? "⏸" : "▶"}</span>
-            <span className="timer-text">{formatTime(time)}</span>
+          <div className="worlog-timer-pill" onClick={onToggleTimer}>
+            <span className="worlog-timer-icon">{isRunning ? "⏸" : "▶"}</span>
+            <span className="worlog-timer-text">{formatTime(time)}</span>
           </div>
 
           {/* Favorite Toggle */}
           <button
             type="button"
-            className={`topbar-action-btn favorite-btn ${workout?.favorite ? "active" : ""}`}
+            className={`worlog-topbar-action-btn worlog-favorite-btn ${workout?.favorite ? "worlog-active" : ""}`}
             onClick={onToggleFavorite}
             title={workout?.favorite ? "Favorited" : "Mark as Favorite"}
           >
@@ -111,7 +111,7 @@ export function ActiveWorkoutView({
           {/* Save as Template */}
           <button
             type="button"
-            className="topbar-action-btn template-btn"
+            className="worlog-topbar-action-btn worlog-template-btn"
             onClick={onSaveAsTemplate}
             title="Save workout as a reusable template"
           >
@@ -121,7 +121,7 @@ export function ActiveWorkoutView({
           {/* Share Workout */}
           <button
             type="button"
-            className="topbar-action-btn share-btn"
+            className="worlog-topbar-action-btn worlog-share-btn"
             onClick={() => setIsShareModalOpen(true)}
             title="Share with a friend"
           >
@@ -131,19 +131,19 @@ export function ActiveWorkoutView({
       </div>
 
       {/* Workout Card Info: Title & Gym Selector */}
-      <div className="workout-card active-workout-info-card">
-        <div className="active-workout-title-group">
+      <div className="worlog-card worlog-active-info-card">
+        <div className="worlog-active-title-group">
           <input
             type="text"
-            className="active-workout-title-input"
+            className="worlog-active-title-input"
             value={workoutTitle}
             onChange={(e) => onChangeWorkoutTitle(e.target.value)}
             placeholder="Workout Title..."
           />
-          <div className="active-workout-gym-row">
-            <label className="gym-select-label">Gym:</label>
+          <div className="worlog-active-gym-row">
+            <label className="worlog-gym-select-label">Gym:</label>
             <select
-              className="gym-select-dropdown"
+              className="worlog-gym-select-dropdown"
               value={selectedGymId}
               onChange={(e) => onChangeGymId(e.target.value)}
             >
@@ -159,21 +159,21 @@ export function ActiveWorkoutView({
       </div>
 
       {/* Heat Map Section */}
-      <div className="workout-card heatmap-card-wrapper">
-        <div className="heatmap-card-header">
+      <div className="worlog-card worlog-heatmap-card-wrapper">
+        <div className="worlog-heatmap-card-header">
           <h3>Target Muscles Worked</h3>
-          <span className="heatmap-hint">Keyed from your exercises</span>
+          <span className="worlog-heatmap-hint">Keyed from your exercises</span>
         </div>
         <HeatMap data={{ workout: workout?._id }} />
       </div>
 
       {/* Exercises Section */}
-      <div className="active-exercises-section">
-        <div className="exercises-section-header">
+      <div className="worlog-active-exercises-section">
+        <div className="worlog-exercises-section-header">
           <h3>Exercises</h3>
           <button
             type="button"
-            className="btn btn-primary add-exercise-trigger-btn"
+            className="worlog-add-exercise-trigger-btn"
             onClick={() => setIsDrawerOpen(true)}
           >
             + Add Exercise
@@ -181,18 +181,18 @@ export function ActiveWorkoutView({
         </div>
 
         {exercisesInProgress.length === 0 ? (
-          <div className="workout-card empty-exercises-card">
+          <div className="worlog-card worlog-empty-exercises-card">
             <p>No exercises added to this workout yet.</p>
             <button
               type="button"
-              className="btn btn-primary add-first-exercise-btn"
+              className="ahful-btn ahful-btn-primary worlog-add-first-exercise-btn"
               onClick={() => setIsDrawerOpen(true)}
             >
               + Add Your First Exercise
             </button>
           </div>
         ) : (
-          <div className="exercises-accordion-list">
+          <div className="worlog-exercises-accordion-list">
             {exercisesInProgress.map((ex, idx) => {
               const exId = ex._id || ex.id || `ex-${ex.exercise_id}-${idx}`;
               const isExpanded = expandedExerciseIds[exId] !== false; // default open
@@ -227,10 +227,10 @@ export function ActiveWorkoutView({
 
         {/* Bottom Add Exercise Bar */}
         {exercisesInProgress.length > 0 && (
-          <div className="bottom-add-exercise-bar">
+          <div className="worlog-bottom-add-exercise-bar">
             <button
               type="button"
-              className="btn btn-secondary full-width-add-btn"
+              className="worlog-full-width-add-btn"
               onClick={() => setIsDrawerOpen(true)}
             >
               + Add Another Exercise
@@ -240,32 +240,32 @@ export function ActiveWorkoutView({
       </div>
 
       {/* Bottom Summary Bar */}
-      <div className="workout-card workout-summary-card">
-        <div className="summary-stats-grid">
-          <div className="summary-stat-box">
-            <span className="summary-stat-label">Exercises</span>
-            <span className="summary-stat-value">{exercisesInProgress.length}</span>
+      <div className="worlog-card worlog-summary-card">
+        <div className="worlog-summary-stats-grid">
+          <div className="worlog-summary-stat-box">
+            <span className="worlog-summary-stat-label">Exercises</span>
+            <span className="worlog-summary-stat-value">{exercisesInProgress.length}</span>
           </div>
 
-          <div className="summary-stat-box">
-            <span className="summary-stat-label">Sets Completed</span>
-            <span className="summary-stat-value">
+          <div className="worlog-summary-stat-box">
+            <span className="worlog-summary-stat-label">Sets Completed</span>
+            <span className="worlog-summary-stat-value">
               {totalCompletedSets} / {totalSets}
             </span>
           </div>
 
-          <div className="summary-stat-box">
-            <span className="summary-stat-label">Total Volume</span>
-            <span className="summary-stat-value">
+          <div className="worlog-summary-stat-box">
+            <span className="worlog-summary-stat-label">Total Volume</span>
+            <span className="worlog-summary-stat-value">
               {totalVolume.toLocaleString()} lbs
             </span>
           </div>
         </div>
 
-        <div className="summary-finish-row">
+        <div className="worlog-summary-finish-row">
           <button
             type="button"
-            className="btn btn-success finish-workout-btn"
+            className="worlog-finish-workout-btn"
             onClick={onFinishWorkout}
           >
             ✓ Complete Workout
@@ -276,7 +276,7 @@ export function ActiveWorkoutView({
       {/* Floating Add Exercise Button for Mobile */}
       <button
         type="button"
-        className="mobile-fab-add-exercise"
+        className="ahful-fab ahful-fab-right worlog-mobile-fab"
         onClick={() => setIsDrawerOpen(true)}
         aria-label="Add Exercise"
       >

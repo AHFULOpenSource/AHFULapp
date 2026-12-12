@@ -1,0 +1,109 @@
+/* Layer 2: Base Reset, Typography & Accessible Element Defaults */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Zero-specificity (:where) defaults so single-class feature controls always win */
+:where(
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select
+) {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  padding: var(--space-sm) 12px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+
+:where(input::placeholder, textarea::placeholder) {
+  color: var(--input-placeholder);
+}
+
+:where(button) {
+  font-family: inherit;
+  background-color: var(--button-bg);
+  color: var(--text-primary);
+  border: var(--border-thin);
+  padding: var(--space-sm) 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:where(button:hover) {
+  background-color: var(--button-hover);
+}
+
+:where([role="button"]) {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-blue-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+}
+
+label {
+  color: var(--text-primary);
+}
+
+table {
+  color: var(--text-primary);
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--color-surface);
+  color: var(--text-primary);
+}
+
+:where(tbody tr:hover) {
+  background-color: var(--color-surface);
+}

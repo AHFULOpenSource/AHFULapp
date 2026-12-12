@@ -362,13 +362,13 @@ export function FoodLog() {
 
 
                 {/* Add Food Form -------------------------------------------- */}
-                <div className="add-food-section">
+                <div className="food-add-section">
                     <h2>Log New Food</h2>
-                    <form onSubmit={addFoodFromPage} className="food-form">
+                    <form onSubmit={addFoodFromPage} className="ahful-form food-form">
                         {/* USDA Food Search */}
-                        <div className="form-group usda-search-container">
-                            <label htmlFor="usdaSearch">Search USDA Database (Optional)</label>
-                            <div className="usda-search-wrapper">
+                        <div className="ahful-form-group food-usda-search-container">
+                            <label htmlFor="usdaSearch" className="ahful-label">Search USDA Database (Optional)</label>
+                            <div className="food-usda-search-wrapper">
                                 <input
                                     id="usdaSearch"
                                     type="text"
@@ -376,19 +376,19 @@ export function FoodLog() {
                                     value={usda_searchInput}
                                     onChange={(e) => handleUsda_searchInputChange(e.target.value)}
                                     onFocus={() => usda_searchResults.length > 0 && setShowUsda_dropdown(true)}
-                                    className="usda-search-input"
+                                    className="ahful-input food-usda-search-input"
                                 />
-                                {usda_searching && <span className="search-spinner">🔍 Searching...</span>}
+                                {usda_searching && <span className="food-search-spinner">🔍 Searching...</span>}
                             </div>
 
                             {/* USDA Search Results Dropdown */}
                             {showUsda_dropdown && usda_searchResults.length > 0 && (
-                                <ul className="usda-dropdown-list">
+                                <ul className="food-usda-dropdown-list">
                                     {usda_searchResults.map((food, idx) => (
-                                        <li key={idx} className="usda-dropdown-item" onClick={() => selectUSDAFood(food)}>
-                                            <div className="food-item-name">{food.name}</div>
+                                        <li key={idx} className="food-usda-dropdown-item" onClick={() => selectUSDAFood(food)}>
+                                            <div className="food-usda-item-name">{food.name}</div>
                                             {food.calories !== null && (
-                                                <div className="food-item-detail">
+                                                <div className="food-usda-item-detail">
                                                     Serving Size: {food.servingSize && ` (${food.servingSize}${food.servingUnit || ""})`} 
                                                     <br />
                                                     {Math.round(food.calories)} calories
@@ -401,31 +401,33 @@ export function FoodLog() {
                                     ))}
                                 </ul>
                             )}
-                            <p className="usda-info-text">💡 Search above to auto-populate food info from USDA FoodData Central, or enter manually below</p>
+                            <p className="food-usda-info-text">💡 Search above to auto-populate food info from USDA FoodData Central, or enter manually below</p>
                         </div>
 
-                        <div className="form-group">
-                            <label htmlFor="foodName"> Food Name </label>
+                        <div className="ahful-form-group">
+                            <label htmlFor="foodName" className="ahful-label"> Food Name </label>
                             <input
                                 id="foodName"
                                 type="text"
                                 placeholder="e.g., Apple, Chicken Breast"
                                 value={foodName}
                                 onChange={(e) => setFoodName(e.target.value)}
+                                className="ahful-input"
                             />
                         </div>
-                        <div className="form-group">
-                            <label htmlFor="calories"> Calories per Serving </label>
+                        <div className="ahful-form-group">
+                            <label htmlFor="calories" className="ahful-label"> Calories per Serving </label>
                             <input
                                 id="calories"
                                 type="number"
                                 placeholder="e.g., 95"
                                 value={calories}
                                 onChange={(e) => setCalories(e.target.value)}
+                                className="ahful-input"
                             />
                         </div>
-                        <div className="form-group">
-                            <label htmlFor="servings"> Servings </label>
+                        <div className="ahful-form-group">
+                            <label htmlFor="servings" className="ahful-label"> Servings </label>
                             <input
                                 id="servings"
                                 type="number"
@@ -433,14 +435,15 @@ export function FoodLog() {
                                 min="1"
                                 value={servings}
                                 onChange={(e) => setServings(e.target.value)}
+                                className="ahful-input"
                             />
                         </div>
                         {/* Macro Nutrients (optional) */}
-                        <div className="form-group macros-group">
-                            <label>Macros per Serving <span className="macro-optional">(optional)</span></label>
-                            <div className="macros-row">
-                                <div className="macro-input-wrapper">
-                                    <label htmlFor="macroCarbs" className="macro-label">Carbs (g)</label>
+                        <div className="ahful-form-group food-macros-group">
+                            <label className="ahful-label">Macros per Serving <span className="food-macro-optional">(optional)</span></label>
+                            <div className="food-macros-row">
+                                <div className="food-macro-input-wrapper">
+                                    <label htmlFor="macroCarbs" className="food-macro-label">Carbs (g)</label>
                                     <input
                                         id="macroCarbs"
                                         type="number"
@@ -449,10 +452,11 @@ export function FoodLog() {
                                         placeholder="0"
                                         value={macroCarbs}
                                         onChange={(e) => setMacroCarbs(e.target.value)}
+                                        className="ahful-input"
                                     />
                                 </div>
-                                <div className="macro-input-wrapper">
-                                    <label htmlFor="macroFat" className="macro-label">Fat (g)</label>
+                                <div className="food-macro-input-wrapper">
+                                    <label htmlFor="macroFat" className="food-macro-label">Fat (g)</label>
                                     <input
                                         id="macroFat"
                                         type="number"
@@ -461,10 +465,11 @@ export function FoodLog() {
                                         placeholder="0"
                                         value={macroFat}
                                         onChange={(e) => setMacroFat(e.target.value)}
+                                        className="ahful-input"
                                     />
                                 </div>
-                                <div className="macro-input-wrapper">
-                                    <label htmlFor="macroProtein" className="macro-label">Protein (g)</label>
+                                <div className="food-macro-input-wrapper">
+                                    <label htmlFor="macroProtein" className="food-macro-label">Protein (g)</label>
                                     <input
                                         id="macroProtein"
                                         type="number"
@@ -473,18 +478,19 @@ export function FoodLog() {
                                         placeholder="0"
                                         value={macroProtein}
                                         onChange={(e) => setMacroProtein(e.target.value)}
+                                        className="ahful-input"
                                     />
                                 </div>
                             </div>
                         </div>
-                        {errors && <div className="error-message">{errors}</div>}
-                        <div className="form-group">
-                            <label htmlFor="mealType">Meal Category</label>
+                        {errors && <div className="ahful-alert-error">{errors}</div>}
+                        <div className="ahful-form-group">
+                            <label htmlFor="mealType" className="ahful-label">Meal Category</label>
                             <select
                                 id="mealType"
                                 value={mealType}
                                 onChange={(e) => setMealType(e.target.value)}
-                                className="meal-select"
+                                className="ahful-select"
                                 >
                                 <option value="Breakfast">Breakfast</option>
                                 <option value="Lunch">Lunch</option>
@@ -492,43 +498,43 @@ export function FoodLog() {
                                 <option value="Snack">Snack</option>
                             </select>
                         </div>
-                        <button type="submit" className="btn-add">
+                        <button type="submit" className="ahful-btn ahful-btn-primary food-btn-add">
                             {editingId ? "Update Food" : "Add Food"}
                         </button>
-                        {editingId && <button type="button" className="btn-cancel" onClick={cancelEdit}>Cancel</button>}
+                        {editingId && <button type="button" className="ahful-btn ahful-btn-secondary food-btn-cancel" onClick={cancelEdit}>Cancel</button>}
                     </form>
                 </div>
 
 
 
                {/* Time Period Selector -------------------------------------------- */}
-               <div className="time-period-selector">
+               <div className="food-time-period-selector">
                 <button
-                    className={`period-btn ${timePeriod === 'daily' ? 'active' : ''}`}
+                    className={`food-period-btn ${timePeriod === 'daily' ? 'food-active' : ''}`}
                     onClick={() => setTimePeriod('daily')}
                 >
                     Daily
                 </button>
                 <button
-                    className={`period-btn ${timePeriod === 'weekly' ? 'active' : ''}`}
+                    className={`food-period-btn ${timePeriod === 'weekly' ? 'food-active' : ''}`}
                     onClick={() => setTimePeriod('weekly')}
                 >
                     Weekly
                 </button>
                 <button
-                    className={`period-btn ${timePeriod === 'monthly' ? 'active' : ''}`}
+                    className={`food-period-btn ${timePeriod === 'monthly' ? 'food-active' : ''}`}
                     onClick={() => setTimePeriod('monthly')}
                 >
                     Monthly
                 </button>
                 <button
-                    className={`period-btn ${timePeriod === 'yearly' ? 'active' : ''}`}
+                    className={`food-period-btn ${timePeriod === 'yearly' ? 'food-active' : ''}`}
                     onClick={() => setTimePeriod('yearly')}
                 >
                     Yearly
                 </button>
                 <button
-                    className={`favorite-filter-btn ${showFavoritesOnly ? 'active' : ''}`}
+                    className={`food-favorite-filter-btn ${showFavoritesOnly ? 'food-active' : ''}`}
                     onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
                     title="Show favorites only"
                 >
@@ -539,7 +545,7 @@ export function FoodLog() {
                 <DateNavigation />
 
                 {/* Nutrition Summary -------------------------------------------- */}
-                <div className="daily-summary">
+                <div className="food-daily-summary">
                     <h2>
                         {timePeriod === 'daily' && 'Daily Summary'}
                         {timePeriod === 'weekly' && 'Weekly Summary'}
@@ -547,62 +553,62 @@ export function FoodLog() {
                         {timePeriod === 'yearly' && 'Yearly Summary'}
                     </h2>
 
-                    <div className="calorie-totals">
-                      <div className="total-display">
-                        <span className="label">Total Calories:</span>
-                        <span className="value">
+                    <div className="food-calorie-totals">
+                      <div className="food-total-display">
+                        <span className="food-total-label">Total Calories:</span>
+                        <span className="food-total-value">
                             {periodTotalCalories}
                         </span>
                       </div>
                     </div>
 
                     {hasMacroData && (
-                        <div className="macro-totals-row">
-                            <div className="macro-total-item">
-                                <span className="macro-total-label">Carbs</span>
-                                <span className="macro-total-value">{Math.round(periodTotalCarbs)}g</span>
+                        <div className="food-macro-totals-row">
+                            <div className="food-macro-total-item">
+                                <span className="food-macro-total-label">Carbs</span>
+                                <span className="food-macro-total-value">{Math.round(periodTotalCarbs)}g</span>
                             </div>
-                            <div className="macro-total-item">
-                                <span className="macro-total-label">Fat</span>
-                                <span className="macro-total-value">{Math.round(periodTotalFat)}g</span>
+                            <div className="food-macro-total-item">
+                                <span className="food-macro-total-label">Fat</span>
+                                <span className="food-macro-total-value">{Math.round(periodTotalFat)}g</span>
                             </div>
-                            <div className="macro-total-item">
-                                <span className="macro-total-label">Protein</span>
-                                <span className="macro-total-value">{Math.round(periodTotalProtein)}g</span>
+                            <div className="food-macro-total-item">
+                                <span className="food-macro-total-label">Protein</span>
+                                <span className="food-macro-total-value">{Math.round(periodTotalProtein)}g</span>
                             </div>
                         </div>
                     )}
 
                     </div>
                     <div className="food-count">
-                        <span className="label">Items Logged:</span>
-                        <span className="value">{filteredFoods.length}</span>
+                        <span className="food-count-label">Items Logged:</span>
+                        <span className="food-count-value">{filteredFoods.length}</span>
                     </div>
                 </div>
 
 
 
         {/* Logged Foods List */}
-        <div className="logged-foods-section">
-            <div className="search-box">
+        <div className="food-logged-section">
+            <div className="food-search-box">
                 <input
                     type="text"
                     placeholder="Search foods..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="search-input"
+                    className="ahful-input"
                 />
             </div>
             <h2>{rangeLabel} Logged Foods</h2>
             {filteredFoods.length === 0 ? (
-                <p className="empty-message">No foods logged for this date range yet. Try another day or add a food item.</p>
+                <p className="food-empty-message">No foods logged for this date range yet. Try another day or add a food item.</p>
             ) : (
-                <div className="foods-list">
+                <div className="food-list">
                     {["Breakfast", "Lunch", "Dinner", "Snack"].map((meal) => (
                         mealGroups[meal].length > 0 && (
-                        <div key={meal} className="meal-section">
-                            <h3 className="meal-header">{meal}</h3>
-                            <div className="meal-items">
+                        <div key={meal} className="food-meal-section">
+                            <h3 className="food-meal-header">{meal}</h3>
+                            <div className="food-meal-items">
                             {mealGroups[meal].map((food) => (
                                 <div key={food.id} className="food-item">
                                     <div className="food-details">
@@ -622,28 +628,30 @@ export function FoodLog() {
                                         )}
                                     </div>
                             <div className="food-info">
-                                <span className="calories-badge">{food.totalCalories} cal</span>
-                                <span className="time-badge">{food.timestamp}</span>
+                                <span className="food-calories-badge">{food.totalCalories} cal</span>
+                                <span className="food-time-badge">{food.timestamp}</span>
                             </div>
-                            <button
-                                className="btn-favorite"
-                                onClick={() => toggleFavorite(food.id)}
-                                title={food.favorite ? "Remove from favorites" : "Add to favorites"}
-                            >
-                                {food.favorite ? '⭐' : '☆'}
-                            </button>
-                            <button
-                                className="btn-edit"
-                                onClick={() => startEdit(food)}
-                            >
-                                Edit
-                            </button>
-                            <button
-                                className="btn-remove"
-                                onClick={() => removeFood(food.id)}
-                            >
-                                X
-                            </button>
+                            <div className="food-item-actions">
+                                <button
+                                    className="food-btn-favorite"
+                                    onClick={() => toggleFavorite(food.id)}
+                                    title={food.favorite ? "Remove from favorites" : "Add to favorites"}
+                                >
+                                    {food.favorite ? '⭐' : '☆'}
+                                </button>
+                                <button
+                                    className="food-btn-edit"
+                                    onClick={() => startEdit(food)}
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    className="food-btn-remove"
+                                    onClick={() => removeFood(food.id)}
+                                >
+                                    X
+                                </button>
+                            </div>
                         </div>))}
                     </div>
                 </div>)))}

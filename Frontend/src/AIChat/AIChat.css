@@ -1,18 +1,20 @@
-.ai-chat-page {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    box-sizing: border-box;
-    width: 100%;
-    height: calc(100vh - 7vh);
-    height: calc(100dvh - 7vh);
-    overflow: hidden;
-    padding: 1rem;
-    background-color: var(--color-bg);
+/* AI Chat Page Layout Styles (.aicha-*) — Mobile-First */
+
+.aicha-page {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  background-color: var(--color-bg);
+  overflow: hidden;
+  padding: 0;
 }
 
-@media (max-width: 1024px) {
-    .ai-chat-page {
-        padding: 0;
-    }
+/* Tablet breakpoint (>= 768px) */
+@media (min-width: 768px) {
+  .aicha-page {
+    padding: var(--space-md);
+  }
 }

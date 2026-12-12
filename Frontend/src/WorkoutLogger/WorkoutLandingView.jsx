@@ -48,38 +48,38 @@ export function WorkoutLandingView({
   };
 
   return (
-    <div className="workout-landing-container">
+    <div className="worlog-landing-container">
       {/* Page Title */}
-      <div className="workout-landing-header">
+      <div className="worlog-landing-header">
         <h1>My Workouts</h1>
-        <p className="workout-landing-subtitle">
+        <p className="worlog-landing-subtitle">
           Select a date on your calendar to view or log daily workouts.
         </p>
       </div>
 
-      <div className="workout-landing-columns">
+      <div className="worlog-landing-columns">
         {/* Left Column: Calendar & Daily Workouts List */}
-        <div className="workout-landing-col-main">
+        <div className="worlog-landing-col-main">
           {/* Calendar Widget */}
           <Calendar />
 
           {/* Quick Create Form */}
-          <div className="workout-card quick-create-card">
+          <div className="worlog-card worlog-quick-create-card">
             <h3>Add New Workout</h3>
-            <form onSubmit={handleCreateSubmit} className="quick-create-form">
+            <form onSubmit={handleCreateSubmit} className="worlog-quick-create-form">
               <input
                 type="text"
                 id="new-workout-name-textbox"
-                className="quick-create-input"
+                className="worlog-quick-create-input"
                 placeholder="Enter workout name (e.g. Chest & Triceps)..."
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
               />
 
-              <div className="quick-create-row">
+              <div className="worlog-quick-create-row">
                 <select
                   id="select-gym-dropdown"
-                  className="quick-create-select"
+                  className="worlog-quick-create-select"
                   value={selectedGymId}
                   onChange={(e) => setSelectedGymId(e.target.value)}
                 >
@@ -94,7 +94,7 @@ export function WorkoutLandingView({
                 <button
                   type="submit"
                   id="create-new-workout-button"
-                  className="quick-create-btn"
+                  className="worlog-quick-create-btn"
                   disabled={isCreating}
                 >
                   {isCreating ? "Creating..." : "Create Workout"}
@@ -104,42 +104,42 @@ export function WorkoutLandingView({
           </div>
 
           {/* Workouts for Selected Date */}
-          <div className="workout-card workouts-list-card">
-            <div className="workouts-list-header">
+          <div className="worlog-card worlog-workouts-list-card">
+            <div className="worlog-workouts-list-header">
               <h3>Workouts for {selectedDate}</h3>
-              <span className="workout-count-badge">
+              <span className="worlog-count-badge">
                 {dailyWorkouts.length} {dailyWorkouts.length === 1 ? "workout" : "workouts"}
               </span>
             </div>
 
             {dailyWorkouts.length === 0 ? (
-              <div className="no-workouts-box">
+              <div className="worlog-no-workouts-box">
                 <p>No workouts recorded for this day.</p>
-                <p className="no-workouts-sub">
+                <p className="worlog-no-workouts-sub">
                   Use the form above to start a workout, or select an existing template below.
                 </p>
               </div>
             ) : (
-              <div className="workouts-rows-list">
+              <div className="worlog-workouts-rows-list">
                 {dailyWorkouts.map((w, idx) => {
                   const gym = availableGyms.find((g) => g._id === w.gym_id);
                   const duration = formatDuration(w);
                   return (
                     <div
                       key={w._id}
-                      className="workout-row-item"
+                      className="worlog-row-item"
                       onClick={() => onSelectWorkout(w)}
                     >
-                      <div className="workout-row-left">
-                        <span className="workout-index-num">#{idx + 1}</span>
-                        <div className="workout-row-info">
-                          <h4 className="workout-row-title">{w.title || `Workout #${idx + 1}`}</h4>
-                          <div className="workout-row-meta">
-                            <span className="workout-gym-tag">
+                      <div className="worlog-row-left">
+                        <span className="worlog-index-num">#{idx + 1}</span>
+                        <div className="worlog-row-info">
+                          <h4 className="worlog-row-title">{w.title || `Workout #${idx + 1}`}</h4>
+                          <div className="worlog-row-meta">
+                            <span className="worlog-gym-tag">
                               📍 {gym?.name || "No Gym"}
                             </span>
                             {duration && (
-                              <span className="workout-duration-tag">
+                              <span className="worlog-duration-tag">
                                 ⏱ {duration}
                               </span>
                             )}
@@ -147,11 +147,11 @@ export function WorkoutLandingView({
                         </div>
                       </div>
 
-                      <div className="workout-row-right" onClick={(e) => e.stopPropagation()}>
+                      <div className="worlog-row-right" onClick={(e) => e.stopPropagation()}>
                         {/* Favorite toggle */}
                         <button
                           type="button"
-                          className={`row-favorite-btn ${w.favorite ? "active" : ""}`}
+                          className={`worlog-row-favorite-btn ${w.favorite ? "worlog-active" : ""}`}
                           onClick={() => onToggleFavorite(w._id)}
                           title={w.favorite ? "Favorited" : "Favorite"}
                         >
@@ -161,7 +161,7 @@ export function WorkoutLandingView({
                         {/* Open / Edit Pencil */}
                         <button
                           type="button"
-                          className="row-edit-btn"
+                          className="worlog-row-edit-btn"
                           onClick={() => onSelectWorkout(w)}
                           title="Open Workout"
                         >
@@ -171,7 +171,7 @@ export function WorkoutLandingView({
                         {/* Delete Button */}
                         <button
                           type="button"
-                          className="row-delete-btn"
+                          className="worlog-row-delete-btn"
                           onClick={() => {
                             if (window.confirm(`Delete "${w.title}"?`)) {
                               onDeleteWorkout(w._id);
@@ -191,14 +191,14 @@ export function WorkoutLandingView({
         </div>
 
         {/* Right Column: Templates Quick-Launch & History Graph */}
-        <div className="workout-landing-col-side">
+        <div className="worlog-landing-col-side">
           {/* Templates Quick Start */}
-          <div className="workout-card templates-quick-card">
-            <div className="templates-quick-header">
+          <div className="worlog-card worlog-templates-quick-card">
+            <div className="worlog-templates-quick-header">
               <h3>Templates Quick Start</h3>
               <button
                 type="button"
-                className="templates-toggle-btn"
+                className="worlog-templates-toggle-btn"
                 onClick={() => navigate("/Templates")}
                 title="Browse all workout templates"
               >
@@ -206,9 +206,9 @@ export function WorkoutLandingView({
               </button>
             </div>
 
-            <div className="templates-chip-list">
+            <div className="worlog-templates-chip-list">
               {templates.length === 0 ? (
-                <p className="templates-empty-text">
+                <p className="worlog-templates-empty-text">
                   No workout templates saved yet. You can save any active workout as a template!
                 </p>
               ) : (
@@ -216,11 +216,11 @@ export function WorkoutLandingView({
                   <button
                     key={tpl._id}
                     type="button"
-                    className="template-chip-item"
+                    className="worlog-template-chip-item"
                     onClick={() => onStartFromTemplate(tpl)}
                   >
-                    <span className="template-chip-title">{tpl.title || "Template"}</span>
-                    <span className="template-chip-action">+ Start</span>
+                    <span className="worlog-template-chip-title">{tpl.title || "Template"}</span>
+                    <span className="worlog-template-chip-action">+ Start</span>
                   </button>
                 ))
               )}
@@ -228,10 +228,10 @@ export function WorkoutLandingView({
           </div>
 
           {/* Graph of History */}
-          <div className="workout-card graph-card-wrapper">
-            <div className="graph-card-header">
+          <div className="worlog-card worlog-graph-card-wrapper">
+            <div className="worlog-graph-card-header">
               <h3>Workout History</h3>
-              <span className="graph-card-desc">Weekly consistency</span>
+              <span className="worlog-graph-card-desc">Weekly consistency</span>
             </div>
             <WorkoutChart defaultWeeks={6} />
           </div>

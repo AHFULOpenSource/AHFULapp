@@ -3,15 +3,12 @@ import { Outlet } from "react-router-dom";
 import { Header } from "./Header.jsx";
 import { Footer } from "./Footer.jsx";
 import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { CalendarButton } from "./Calendar/CalendarButton.jsx";
 import { useTutorial } from "./Auth/useTutorial.js";
 import { TutorialOverlay } from "./Auth/TutorialOverlay.jsx";
 
 
 export function Layout() {
     const [isNavOpen, setIsNavOpen] = useState(false);
-    const theme = useSelector((state) => state.setting.theme);
     const {
         isActive: tutorialActive,
         currentStep,
@@ -23,28 +20,47 @@ export function Layout() {
     } = useTutorial();
 
     const toggleNav = () => {
-        setIsNavOpen(!isNavOpen);
+        setIsNavOpen((prev) => !prev);
     };
 
     const closeNav = () => {
         setIsNavOpen(false);
     };
 
-    // Apply theme globally whenever it changes
+    // Lock body scroll while the mobile full-screen drawer is open
     useEffect(() => {
-        if (theme === "dark") {
-            document.body.classList.add("dark");
-        } else {
-            document.body.classList.remove("dark");
+        document.body.classList.toggle("ahful-nav-open", isNavOpen);
+        return () => {
+            document.body.classList.remove("ahful-nav-open");
+        };
+    }, [isNavOpen]);
+
+    // Close mobile drawer when resizing up to tablet/desktop
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return undefined;
         }
-    }, [theme]);
+        const mediaQuery = window.matchMedia("(min-width: 768px)");
+        const handleMediaChange = (e) => {
+            if (e.matches) {
+                setIsNavOpen(false);
+            }
+        };
+        if (mediaQuery.matches) {
+            setIsNavOpen(false);
+        }
+        mediaQuery.addEventListener("change", handleMediaChange);
+        return () => {
+            mediaQuery.removeEventListener("change", handleMediaChange);
+        };
+    }, []);
 
     return (
         <>
-            <main>
+            <main className="ahful-main">
             <Header onMenuToggle={toggleNav} isMenuOpen={isNavOpen} onNavClick={closeNav} />
             <Navbar isOpen={isNavOpen} onNavClick={closeNav} />
-            <div className="page-content">
+            <div className="ahful-page-content">
                 <Outlet />
                 {tutorialActive && currentStepData && (
                     <TutorialOverlay

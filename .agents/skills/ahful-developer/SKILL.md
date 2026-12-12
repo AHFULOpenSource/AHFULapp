@@ -26,13 +26,14 @@ Comprehensive engineering workflow for `AHFULOpenSource`. Always obey the root [
    - Register new Redux slices in `Frontend/src/store.jsx`.
    - Register new page routes in `Frontend/src/AHFULApp.jsx` and sidebar links in `Frontend/src/navbar.jsx`.
    - Import `API_BASE_URL` from `Frontend/src/ApiConfig.js` for all Backend `fetch()` calls (never hardcode `http://localhost:5000` or `https://api.ahful.app`).
-2. **Follow styling conventions**:
-   - Use theme tokens (`var(--...)`) from `Frontend/src/Stylesheets/Themes/Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) rather than hardcoding colors or font sizes.
-   - Reuse shared containers in `Frontend/src/siteStyles.css` (`.solo-page-container`, `.dual-page-container`).
+2. **Follow styling conventions (4-Layer Mobile-First CSS Standard)**:
+   - Use theme tokens (`var(--...)`) from `Frontend/src/Stylesheets/Themes/Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) — zero hardcoded hex/`rgb()`/`rgba()`/named colors outside `Themes/`.
+   - Reuse Layer 2–3 global primitives from `Frontend/src/Stylesheets/` (`Layout.css`, `Components.css`: `.ahful-card*`, `.ahful-grid*`, `.ahful-btn*`, `.ahful-form*`, `.ahful-modal-*`, `.ahful-fab`/`ahful-fab-left`/`ahful-fab-right`, `.solo-page-container`, `.dual-page-*`; imported once in `Frontend/src/Main.jsx`).
+   - Scope every selector inside feature `PascalCase` CSS files using that folder's 3–6 letter prefix (`CodingStyle.md` / `Frontend/test/CssStandard.test.js`), write mobile-first base styles with `@media (min-width: 768px)` and `@media (min-width: 1200px)` only, and never use inline `style={{...}}`, `!important`, or CSS ID selectors (including class-based `useTutorial.js` selectors).
 3. **Add/update tests** under `Frontend/test/` (`node --test`).
 4. **Verify**:
-   - Run `npm --prefix Frontend test` and `npm --prefix Frontend run build`.
-   - Confirm zero compile/bundling errors before handing off.
+   - Run `npm --prefix Frontend test` (includes `CssStandard.test.js`) and `npm --prefix Frontend run build`.
+   - Confirm zero compile/bundling/standard-gate errors before handing off.
 
 ---
 

@@ -12,7 +12,7 @@ npm --prefix Frontend test
 npm --prefix Frontend run build
 ```
 
-- **Tests (`Frontend/test/`)**: `AuthSession.test.js`, `SocialWall.test.js`, `WorkoutSearch.test.js`, `WorkoutTimer.test.js`, `WorkoutTitles.test.js`, `unit.test.js`. Currently assert utilities, CSS/theme tokens, component structures, and extracted logic rather than full DOM rendering.
+- **Tests (`Frontend/test/`)**: `AuthSession.test.js`, `CssStandard.test.js`, `DashboardChartsCache.test.js`, `SocialWall.test.js`, `WorkoutSearch.test.js`, `WorkoutTimer.test.js`, `WorkoutTitles.test.js`, `unit.test.js`. Includes full CI-parity enforcement of the 4-layer CSS standard, token parity, feature prefixes, inline-style ban, PascalCase CSS filenames, and case-sensitive relative imports via `node --test`.
 - **Browser verification**: Spin up `npm --prefix Frontend run dev` (or verify UI in browser) when requested or when visually debugging UI changes.
 
 ---
@@ -47,8 +47,8 @@ python3 -m compileall -q Backend/APIRoutes Backend/Services Backend/DataModels B
 ## 3. Linting Setup Status
 
 - `LintAll.sh` exists at the repo root (`CheckPascalCase.py` + `pylint` + `npx eslint`).
-- Frontend `eslint` dependencies are not currently installed in `Frontend/package.json` (`npm --prefix Frontend run lint` fails with `eslint: command not found`), and `Frontend/biome.json` is not wired into scripts.
-- Until linting setup is completed, enforce [CodingStyle.md](../../../../README/Developer/CodingStyle.md) manually on all new files and code, and run `CheckPascalCase.py` for Backend changes.
+- Frontend `eslint` dependencies are not installed in `Frontend/package.json` or CI (`Frontend/biome.json` has also been removed). Instead of extra npm dependencies, `Frontend/test/CssStandard.test.js` enforces CSS standards, `PascalCase` `.css` filenames, and case-sensitive relative imports during `npm --prefix Frontend test` (matching `.github/workflows/ci-checks.yml`).
+- Follow [CodingStyle.md](../../../../README/Developer/CodingStyle.md) for JS/JSX/Python naming rules, and run `CheckPascalCase.py` for Backend changes.
 
 ---
 

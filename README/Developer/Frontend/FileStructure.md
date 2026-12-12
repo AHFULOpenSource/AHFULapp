@@ -6,8 +6,7 @@ Feature folders under `Frontend/src/` group each feature's React components (`.j
 Frontend/
 ├── .env                                            !!! You will need to create this (see README/Developer/Frontend/FrontendSetup.md)
 ├── .firebaserc                                     --- Firebase project alias configuration
-├── biome.json                                      --- Biome configuration file (present; not currently wired into CI/scripts)
-├── eslint.config.cjs                               --- ESLint rules configuration (linting setup in progress)
+├── eslint.config.cjs                               --- ESLint rules reference configuration
 ├── firebase.json                                   --- Firebase Hosting configuration (serves dist/ with SPA rewrite)
 ├── index.html                                      --- Initial Entry Point into Application (loads src/Main.jsx)
 ├── package-lock.json
@@ -27,6 +26,10 @@ Frontend/
 │   ├── manifest.webmanifest                        --- Web app manifest (Android / PWA metadata & icons)
 │   └── icons/                                      --- PNG favicons & PWA home screen icons (32, 192, 512, maskable)
 ├── test/                                           ### Frontend Tests Dir (run with `npm test` via `node --test`)
+│   ├── AuthSession.test.js                         --- Auth slice & SessionManager interceptor tests
+│   ├── CssStandard.test.js                         --- 4-layer CSS standard, token parity, prefix & case-import tests
+│   ├── DashboardChartsCache.test.js                --- Dashboard chart Redux cache guard tests
+│   ├── SocialWall.test.js                          --- SocialWall slice & UI wiring tests
 │   ├── unit.test.js                                --- Utilities, CSS/theme tokens, layout, profile, and WorkoutLogger checks
 │   ├── WorkoutSearch.test.js                       --- Exercise search & filtering unit tests
 │   ├── WorkoutTimer.test.js                        --- Workout autosave & timer queue unit tests
@@ -38,12 +41,11 @@ Frontend/
     ├── Header.jsx                                  --- Header bar with Profile link, mobile menu toggle, and Logout button
     ├── Layout.jsx                                  --- Navigation Setup and Page Shell Template
     ├── Loading.jsx                                 --- Loading fallback UI
-    ├── Main.jsx                                    --- Main App Entry Point, Holds Redux StoreProvider, PersistGate, and BrowserRouter
-    ├── navbar.jsx                                  --- Sidebar navigation links (gated on email verification) and TOS trigger
+    ├── Main.jsx                                    --- Main App Entry Point; imports 4-layer global CSS + StoreProvider & BrowserRouter
+    ├── navbar.jsx                                  --- Sidebar navigation links (gated on email verification)
     ├── QueryFunctions.js                           --- Frontend Wide Accessible functions (formatTime + shared workout/PE fetches)
-    ├── siteStyles.css                              --- Global stylesheet (containers, defaults, header, sidebar, loading, TOS, breakpoints)
     ├── store.jsx                                   --- Redux Toolkit Store with redux-persist
-    ├── TOS.jsx                                     --- Terms of Service component
+    ├── TOS.jsx                                     --- Terms of Service component (rendered beside Layout shell)
     ├── AIChat/                                     ### AI Fitness Chat Companion Dir
     │   ├── AIChat.css
     │   ├── AIChat.jsx
@@ -88,7 +90,8 @@ Frontend/
     │   ├── Dashboard.jsx
     │   ├── StreakCounter.css
     │   └── StreakCounter.jsx
-    ├── ExercisesCard/                              ### Exercise Picker & Cache Dir (uses global styles; no feature CSS)
+    ├── ExercisesCard/                              ### Exercise Picker & Cache Dir
+    │   ├── ExercisesCard.css
     │   ├── ExercisesCard.jsx
     │   ├── PullExercise.jsx
     │   ├── PullExerciseSlice.jsx                   --- Redux Slice for exercise catalog
@@ -120,13 +123,20 @@ Frontend/
     ├── MeasurementLogger/                          ### Body Measurement Logger Dir
     │   ├── MeasurementLogger.css
     │   └── MeasurementLogger.jsx
-    ├── SocialWall/                                 ### Friends & Shared Workouts Dir (uses global styles; no feature CSS)
+    ├── SocialWall/                                 ### Friends & Shared Workouts Dir
     │   ├── ExploreFriends.jsx
+    │   ├── PrivateMessagesTab.jsx
+    │   ├── PublicWallTab.jsx
     │   ├── socialApi.js
+    │   ├── SocialWall.css
+    │   ├── SocialWallSlice.js
     │   └── SocialWorkouts.jsx
-    ├── Stylesheets/                                ### Global Theme Tokens Dir
+    ├── Stylesheets/                                ### 4-Layer Global Stylesheets Dir (imported in Main.jsx)
+    │   ├── Base.css                                --- Zero-specificity :where(...) base element defaults & border-box reset
+    │   ├── Components.css                          --- Shared .ahful-card, .ahful-grid, .ahful-btn, .ahful-fab, modals & badges
+    │   ├── Layout.css                              --- Mobile-first .ahful-* shell, header, drawer/sidebar, footer & page wrappers
     │   └── Themes/
-    │       ├── Darkmode.css                        --- `.dark` CSS variable overrides
+    │       ├── Darkmode.css                        --- `.dark` CSS variable overrides (1:1 parity with Lightmode.css)
     │       └── Lightmode.css                       --- `:root` CSS design tokens
     ├── Tasks/                                      ### Tasks & Dashboard Task Todo Dir
     │   ├── DashboardTaskTodoItem.jsx
@@ -134,9 +144,10 @@ Frontend/
     │   ├── ExploreTasks.css
     │   ├── ExploreTasks.jsx
     │   └── QueryFunctions-Tasks.js
-    ├── Templates/                                  ### Workout Templates Dir (uses global styles; no feature CSS)
+    ├── Templates/                                  ### Workout Templates Dir
     │   ├── PullTemplateSlice.js                    --- Redux Slice for workout templates
     │   ├── QueryFunctions-Templates.js
+    │   ├── Templates.css
     │   └── Templates.jsx
     └── WorkoutLogger/                              ### Two-Screen Workout Logger, HeatMap & Autosave Dir
         ├── ActiveWorkoutView.jsx
@@ -157,9 +168,10 @@ Frontend/
 
 ### CSS Structure Summary
 
-- **Theme Tokens (`Frontend/src/Stylesheets/Themes/`)**: `Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) define shared CSS custom properties (`--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--accent-*`, `--calendar-*`, `--input-*`, `--button-*`, `--error-bg`, `--warning-bg`, `--success-bg`, `--highlight-*`).
-- **Global Styles (`Frontend/src/siteStyles.css`)**: Shared containers (`.solo-page-container`, `.dual-page-container`, `.dual-page-sub-left`, `.dual-page-sub-right`), footer, global input/button/table defaults, header, sidebar navbar, loading/TOS overlays, task favorite/recurring badges, and responsive breakpoints (`1024px`, `768px`, `480px`).
-- **Feature Styles (`Frontend/src/<Feature>/*.css`)**: Co-located feature stylesheets inside each feature folder (`ExercisesCard/`, `SocialWall/`, and `Templates/` currently rely on global styles without a dedicated `.css` file).
+- **Layer 1 — Theme Tokens (`Frontend/src/Stylesheets/Themes/`)**: `Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) define shared CSS custom properties with strict 1:1 parity (`--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--accent-*`, `--space-*`, `--z-*`, `--header-height`, `--sidebar-width-*`, `--fab-*`, overlays, tints, and form/button variables).
+- **Layer 2 — Base & Shell (`Frontend/src/Stylesheets/Base.css`, `Layout.css`)**: `Base.css` sets global `box-sizing: border-box` and zero-specificity `:where(...)` defaults; `Layout.css` styles the mobile-first `.ahful-*` app shell (header, centered `X` hamburger, opaque full-screen mobile drawer, persistent `200px`/`240px` sidebar, footer, loading, TOS, `.solo-page-container`, `.dual-page-*`) using breakpoints `@media (min-width: 768px)` and `@media (min-width: 1200px)`.
+- **Layer 3 — Shared Components (`Frontend/src/Stylesheets/Components.css`)**: Defines `.ahful-card*`, `.ahful-grid*`, `.ahful-btn*`, `.ahful-form*`, `.ahful-input`/`.ahful-select`/`.ahful-textarea`, `.ahful-modal-*`, `.ahful-alert-*`, `.ahful-badge`, `.ahful-todo-*`, and left/right floating buttons (`.ahful-fab`, `.ahful-fab-left`, `.ahful-fab-right`).
+- **Layer 4 — Feature Styles (`Frontend/src/<Feature>/*.css`)**: Co-located `PascalCase` stylesheets in all 14 feature folders, scoped exclusively by each feature's 3–6 letter prefix (`aicha-`, `auth-`, `cal-`, `dash-`, `execar-`, `fav-`, `food-`, `gym-`, `hisprs-`, `mealog-`, `socwal-`, `tasks-`, `templ-`, `worlog-`) with zero inline styles, zero `!important`, zero ID selectors, and zero hardcoded color literals (enforced by `Frontend/test/CssStandard.test.js`).
 
 ### Static Assets & Images (`images/` vs. `public/`)
 

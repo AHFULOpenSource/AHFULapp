@@ -1,55 +1,73 @@
-.today-food-chart {
+/* Today Food Chart Styles (.food-*) — Mobile-First */
+
+.food-chart-card {
   background: var(--input-bg);
-  border: 2px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
+  border: var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
   text-align: center;
   color: var(--text-primary);
 }
 
-.today-food-chart h3 {
+.food-chart-card h3 {
   margin: 0 0 12px;
   font-size: 1.2rem;
   color: var(--text-primary);
 }
 
-.today-food-chart .empty-message {
+.food-chart-empty {
   color: var(--text-secondary);
   font-style: italic;
-  margin: 8px 0;
+  margin: var(--space-sm) 0;
 }
 
-.today-food-chart .total-calories {
+.food-chart-total {
   font-size: 1.1rem;
-  font-weight: bold;
+  font-weight: var(--font-bold);
   color: var(--accent-blue);
-  margin-top: 8px;
+  margin-top: var(--space-sm);
 }
 
-.today-food-legend {
+.food-chart-legend {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: var(--space-sm);
   text-align: left;
 }
 
-.today-food-legend-item {
+.food-chart-legend-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   min-width: 0;
 }
 
-.today-food-legend-dot {
+.food-chart-legend-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   flex: 0 0 10px;
 }
 
-.today-food-legend-text {
-  color: #333;
+.food-chart-swatch-0 {
+  background-color: var(--accent-blue);
+}
+
+.food-chart-swatch-1 {
+  background-color: var(--accent-green);
+}
+
+.food-chart-swatch-2 {
+  background-color: var(--accent-yellow);
+}
+
+.food-chart-swatch-3 {
+  background-color: var(--accent-red);
+}
+
+.food-chart-legend-text {
+  color: var(--text-primary);
   font-size: 0.9rem;
   line-height: 1.3;
   word-break: break-word;

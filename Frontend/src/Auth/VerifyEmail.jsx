@@ -112,13 +112,13 @@ export function VerifyEmail() {
   ]);
 
   return (
-    <div className="email-verification-page">
-      <div className="verification-card">
+    <div className="auth-email-verification-page">
+      <div className="auth-verification-card">
         {state.phase === "processing" && (
           <>
-            <span className="verification-eyebrow">Verifying</span>
+            <span className="auth-verification-eyebrow">Verifying</span>
             <h1>Confirming your email...</h1>
-            <p className="verification-subtitle">
+            <p className="auth-verification-subtitle">
               Please wait a moment while we verify your email and unlock your account.
             </p>
           </>
@@ -126,13 +126,13 @@ export function VerifyEmail() {
 
         {state.phase === "verified" && (
           <>
-            <span className="verification-eyebrow">Email Verified</span>
+            <span className="auth-verification-eyebrow">Email Verified</span>
             <h1>Email verified successfully!</h1>
-            <p className="verification-subtitle">{state.message}</p>
-            <div className="verification-actions">
+            <p className="auth-verification-subtitle">{state.message}</p>
+            <div className="auth-verification-actions">
               <button
                 type="button"
-                className="login-button"
+                className="auth-login-button"
                 onClick={() => navigate(user || auth.currentUser ? "/Dashboard" : "/")}
               >
                 {user || auth.currentUser ? "Continue to Dashboard" : "Continue to Sign In"}
@@ -143,13 +143,13 @@ export function VerifyEmail() {
 
         {state.phase === "error" && (
           <>
-            <span className="verification-eyebrow">Verification Failed</span>
+            <span className="auth-verification-eyebrow">Verification Failed</span>
             <h1>Verification link expired or invalid</h1>
-            <div className="verification-status error">{state.message}</div>
-            <div className="verification-actions">
+            <div className="auth-verification-status error">{state.message}</div>
+            <div className="auth-verification-actions">
               <button
                 type="button"
-                className="login-button"
+                className="auth-login-button"
                 onClick={() => navigate(user || auth.currentUser ? "/NotVerified" : "/")}
               >
                 {user || auth.currentUser

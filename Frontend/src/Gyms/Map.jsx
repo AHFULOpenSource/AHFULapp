@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import "./Map.css";
-import "../siteStyles.css";
 
 // Leaflet styles are required for tiles/controls to render correctly
 import "leaflet/dist/leaflet.css";
@@ -173,30 +172,30 @@ export function Map() {
   // Note: gyms are identified by their `_id`. Locally-created gyms are prefixed with `local-`.
 
   return (
-    <div className="Map page-layout">
-      <header className="workout-title">
+    <div className="gym-page">
+      <header className="gym-title">
         <h1>Map</h1>
       </header>
 
-      <div className="map-and-form">
-        <div className="map-container">
+      <div className="gym-map-and-form">
+        <div className="gym-map-container">
           {/* Address search box */}
-          <p className="search-hint">Search for an address to update lat/long, or click the map to fill in all fields.</p>
-          <form onSubmit={handleAddressSearch} className="address-search">
+          <p className="gym-search-hint">Search for an address to update lat/long, or click the map to fill in all fields.</p>
+          <form onSubmit={handleAddressSearch} className="gym-address-search">
             <input
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
               placeholder="Search for an address..."
               disabled={isGeocoding}
             />
-            <button type="submit" disabled={isGeocoding}>
+            <button type="submit" className="ahful-btn ahful-btn-primary" disabled={isGeocoding}>
               {isGeocoding ? "..." : "Go"}
             </button>
           </form>
-          {geoError && <p className="geo-error">{geoError}</p>}
+          {geoError && <p className="gym-geo-error">{geoError}</p>}
 
           {/* MapContainer needs an explicit height (or a parent with height) to display tiles */}
-          <MapContainer center={position} zoom={13} scrollWheelZoom={false} style={{ height: "60vh", width: "100%" }}>
+          <MapContainer center={position} zoom={13} scrollWheelZoom={false} className="gym-map-canvas">
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -296,7 +295,7 @@ export function Map() {
               </label>
             </fieldset>
 
-            <div className="coords-row">
+            <div className="gym-coords-row">
               <label>
                 Latitude
                 <input
@@ -326,33 +325,33 @@ export function Map() {
               />
             </label>
 
-            <div className="form-actions">
-              <button type="submit" className="primary">Save</button>
+            <div className="gym-form-actions">
+              <button type="submit" className="ahful-btn ahful-btn-primary">Save</button>
             </div>
 
-            <p className="hint">Tip: click anywhere on the map to fill latitude/longitude and address.</p>
+            <p className="gym-hint">Tip: click anywhere on the map to fill latitude/longitude and address.</p>
           </form>
 
-          <div className="saved-list">
+          <div className="gym-saved-list">
             <h3>Saved gyms</h3>
             <div>
-              <button onClick={fetchGyms} disabled={loading} className="refresh-btn">
+              <button onClick={fetchGyms} disabled={loading} className="ahful-btn ahful-btn-secondary">
                 {loading ? "Refreshing..." : "Refresh"}
               </button>
             </div>
             {savedGyms.length === 0 ? (
-              <p className="muted">No saved gyms yet.</p>
+              <p className="gym-muted">No saved gyms yet.</p>
             ) : (
               <ul>
                 {savedGyms.map((gym) => (
                   <li key={gym._id}>
-                    <div className="saved-item">
+                    <div className="gym-saved-item">
                       <div>
-                                <strong>{gym.name} <span className="type-pill">{gym.type === 'home' ? 'Home' : 'Other'}</span></strong>
-                                  <div className="muted small">{gym.address}</div>
-                                  <div className="muted small">{gym.lat.toFixed ? gym.lat.toFixed(5) : gym.lat}, {gym.lng.toFixed ? gym.lng.toFixed(5) : gym.lng}</div>
+                                <strong>{gym.name} <span className="gym-type-pill">{gym.type === 'home' ? 'Home' : 'Other'}</span></strong>
+                                  <div className="gym-muted gym-small">{gym.address}</div>
+                                  <div className="gym-muted gym-small">{gym.lat.toFixed ? gym.lat.toFixed(5) : gym.lat}, {gym.lng.toFixed ? gym.lng.toFixed(5) : gym.lng}</div>
                       </div>
-                      <div className="saved-actions">
+                      <div className="gym-saved-actions">
                         <button onClick={() => removeGym(gym._id)} aria-label={`Remove ${gym.name}`}>Remove</button>
                       </div>
                     </div>

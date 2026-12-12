@@ -15,24 +15,25 @@ function DropdownRow({ label, options, value, onChange }) {
   }, []);
 
   return (
-    <div className="setting-row">
-      <span className="setting-label">{label}</span>
+    <div className="auth-setting-row">
+      <span className="auth-setting-label">{label}</span>
 
-      <div className="setting-control" ref={ref}>
+      <div className="auth-setting-control" ref={ref}>
         <button
-          className={`setting-action dropdown-trigger ${open ? "open" : ""}`}
+          type="button"
+          className={`auth-setting-action auth-dropdown-trigger ${open ? "open" : ""}`}
           onClick={() => setOpen(!open)}
         >
           <span>{value || "Select"}</span>
-          <span className="arrow">▾</span>
+          <span className="auth-dropdown-arrow">▾</span>
         </button>
 
         {open && (
-          <div className="dropdown-menu">
+          <div className="auth-dropdown-menu">
             {options.map((opt) => (
               <div
                 key={opt}
-                className={`dropdown-item ${value === opt ? "selected" : ""}`}
+                className={`auth-dropdown-item ${value === opt ? "selected" : ""}`}
                 onClick={() => {
                   onChange(opt);
                   setOpen(false);
@@ -50,16 +51,16 @@ function DropdownRow({ label, options, value, onChange }) {
 
 function ActionRow({ label, buttonText, onClick }) {
   return (
-    <div className="setting-row">
-      <span className="setting-label">{label}</span>
+    <div className="auth-setting-row">
+      <span className="auth-setting-label">{label}</span>
 
-      <div className="setting-control">
-        <button className="setting-action" onClick={onClick}>
+      <div className="auth-setting-control">
+        <button type="button" className="auth-setting-action" onClick={onClick}>
           {buttonText}
         </button>
       </div>
     </div>
-  ); 
+  );
 }
 
 export { DropdownRow, ActionRow };

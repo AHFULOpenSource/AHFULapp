@@ -8,45 +8,46 @@ export function TutorialOverlay({ step, totalSteps, title, message, highlightSel
     // Apply highlight for the provided selector whenever highlightSelector or step changes
     if (highlightRef.current) {
       // remove previous highlight
-      highlightRef.current.classList.remove('tutorial-highlight');
+      highlightRef.current.classList.remove('auth-tutorial-highlight');
       highlightRef.current = null;
     }
 
     if (highlightSelector) {
       const element = document.querySelector(highlightSelector);
       if (element) {
-        element.classList.add('tutorial-highlight');
+        element.classList.add('auth-tutorial-highlight');
         highlightRef.current = element;
       }
     }
 
     return () => {
       if (highlightRef.current) {
-        highlightRef.current.classList.remove('tutorial-highlight');
+        highlightRef.current.classList.remove('auth-tutorial-highlight');
         highlightRef.current = null;
       }
     };
   }, [highlightSelector, step]);
 
   const isLastStep = step === totalSteps - 1;
-  const progress = ((step + 1) / totalSteps) * 100;
+  const rawPct = totalSteps > 0 ? ((step + 1) / totalSteps) * 100 : 0;
+  const progressBucket = Math.min(100, Math.max(0, Math.round(rawPct / 5) * 5));
 
   return (
-    <div className="tutorial-overlay">
-      <div className="tutorial-progress-bar">
-        <div className="tutorial-progress-fill" style={{ width: `${progress}%` }} />
+    <div className="auth-tutorial-overlay">
+      <div className="auth-tutorial-progress-bar">
+        <div className={`auth-tutorial-progress-fill auth-tutorial-w-${progressBucket}`} />
       </div>
-      <div className="tutorial-tooltip">
-        <div className="tutorial-step-indicator">
+      <div className="auth-tutorial-tooltip">
+        <div className="auth-tutorial-step-indicator">
           Step {step + 1} of {totalSteps}
         </div>
-        <h3 className="tutorial-title">{title}</h3>
-        <p className="tutorial-message">{message}</p>
-        <div className="tutorial-buttons">
-          <button className="tutorial-skip-btn" onClick={onSkip}>
+        <h3 className="auth-tutorial-title">{title}</h3>
+        <p className="auth-tutorial-message">{message}</p>
+        <div className="auth-tutorial-buttons">
+          <button type="button" className="ahful-btn ahful-btn-ghost" onClick={onSkip}>
             Skip Tutorial
           </button>
-          <button className="tutorial-next-btn" onClick={isLastStep ? onComplete : onNext}>
+          <button type="button" className="ahful-btn ahful-btn-success" onClick={isLastStep ? onComplete : onNext}>
             {isLastStep ? 'Finish' : 'Next'}
           </button>
         </div>

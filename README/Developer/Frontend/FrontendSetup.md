@@ -61,26 +61,12 @@ Run the Frontend test suite from `Frontend/`:
 npm test
 ```
 
-This runs Node's built-in test runner (`node --test 'test/**/*.test.js'`) against the test files in `Frontend/test/` (`unit.test.js`, `WorkoutSearch.test.js`, `WorkoutTimer.test.js`, and `WorkoutTitles.test.js`).
+This runs Node's built-in test runner (`node --test 'test/**/*.test.js'`) against all Frontend test suites in `Frontend/test/`, including `CssStandard.test.js` (4-layer CSS compliance, 1:1 dark/light token parity, feature-prefix scoping, inline-style ban, PascalCase `.css` filenames, and case-sensitive relative import resolution).
 
-### Linting & Formatting (Work in Progress)
+### Linting & Code Standards
 
-- Follow the naming and code style conventions in [Coding Style & Linting](../CodingStyle.md) when creating new files or features.
-- `Frontend/eslint.config.cjs` defines the target ESLint rules (PascalCase filenames and camelCase variables), and `Frontend/biome.json` is also present in the repository; the linting setup is currently in progress.
-
-Current ES Lint Setup:
-- **Check imports and naming conventions**
-  ```bash
-  npx eslint "src/**/*.{js,jsx,ts,tsx}"
-  ```
-- **Or use the package script**
-  ```bash
-  npm run lint
-  ```
-- **Auto-fix issues**
-  ```bash
-  npm run lint:fix
-  ```
+- Follow the naming, CSS, and code style conventions in [Coding Style & Linting](../CodingStyle.md) when creating new files or features.
+- `Frontend/eslint.config.cjs` documents the target JS/JSX ESLint naming and import rules; ESLint dependencies are not installed in `Frontend/package.json` or CI, so `npm --prefix Frontend test` (`CssStandard.test.js`) enforces file-naming, case-sensitive relative imports, and CSS standards directly without additional dependencies.
 
 ### Environment Variables
 
@@ -88,21 +74,19 @@ Optional `Frontend/.env` variable:
 
 - `VITE_API_BASE_URL` *(optional locally; defaults to `http://localhost:5000/api` via `Frontend/src/ApiConfig.js`, and set to `https://api.ahful.app/api` during Production CI builds)*
 
-### CSS & Styling Structure
+### CSS & Styling Structure (4-Layer Mobile-First)
 
-- **Theme tokens**: Defined in `Frontend/src/Stylesheets/Themes/Lightmode.css` (`:root`) and `Frontend/src/Stylesheets/Themes/Darkmode.css` (`.dark`), covering `--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, and component-specific variables.
-- **Global stylesheet**: `Frontend/src/siteStyles.css` contains shared layout containers (`.solo-page-container`, `.dual-page-container`, `.dual-page-sub-left`, `.dual-page-sub-right`), footer, global input/button/table defaults, header, sidebar navbar, loading/TOS styles, and responsive media queries (`1024px`, `768px`, `480px`).
-- **Feature stylesheets**: Feature-specific styles live alongside each feature under `Frontend/src/<Feature>/` (for example `WorkoutLogger.css`, `Dashboard.css`, `Auth.css`, `Calendar.css`).
+- **Layer 1 — Theme tokens (`Frontend/src/Stylesheets/Themes/`)**: `Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) define design tokens (`--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--accent-*`, `--space-*`, `--z-*`, overlays, tints) with 1:1 key parity.
+- **Layer 2 — Base & Shell (`Frontend/src/Stylesheets/Base.css`, `Layout.css`)**: Zero-specificity defaults, global `border-box`, and the mobile-first `.ahful-*` app shell (header, centered hamburger `X`, opaque full-screen mobile drawer, persistent tablet/desktop sidebar, footer, loading, TOS, `.solo-page-container`, `.dual-page-*`) using `@media (min-width: 768px)` and `@media (min-width: 1200px)`.
+- **Layer 3 — Shared components (`Frontend/src/Stylesheets/Components.css`)**: Reusable `.ahful-card*`, `.ahful-grid*`, `.ahful-btn*`, `.ahful-form*`, `.ahful-modal-*`, `.ahful-alert-*`, `.ahful-badge`, `.ahful-todo-*`, and standardized left/right floating action buttons (`.ahful-fab`, `.ahful-fab-left`, `.ahful-fab-right`).
+- **Layer 4 — Feature stylesheets (`Frontend/src/<Feature>/*.css`)**: Co-located `PascalCase` CSS files inside all 14 feature folders, imported by their feature components (global Layers 1–3 are imported once in `Frontend/src/Main.jsx`).
 - **Guidelines for changes**:
-  - Use design tokens (`var(--...)`) from `Frontend/src/Stylesheets/Themes/` rather than hardcoding colors or font sizes
-  - Structure layouts using flexbox or grid
-  - Keep components consistent (background, border, radius, shadow)
-  - Use padding for internal spacing, margin for separation
-  - Avoid stacking large vertical padding (prevents extra lines)
-  - Let `.dark` in `Darkmode.css` handle dark mode overrides automatically (don't duplicate theme logic)
-  - Reuse existing classes in `siteStyles.css` before creating new ones
-  - Keep new feature styles modular in feature-specific CSS files using consistent naming (`.component-name`, `.component-element`)
-  - Test styles in both light and dark modes before finalizing
+  - Use design tokens (`var(--...)`) from `Frontend/src/Stylesheets/Themes/` — zero hardcoded hex, `rgb()`, `rgba()`, or named colors outside `Themes/`
+  - Reuse `.ahful-*` layout/component primitives before adding feature CSS
+  - Scope every class in feature stylesheets with its registered 3–6 letter prefix (`CodingStyle.md`), and avoid duplicate class definitions across files
+  - Write mobile-first base rules (`< 768px`) and expand only with `@media (min-width: 768px)` and `@media (min-width: 1200px)` (no `max-width` queries)
+  - Never use inline `style={{...}}`, `!important`, or CSS ID selectors
+  - Let `.dark` in `Darkmode.css` handle dark mode overrides automatically and test both light and dark modes manually across Mobile, Tablet, and Desktop viewports
 
 ### Muscle Map Library
 

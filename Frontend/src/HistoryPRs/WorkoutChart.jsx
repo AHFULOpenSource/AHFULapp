@@ -85,11 +85,11 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
 
   if (!userId) {
     return (
-      <div className="workout-chart-widget">
-        <div className="workout-chart-header">
+      <div className="hisprs-chart-widget">
+        <div className="hisprs-chart-header">
           <h3>Workout History</h3>
         </div>
-        <div className="workout-chart-empty">
+        <div className="hisprs-chart-empty">
           <p>Please log in to view workout history</p>
         </div>
       </div>
@@ -100,11 +100,11 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
 
   if (isLoading) {
     return (
-      <div className="workout-chart-widget">
-        <div className="workout-chart-header">
+      <div className="hisprs-chart-widget">
+        <div className="hisprs-chart-header">
           <h3>Workout History</h3>
         </div>
-        <div className="workout-chart-loading">
+        <div className="hisprs-chart-loading">
           <p>Loading workout data...</p>
         </div>
       </div>
@@ -113,28 +113,29 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
 
   if (fetchError) {
     return (
-      <div className="workout-chart-widget">
-        <div className="workout-chart-header">
+      <div className="hisprs-chart-widget">
+        <div className="hisprs-chart-header">
           <h3>Workout History</h3>
         </div>
-        <div className="workout-chart-error">
+        <div className="hisprs-chart-error">
           <p>Error loading workouts</p>
-          <button onClick={handleRetry} className="retry-btn">Retry</button>
+          <button type="button" onClick={handleRetry} className="ahful-btn ahful-btn-primary hisprs-retry-btn">Retry</button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="workout-chart-widget">
-      <div className="workout-chart-header">
+    <div className="hisprs-chart-widget">
+      <div className="hisprs-chart-header">
         <h3>Workout History</h3>
-        <div className="week-selector">
-          <span className="week-label">Weeks:</span>
+        <div className="hisprs-week-selector">
+          <span className="hisprs-week-label">Weeks:</span>
           {WEEK_OPTIONS.map((w) => (
             <button
+              type="button"
               key={w}
-              className={`week-btn ${weeks === w ? "active" : ""}`}
+              className={`hisprs-week-btn ${weeks === w ? "active" : ""}`}
               onClick={() => handleWeekChange(w)}
             >
               {w}
@@ -144,14 +145,14 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
       </div>
 
       {weeklyData.length === 0 ? (
-        <div className="workout-chart-empty">
+        <div className="hisprs-chart-empty">
           <p>No workouts recorded in the last {weeks} weeks</p>
         </div>
       ) : (
-        <div className="workout-chart-content">
+        <div className="hisprs-chart-content">
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={weeklyData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
               <XAxis
                 dataKey="week"
                 tick={{ fontSize: 11 }}
@@ -165,18 +166,18 @@ export function WorkoutChart({ defaultWeeks = 6, workouts: propWorkouts = null }
                 axisLine={false}
               />
               <Tooltip
-                contentStyle={{ fontSize: 12, borderRadius: 6, border: "1px solid #e5e7eb" }}
+                contentStyle={{ fontSize: 12, borderRadius: 6, border: "1px solid var(--color-border)", background: "var(--input-bg)", color: "var(--text-primary)" }}
                 formatter={(value) => [`${value} workout${value !== 1 ? 's' : ''}`, 'Count']}
               />
               <Bar
                 dataKey="workouts"
-                fill="#4f46e5"
+                fill="var(--accent-blue)"
                 name="Workouts"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>
-          <p className="workout-chart-summary">
+          <p className="hisprs-chart-summary">
             Total: {weeklyData.reduce((sum, d) => sum + d.workouts, 0)} workouts in {weeklyData.length} weeks
           </p>
         </div>

@@ -4,7 +4,12 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import "./TodayFoodChart.css";
 import { pullUserFood } from "./PullUserFoodSlice.js";
 
-const COLORS = ["#4f46e5", "#10b981", "#f59e0b", "#ef4444"];
+const COLORS = [
+  "var(--accent-blue)",
+  "var(--accent-green)",
+  "var(--accent-yellow)",
+  "var(--accent-red)",
+];
 
 export function TodayFoodChart() {
   const dispatch = useDispatch();
@@ -54,15 +59,15 @@ export function TodayFoodChart() {
   const loading = foodLoading && cachedFoods.length === 0;
 
   if (loading) {
-    return <div className="today-food-chart"><p>Loading...</p></div>;
+    return <div className="food-chart-card"><p>Loading...</p></div>;
   }
 
   if (data.length === 0) {
     return (
-      <div className="today-food-chart">
+      <div className="food-chart-card">
         <h3>Today's Calorie Breakdown</h3>
-        <p className="empty-message">No foods logged today</p>
-        <p className="total-calories">0 cal</p>
+        <p className="food-chart-empty">No foods logged today</p>
+        <p className="food-chart-total">0 cal</p>
       </div>
     );
   }
@@ -76,7 +81,7 @@ export function TodayFoodChart() {
   });
 
   return (
-    <div className="today-food-chart">
+    <div className="food-chart-card">
       <h3>Today's Calorie Breakdown</h3>
       <ResponsiveContainer width="100%" height={200}>
         <PieChart>
@@ -97,21 +102,20 @@ export function TodayFoodChart() {
           <Tooltip formatter={(value) => `${value} cal`} />
         </PieChart>
       </ResponsiveContainer>
-      <div className="today-food-legend">
+      <div className="food-chart-legend">
         {legendData.map((item, index) => (
-          <div className="today-food-legend-item" key={item.name}>
+          <div className="food-chart-legend-item" key={item.name}>
             <span
-              className="today-food-legend-dot"
-              style={{ backgroundColor: COLORS[index % COLORS.length] }}
+              className={`food-chart-legend-dot food-chart-swatch-${index % COLORS.length}`}
               aria-hidden="true"
             />
-            <span className="today-food-legend-text">
+            <span className="food-chart-legend-text">
               {item.name}: {item.percent}% ({item.calories} cal)
             </span>
           </div>
         ))}
       </div>
-      <p className="total-calories">{totalCalories} cal total</p>
+      <p className="food-chart-total">{totalCalories} cal total</p>
     </div>
   );
 }

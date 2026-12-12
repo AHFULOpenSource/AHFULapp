@@ -1,13 +1,12 @@
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
-import "./siteStyles.css";
 import { TOS } from "./TOS.jsx";
 import { auth } from "./firebase.js";
 import { GetFirebaseUser } from "./Auth/GetFirebaseUser.js";
 // import { API_BASE_URL } from "./ApiConfig.js";
 
-export function Navbar({ minHeight, isOpen = false, onNavClick = null }) {
+export function Navbar({ isOpen = false, onNavClick = null }) {
   const { user, loading: authLoading } = GetFirebaseUser();
   const emailVerified = user?.emailVerified;
   const [showTOS, setShowTOS] = useState(false);
@@ -19,7 +18,8 @@ export function Navbar({ minHeight, isOpen = false, onNavClick = null }) {
   };
 
   return (
-    <nav className={`sidebar ${isOpen ? "open" : "closed"}`} style={{ minHeight }}>
+    <>
+      <nav className={`ahful-sidebar ${isOpen ? "open" : "closed"}`}>
 
       {( !emailVerified) ? (
         <>
@@ -32,7 +32,7 @@ export function Navbar({ minHeight, isOpen = false, onNavClick = null }) {
           </NavLink>
 
           <button
-            to="/TOS"
+            type="button"
             onClick={() => setShowTOS(true)}
           >
             Terms of Service
@@ -140,15 +140,13 @@ export function Navbar({ minHeight, isOpen = false, onNavClick = null }) {
           </NavLink>
 
           <button
-            to="/TOS"
+            type="button"
             onClick={() => setShowTOS(true)}
           >
             Terms of Service
           </button>
         </>
         )}
-
-      <TOS isOpen={showTOS} onClose={() => setShowTOS(false)} />
 
       {/* { (user?.roles?.includes("Admin") && user?.email_verified == true) && (<a
         href={`${API_BASE_URL}/APIDocs`}
@@ -157,6 +155,9 @@ export function Navbar({ minHeight, isOpen = false, onNavClick = null }) {
         onClick={handleNavClick}>
         API Documentation
       </a>)} */}
-    </nav>
+      </nav>
+
+      <TOS isOpen={showTOS} onClose={() => setShowTOS(false)} />
+    </>
   );
 }

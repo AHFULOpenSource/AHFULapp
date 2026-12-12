@@ -23,25 +23,27 @@ Each feature folder groups React components (`.jsx`), feature API fetch helpers 
 
 | Feature Folder | Domain | Query / Logic File(s) | Redux Slice | Stylesheet(s) |
 |----------------|--------|-----------------------|-------------|---------------|
-| `AIChat/` | AI companion chat | `CompanionAI.js` | — | `AIChat.css`, `CompanionAI.css` |
-| `Auth/` | Firebase login/signup, profile, settings, verification, tutorial | `QueryFunctions-Auth.js`, `HandleAHFUL*.js`, `FetchUserSettings.js`, `GetFirebaseUser.js`, `WhoAmI.js`, `SettingsHook.jsx`, `ValidateAHFULPasswordPolicy.js`, `useTutorial.js` | `SettingsSlice.jsx` | `Auth.css`, `Profile.css`, `TutorialOverlay.css` |
-| `Calendar/` | Date picker & navigation | `UseCalendar.js` | `CalendarSlicer.jsx` | `Calendar.css`, `CalendarButton.css`, `DateNavigation.css` |
-| `Dashboard/` | Home dashboard & streaks | — | — | `Dashboard.css`, `StreakCounter.css` |
-| `ExercisesCard/` | Exercise picker & catalog | `QueryFunctions-Exercises.js` | `PullExerciseSlice.jsx` | *(uses global styles)* |
-| `Favorites/` | Favorites hub | `QueryFunctions-Favorties.js` *(sic)* | — | `FavoritesHub.css` |
-| `Food/` | Food log & nutrition chart | `QueryFunctions-Food.js` | `PullUserFoodSlice.js` | `FoodLog.css`, `TodayFoodChart.css` |
-| `Gyms/` | Leaflet map & OSM Nominatim geocoding (`reverseGeocode`, `forwardGeocode`) | `QueryFunctions-Gym.js` | — | `Map.css` |
-| `HistoryPRs/` | Workout history & PR charts | — | `PullPersonalExerciseSlice.js` | `ExploreWorkouts.css` |
-| `MeasurementLogger/` | Body measurements | — | — | `MeasurementLogger.css` |
-| `SocialWall/` | Friends & shared workouts | `socialApi.js` | — | *(uses global styles)* |
-| `Tasks/` | Tasks & dashboard task list | `QueryFunctions-Tasks.js` | — | `ExploreTasks.css` |
-| `Templates/` | Workout templates | `QueryFunctions-Templates.js` | `PullTemplateSlice.js` | *(uses global styles)* |
-| `WorkoutLogger/` | Two-screen workout logger, exercise drawer, set table, muscle heatmap, sharing, autosave | `QueryFunctions-WorkoutLogger.js`, `useAutosave.js` | `PullWorkoutSlice.js` | `WorkoutLogger.css`, `HeatMap.css` |
+| `AIChat/` | AI companion chat (`aicha-`) | `CompanionAI.js` | — | `AIChat.css`, `CompanionAI.css` |
+| `Auth/` | Firebase login/signup, profile, settings, verification, tutorial (`auth-`) | `QueryFunctions-Auth.js`, `HandleAHFUL*.js`, `FetchUserSettings.js`, `GetFirebaseUser.js`, `WhoAmI.js`, `SettingsHook.jsx`, `ValidateAHFULPasswordPolicy.js`, `useTutorial.js` | `SettingsSlice.jsx` | `Auth.css`, `Profile.css`, `TutorialOverlay.css` |
+| `Calendar/` | Date picker & navigation (`cal-`) | `UseCalendar.js` | `CalendarSlicer.jsx` | `Calendar.css`, `CalendarButton.css`, `DateNavigation.css` |
+| `Dashboard/` | Home dashboard & streaks (`dash-`) | — | — | `Dashboard.css`, `StreakCounter.css` |
+| `ExercisesCard/` | Exercise picker & catalog (`execar-`) | `QueryFunctions-Exercises.js` | `PullExerciseSlice.jsx` | `ExercisesCard.css` |
+| `Favorites/` | Favorites hub (`fav-`) | `QueryFunctions-Favorties.js` *(sic)* | — | `FavoritesHub.css` |
+| `Food/` | Food log & nutrition chart (`food-`) | `QueryFunctions-Food.js` | `PullUserFoodSlice.js` | `FoodLog.css`, `TodayFoodChart.css` |
+| `Gyms/` | Leaflet map & OSM Nominatim geocoding (`gym-`) | `QueryFunctions-Gym.js` | — | `Map.css` |
+| `HistoryPRs/` | Workout history & PR charts (`hisprs-`) | — | `PullPersonalExerciseSlice.js` | `ExploreWorkouts.css` |
+| `MeasurementLogger/` | Body measurements (`mealog-`) | — | — | `MeasurementLogger.css` |
+| `SocialWall/` | Friends & shared workouts (`socwal-`, `PublicWallTab.jsx`, `PrivateMessagesTab.jsx`) | `socialApi.js` | `SocialWallSlice.js` | `SocialWall.css` |
+| `Tasks/` | Tasks & dashboard task list (`tasks-`) | `QueryFunctions-Tasks.js` | — | `ExploreTasks.css` |
+| `Templates/` | Workout templates (`templ-`) | `QueryFunctions-Templates.js` | `PullTemplateSlice.js` | `Templates.css` |
+| `WorkoutLogger/` | Two-screen workout logger, exercise drawer, set table, muscle heatmap, sharing, autosave (`worlog-`) | `QueryFunctions-WorkoutLogger.js`, `useAutosave.js` | `PullWorkoutSlice.js` | `WorkoutLogger.css`, `HeatMap.css` |
 
-### CSS Layers
-1. **Theme Tokens (`Frontend/src/Stylesheets/Themes/`)**: `Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) define `--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--accent-*`, `--calendar-*`, `--input-*`, `--button-*`, `--error-bg`, `--warning-bg`, `--success-bg`, `--highlight-*`.
-2. **Global Styles (`Frontend/src/siteStyles.css`)**: Base element defaults (`body`, `main`, inputs, buttons, tables), containers (`.solo-page-container`, `.dual-page-container`, `.dual-page-sub-left`, `.dual-page-sub-right`), header, sidebar, footer, loading, TOS, badges, and breakpoints at `1024px`, `768px`, and `480px`.
-3. **Feature CSS (`Frontend/src/<Feature>/*.css`)**: Component/page-level styling.
+### 4-Layer Mobile-First CSS Architecture
+Global Layers 1–3 are imported once in strict cascade order in `Frontend/src/Main.jsx`:
+1. **Layer 1 — Theme Tokens (`Frontend/src/Stylesheets/Themes/`)**: `Lightmode.css` (`:root`) and `Darkmode.css` (`.dark`) define design tokens with strict 1:1 parity (`--color-*`, `--gradient-*`, `--text-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--accent-*`, `--space-*`, `--z-*`, `--header-height`, `--sidebar-width-*`, `--fab-*`, overlays, tints, focus rings).
+2. **Layer 2 — Base & Shell (`Frontend/src/Stylesheets/Base.css`, `Layout.css`)**: Zero-specificity `:where(...)` element resets and `.ahful-*` app shell (header, centered `40×40px` hamburger `X`, opaque full-screen mobile drawer, `200px` tablet / `240px` desktop sidebar, footer, loading, TOS, `.solo-page-container`, `.dual-page-*`).
+3. **Layer 3 — Shared Components (`Frontend/src/Stylesheets/Components.css`)**: Reusable `.ahful-card*`, `.ahful-grid*`, `.ahful-btn*`, `.ahful-form*`, `.ahful-input`/`.ahful-select`/`.ahful-textarea`, `.ahful-modal-*`, `.ahful-alert-*`, `.ahful-badge`, `.ahful-todo-*`, and left/right floating action buttons (`.ahful-fab`, `.ahful-fab-left`, `.ahful-fab-right`).
+4. **Layer 4 — Feature CSS (`Frontend/src/<Feature>/*.css`)**: Co-located `PascalCase` stylesheets strictly scoped with each feature's canonical 3–6 letter prefix, expanding mobile-first only via `@media (min-width: 768px)` and `@media (min-width: 1200px)` (enforced by `Frontend/test/CssStandard.test.js`).
 
 ---
 
@@ -73,6 +75,6 @@ Each feature folder groups React components (`.jsx`), feature API fetch helpers 
 
 - **Local-first DX & `main` → `Production` CI/CD**: Development runs 100% locally (`localhost:5173` ↔ `localhost:5000`); `deploy-staging.yml` is retired. PRs to `main` and `Production` run `.github/workflows/ci-checks.yml` (Frontend test/build/`npm audit`, Backend `compileall`/`pip-audit`). Merging `main` → `Production` runs path-filtered `.github/workflows/deploy-production.yml` (`Frontend/**` → Firebase Hosting `live` via keyless Workload Identity Federation `roles/firebasehosting.admin`; `Backend/**` → GCP VM SSH + `requirements.txt` install + systemd restart). Never install the full-access Firebase GitHub integration; maintainers may deploy ad-hoc UI previews locally via `(cd Frontend && firebase hosting:channel:deploy preview --expires 7d)`. See `README/Developer/Frontend/FirebaseHostingAndDeploy.md`.
 - **No active/dormant route inventory yet**: All routes under `Backend/APIRoutes/` should be treated carefully; don't delete routes or drivers unless requested.
-- **Linting WIP**: `eslint`, `eslint-plugin-import`, and `eslint-plugin-unicorn` are not yet in `Frontend/package.json`; `Frontend/biome.json` exists but is unused; `LintAll.sh` invokes bare `pylint` and `npx eslint`.
-- **Legacy filenames**: `navbar.jsx`, `store.jsx`, `siteStyles.css`, `firebase.js`, `socialApi.js`, and `Favorites/QueryFunctions-Favorties.js` remain as-is until a dedicated cleanup.
+- **Linting setup**: `eslint` packages are not installed in `Frontend/package.json` or CI (`eslint.config.cjs` serves as a naming/import rule reference). CSS rules, `PascalCase` `.css` filenames, theme token parity, inline-style prohibition, and case-sensitive relative JS/JSX imports are enforced natively by `Frontend/test/CssStandard.test.js` under `npm --prefix Frontend test` (`biome.json` and `siteStyles.css` have been removed).
+- **Legacy filenames**: `navbar.jsx`, `store.jsx`, `firebase.js`, `socialApi.js`, and `Favorites/QueryFunctions-Favorties.js` remain as-is until a dedicated cleanup.
 - **Backend doc lag**: `README/Developer/Backend/FileStructure.md` and `README/Developer/Backend/API.md` route table still list only an older subset of backend files.

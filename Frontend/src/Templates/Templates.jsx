@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import "./Templates.css";
 import { selectPersonalExercises } from "../HistoryPRs/PullPersonalExerciseSlice.js";
 import {pullTemplates, selectTemplates} from "./PullTemplateSlice.js";
 import { API_BASE_URL } from "../ApiConfig.js";
@@ -84,30 +85,29 @@ export function Templates() {
   }, [templateModal, exerciseNames]);
 
     return (
-    /* Left Column: Template/History */
-          <div className="add-template-form">
-            {/* Search Bar */}
-            <div className="dropdown-wrapper">
-              <input
-                type="text"
-                placeholder="Search templates..."
-                value={templateSearch}
-                onChange={(e) => setTemplateSearch(e.target.value)}
-                onKeyDown={exitOnEnter}
-              />
-        </div>
+      <div className="templ-root">
+        <div className="ahful-card templ-card">
+          <div className="templ-search-wrap">
+            <input
+              type="text"
+              className="ahful-input"
+              placeholder="Search templates..."
+              value={templateSearch}
+              onChange={(e) => setTemplateSearch(e.target.value)}
+              onKeyDown={exitOnEnter}
+            />
+          </div>
 
+          <div className="templ-instructions">
+            Select a template to apply
+          </div>
 
-        <div className="dropdown-instructions">
-          Select a template to apply
-        </div>
+          <div className="templ-list">
+            {templates.length === 0 && (
+              <div className="ahful-empty-state">No templates found</div>
+            )}
 
-        {/* Template List */}
-          {templates.length === 0 && (
-            <div className="dropdown-item">No templates found</div>
-          )}
-
-          {templates
+            {templates
               .filter((t) => {
                 const title = t?.title ?? "";
 
@@ -118,25 +118,34 @@ export function Templates() {
               .map((t, i) => (
                 <div
                   key={t._id ?? i}
-                  className="dropdown-item"
+                  className="templ-item"
                   onClick={() => {
                     handleApplyTemplate(t);
                   }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      handleApplyTemplate(t);
+                    }
+                  }}
                 >
-                  <span>Template Name: {t.title ?? "Unnamed Template"}</span>
-                  <br />
-                  <span>Created: {t.created_at ?? "Unknown Date"}</span>
-                  <br />
-                  <span>Notes: {t.notes ?? "No Notes"}</span>
+                  <span className="templ-item-title">{t.title ?? "Unnamed Template"}</span>
+                  <span className="templ-item-meta">Created: {t.created_at ?? "Unknown Date"}</span>
+                  <span className="templ-item-meta">Notes: {t.notes ?? "No Notes"}</span>
                 </div>
               ))}
+          </div>
+        </div>
+
         {templateModal && (
-          <div className="workout-modal-overlay" onClick={() => setTemplateModal(null)}>
-            <div className="workout-modal-content" onClick={(e) => e.stopPropagation()}>
-              <div className="workout-modal-header">
-                <h2>{templateModal.title || "Untitled Template"}</h2>
+          <div className="ahful-modal-overlay" onClick={() => setTemplateModal(null)}>
+            <div className="ahful-modal-content templ-modal-card" onClick={(e) => e.stopPropagation()}>
+              <div className="ahful-modal-header">
+                <h2 className="templ-modal-title">{templateModal.title || "Untitled Template"}</h2>
                 <button
-                  className="workout-modal-close"
+                  type="button"
+                  className="ahful-modal-close"
                   onClick={() => setTemplateModal(null)}
                   aria-label="Close modal"
                 >
@@ -144,62 +153,60 @@ export function Templates() {
                 </button>
               </div>
 
-              <div className="workout-modal-body">
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Template Name</label>
-                  <p className="workout-detail-value">{templateModal.title || "N/A"}</p>
+              <div className="ahful-modal-body">
+                <div className="templ-detail-section">
+                  <label className="templ-detail-label">Template Name</label>
+                  <p className="templ-detail-value">{templateModal.title || "N/A"}</p>
                 </div>
 
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Created</label>
-                  <p className="workout-detail-value">
+                <div className="templ-detail-section">
+                  <label className="templ-detail-label">Created</label>
+                  <p className="templ-detail-value">
                     {formatTemplateDate(templateModal.created_at)}
                   </p>
                 </div>
 
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Notes</label>
-                  <p className="workout-detail-value">{templateModal.notes || "No Notes"}</p>
+                <div className="templ-detail-section">
+                  <label className="templ-detail-label">Notes</label>
+                  <p className="templ-detail-value">{templateModal.notes || "No Notes"}</p>
                 </div>
 
-                <div className="workout-detail-section">
-                  <label className="workout-detail-label">Exercises</label>
+                <div className="templ-detail-section">
+                  <label className="templ-detail-label">Exercises</label>
                   {templateModal.exercises?.length ? (
-                    <div className="workout-exercises-list">
+                    <div className="templ-exercises-list">
                       {templateModal.exercises.map((exercise, idx) => (
-                        <div key={exercise.exercise_id || idx} className="workout-exercise-item">
-                          <div className="exercise-item-header">
-                            <span className="exercise-item-number">
-                              {exerciseNames[exercise.exercise_id] || "Unknown Exercise"}
-                            </span>
+                        <div key={exercise.exercise_id || idx} className="templ-exercise-item">
+                          <div className="templ-exercise-name">
+                            {exerciseNames[exercise.exercise_id] || "Unknown Exercise"}
                           </div>
                           {exercise.weight != null && Number(exercise.weight) > 0 && (
-                            <div className="exercise-item-detail">
-                              <span className="exercise-detail-label">Weight:</span>{" "}
+                            <div className="templ-exercise-detail">
+                              <span className="templ-exercise-detail-label">Weight:</span>{" "}
                               <span>{exercise.weight} lbs</span>
                             </div>
                           )}
                           {exercise.sets != null && Number(exercise.sets) > 0 && (
-                            <div className="exercise-item-detail">
-                              <span className="exercise-detail-label">Sets:</span>{" "}
+                            <div className="templ-exercise-detail">
+                              <span className="templ-exercise-detail-label">Sets:</span>{" "}
                               <span>{exercise.sets}</span>
                             </div>
                           )}
                           {exercise.reps != null && Number(exercise.reps) > 0 && (
-                            <div className="exercise-item-detail">
-                              <span className="exercise-detail-label">Reps:</span>{" "}
+                            <div className="templ-exercise-detail">
+                              <span className="templ-exercise-detail-label">Reps:</span>{" "}
                               <span>{exercise.reps}</span>
                             </div>
                           )}
                           {exercise.duration != null && Number(exercise.duration) > 0 && (
-                            <div className="exercise-item-detail">
-                              <span className="exercise-detail-label">Duration:</span>{" "}
+                            <div className="templ-exercise-detail">
+                              <span className="templ-exercise-detail-label">Duration:</span>{" "}
                               <span>{exercise.duration}s</span>
                             </div>
                           )}
                           {exercise.distance != null && Number(exercise.distance) > 0 && (
-                            <div className="exercise-item-detail">
-                              <span className="exercise-detail-label">Distance:</span>{" "}
+                            <div className="templ-exercise-detail">
+                              <span className="templ-exercise-detail-label">Distance:</span>{" "}
                               <span>{exercise.distance}m</span>
                             </div>
                           )}
@@ -207,14 +214,15 @@ export function Templates() {
                       ))}
                     </div>
                   ) : (
-                    <p className="workout-exercises-empty">No exercises recorded for this template</p>
+                    <p className="ahful-empty-state">No exercises recorded for this template</p>
                   )}
                 </div>
               </div>
 
-              <div className="workout-modal-actions">
+              <div className="ahful-modal-actions">
                 <button
-                  className="workout-modal-btn"
+                  type="button"
+                  className="ahful-btn ahful-btn-primary"
                   onClick={() => handleApplyTemplate(templateModal)}
                 >
                   Apply Template
@@ -223,6 +231,6 @@ export function Templates() {
             </div>
           </div>
         )}
-        </div>
+      </div>
     );
 }

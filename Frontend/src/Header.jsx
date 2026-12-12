@@ -3,9 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateSetting, setSettings, settingsInitialState } from "./Auth/SettingsSlice";
 import { updateUserSettings } from "./Auth/QueryFunctions-Auth.js";
 import { HandleAHFULSignOut } from "./Auth/HandleAHFULLogout.js";
-import "./siteStyles.css";
-import "./Stylesheets/Themes/Lightmode.css";
-import "./Stylesheets/Themes/Darkmode.css";
 import { auth } from "./firebase.js";
 
 export function Header({ onMenuToggle = null, isMenuOpen = false, onNavClick = null }) {
@@ -35,29 +32,33 @@ export function Header({ onMenuToggle = null, isMenuOpen = false, onNavClick = n
   };
 
   return (
-    <div className="header">
+    <div className="ahful-header">
       <button
-        className={`hamburger-menu ${isMenuOpen ? "active" : ""}`}
+        type="button"
+        className={`ahful-hamburger ${isMenuOpen ? "active" : ""}`}
         onClick={onMenuToggle}
         aria-label="Toggle menu"
+        aria-expanded={isMenuOpen}
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <NavLink to="/Dashboard" className="logo">AHFUL</NavLink>
-      <div className="header-right">
+      <NavLink to="/Dashboard" className="ahful-logo" onClick={() => { if (onNavClick) onNavClick(); }}>AHFUL</NavLink>
+      <div className="ahful-header-right">
         <button
-          className="theme-toggle"
+          type="button"
+          className="ahful-theme-toggle"
           onClick={handleThemeToggle}
           aria-label="Toggle theme"
           title={`Switch to ${theme === "light" ? "Dark" : "Light"} mode`}
         >
           {theme === "light" ? "🌙" : "☀️"}
         </button>
-        <NavLink to="/Profile" className="profile-link" onClick={() => { if (onNavClick) onNavClick(); }}>Profile</NavLink>
+        <NavLink to="/Profile" className="ahful-profile-link" onClick={() => { if (onNavClick) onNavClick(); }}>Profile</NavLink>
         <button
-          className="header-logout-btn"
+          type="button"
+          className="ahful-header-logout-btn"
           onClick={handleLogout}
           aria-label="Log out"
         >

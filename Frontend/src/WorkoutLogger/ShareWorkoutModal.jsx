@@ -89,30 +89,30 @@ export function ShareWorkoutModal({ workout, onClose }) {
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-content share-modal-content" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+    <div className="worlog-modal-backdrop" onClick={onClose}>
+      <div className="worlog-share-modal-content" onClick={(e) => e.stopPropagation()}>
+        <div className="worlog-modal-header">
           <h3>Share Workout</h3>
-          <button type="button" className="modal-close-btn" onClick={onClose}>
+          <button type="button" className="worlog-modal-close-btn" onClick={onClose}>
             ✕
           </button>
         </div>
 
-        <p className="share-modal-subtitle">
+        <p className="worlog-share-modal-subtitle">
           Share <strong>"{workout.title || "Workout"}"</strong> with an added friend so they can view and log it.
         </p>
 
-        <form onSubmit={handleShare} className="share-modal-form">
+        <form onSubmit={handleShare} className="worlog-share-modal-form">
           {loadingFriends ? (
-            <div className="share-friends-loading">Loading your friends list…</div>
+            <div className="worlog-share-friends-loading">Loading your friends list…</div>
           ) : friends.length > 0 ? (
-            <div className="form-group">
-              <label className="share-input-label" htmlFor="friend-select">
+            <div className="worlog-form-group">
+              <label className="worlog-share-input-label" htmlFor="friend-select">
                 Select Friend:
               </label>
               <select
                 id="friend-select"
-                className="share-friend-select share-email-input"
+                className="worlog-share-friend-select worlog-share-email-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={sharing}
@@ -127,24 +127,24 @@ export function ShareWorkoutModal({ workout, onClose }) {
               </select>
             </div>
           ) : (
-            <div className="share-no-friends-notice">
+            <div className="worlog-share-no-friends-notice">
               <p>You haven't added any friends yet.</p>
-              <p className="share-no-friends-sub">
+              <p className="worlog-share-no-friends-sub">
                 Connect with friends on the Explore Friends page to share workouts with them!
               </p>
             </div>
           )}
 
           {status.message && (
-            <div className={`share-status-message ${status.type}`}>
+            <div className={`worlog-share-status-message ${status.type ? `worlog-${status.type}` : ""}`}>
               {status.message}
             </div>
           )}
 
-          <div className="modal-actions">
+          <div className="worlog-modal-actions">
             <button
               type="button"
-              className="btn btn-secondary"
+              className="ahful-btn ahful-btn-secondary"
               onClick={onClose}
               disabled={sharing}
             >
@@ -153,7 +153,7 @@ export function ShareWorkoutModal({ workout, onClose }) {
             {friends.length > 0 && (
               <button
                 type="submit"
-                className="btn btn-primary share-submit-btn"
+                className="ahful-btn ahful-btn-primary worlog-share-submit-btn"
                 disabled={sharing || !email.trim()}
               >
                 {sharing ? "Sharing..." : "Send Workout"}

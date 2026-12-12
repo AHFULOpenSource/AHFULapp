@@ -1,274 +1,301 @@
 /* ==========================================================================
-   AHFUL Workout Logger Stylesheet
-   Two-Screen Mobile-First Architecture (Landing View & Active Workout View)
+   AHFUL Workout Logger Stylesheet (.worlog-*) — Mobile-First
+   Two-Screen Architecture (Landing View & Active Workout View)
    ========================================================================== */
 
-* {
-  box-sizing: border-box;
+@keyframes worlogFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* Number input spinner resets */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+@keyframes worlogSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.worlog-reps-input::-webkit-inner-spin-button,
+.worlog-reps-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-input[type="number"] {
+
+.worlog-reps-input {
   appearance: textfield;
   -moz-appearance: textfield;
+  text-align: center;
+  font-weight: var(--font-semibold);
+  font-size: 0.95rem;
+}
+
+.worlog-error-container {
+  max-width: 600px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
 }
 
 /* ──────────────────────────────────────────────────────────────────────────────
    1. SCREEN 1: WORKOUT LANDING VIEW (MY WORKOUTS)
    ────────────────────────────────────────────────────────────────────────────── */
 
-.workout-landing-container {
+.worlog-landing-container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: var(--space-md) var(--space-sm) var(--space-xl);
 }
 
-.workout-landing-header {
-  margin-bottom: 24px;
+.worlog-landing-header {
+  margin-bottom: var(--space-lg);
 }
 
-.workout-landing-header h1 {
-  font-size: 2rem;
+.worlog-landing-header h1 {
+  font-size: 1.75rem;
   margin: 0 0 6px 0;
   color: var(--text-primary);
 }
 
-.workout-landing-subtitle {
+.worlog-landing-subtitle {
   margin: 0;
   font-size: 0.95rem;
   color: var(--text-secondary);
 }
 
-/* Multi-column layout on Desktop, single continuous scroll on Mobile */
-.workout-landing-columns {
+.worlog-landing-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
   align-items: flex-start;
 }
 
-@media (max-width: 900px) {
-  .workout-landing-columns {
-    grid-template-columns: 1fr;
-  }
-}
-
-.workout-landing-col-main,
-.workout-landing-col-side {
+.worlog-landing-col-main,
+.worlog-landing-col-side {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
+  min-width: 0;
 }
 
-/* Generic Card in Workout Logger */
-.workout-card {
-  background: var(--gradient-card, var(--color-surface));
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg, 12px);
-  padding: 20px;
+.worlog-card {
+  background: var(--gradient-card);
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
   box-shadow: var(--shadow-sm);
   width: 100%;
   max-width: 100%;
-  box-sizing: border-box;
   overflow: hidden;
 }
 
-
 /* Quick Create Section */
-.quick-create-card h3 {
+.worlog-quick-create-card {
+  position: relative;
+}
+
+.worlog-quick-create-card h3 {
   margin: 0 0 14px 0;
   font-size: 1.15rem;
   color: var(--text-primary);
 }
 
-.quick-create-form {
+.worlog-quick-create-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.quick-create-input {
+.worlog-quick-create-input {
   width: 100%;
   padding: 12px 14px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
-  font-size: 0.95rem;
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
   color: var(--text-primary);
-  font-family: inherit;
 }
 
-.quick-create-input:focus {
+.worlog-quick-create-input:focus {
   outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
 }
 
-.quick-create-row {
-  display: flex;
-  gap: 12px;
-}
-
-@media (max-width: 500px) {
-  .quick-create-row {
-    flex-direction: column;
-  }
-}
-
-.quick-create-select {
-  flex: 1;
-  padding: 10px 12px;
-  background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
-  font-size: 0.9rem;
-  color: var(--text-primary);
-}
-
-.quick-create-btn {
-  padding: 10px 20px;
-  background: var(--accent-blue);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-md, 8px);
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.quick-create-btn:hover:not(:disabled) {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.quick-create-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Workouts List Card */
-.workouts-list-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.workouts-list-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 10px;
-}
-
-.workouts-list-header h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--text-primary);
-}
-
-.workout-count-badge {
-  font-size: 0.8rem;
-  background: var(--color-bg);
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  color: var(--text-secondary);
-}
-
-.no-workouts-box {
-  padding: 24px 16px;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.no-workouts-box p {
-  margin: 0 0 6px 0;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.no-workouts-sub {
-  font-size: 0.85rem !important;
-  color: var(--text-tertiary, #888);
-}
-
-.workouts-rows-list {
+.worlog-quick-create-row {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.workout-row-item {
+.worlog-quick-create-select {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--input-bg);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.worlog-quick-create-btn {
+  padding: 10px 20px;
+  background: var(--accent-blue);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-semibold);
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.worlog-quick-create-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.worlog-quick-create-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Workouts List Card */
+.worlog-workouts-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.worlog-workouts-list-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 16px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
-  cursor: pointer;
-  transition: all 0.2s ease;
+  border-bottom: var(--border-thin);
+  padding-bottom: 10px;
 }
 
-.workout-row-item:hover {
+.worlog-workouts-list-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.worlog-count-badge {
+  font-size: 0.8rem;
+  background: var(--color-bg);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: var(--border-thin);
+  color: var(--text-secondary);
+}
+
+.worlog-no-workouts-box {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.worlog-no-workouts-box p {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  font-weight: var(--font-medium);
+}
+
+.worlog-no-workouts-sub {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+}
+
+.worlog-workouts-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.worlog-row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px;
+  background: var(--color-bg);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.worlog-row-item:hover {
   border-color: var(--accent-blue);
   transform: translateY(-1px);
   box-shadow: var(--shadow-sm);
 }
 
-.workout-row-left {
+.worlog-row-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
-.workout-index-num {
-  font-weight: 700;
+.worlog-index-num {
+  font-weight: var(--font-bold);
   font-size: 0.9rem;
   color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.1);
-  padding: 4px 8px;
-  border-radius: 6px;
+  background: var(--accent-blue-tint);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
 }
 
-.workout-row-info {
+.worlog-row-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-xs);
+  min-width: 0;
 }
 
-.workout-row-title {
+.worlog-row-title {
   margin: 0;
   font-size: 1.05rem;
   color: var(--text-primary);
 }
 
-.workout-row-meta {
+.worlog-row-meta {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
-.workout-row-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.worlog-gym-tag,
+.worlog-duration-tag {
+  white-space: nowrap;
 }
 
-.row-favorite-btn {
+.worlog-row-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.worlog-row-favorite-btn {
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   font-size: 1.1rem;
   cursor: pointer;
   padding: 5px 8px;
@@ -276,31 +303,31 @@ input[type="number"] {
   transition: all 0.2s ease;
 }
 
-.row-favorite-btn.active {
-  color: #f59e0b;
-  border-color: #f59e0b;
+.worlog-row-favorite-btn.worlog-active {
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
 }
 
-.row-edit-btn {
+.worlog-row-edit-btn {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
 
-.row-edit-btn:hover {
+.worlog-row-edit-btn:hover {
   opacity: 0.9;
 }
 
-.row-delete-btn {
+.worlog-row-delete-btn {
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   padding: 6px 10px;
   font-size: 0.9rem;
   cursor: pointer;
@@ -308,98 +335,98 @@ input[type="number"] {
   transition: all 0.2s ease;
 }
 
-.row-delete-btn:hover {
+.worlog-row-delete-btn:hover {
   background: var(--accent-red);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-red);
 }
 
 /* Templates Quick Card */
-.templates-quick-header {
+.worlog-templates-quick-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.templates-quick-header h3 {
+.worlog-templates-quick-header h3 {
   margin: 0;
   font-size: 1.1rem;
   color: var(--text-primary);
 }
 
-.templates-toggle-btn {
+.worlog-templates-toggle-btn {
   background: transparent;
   border: none;
   color: var(--accent-blue);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
 }
 
-.templates-chip-list {
+.worlog-templates-chip-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-sm);
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border-thin);
 }
 
-.templates-empty-text {
+.worlog-templates-empty-text {
   font-size: 0.85rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
-.template-chip-item {
+.worlog-template-chip-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.template-chip-item:hover {
+.worlog-template-chip-item:hover {
   border-color: var(--accent-blue);
   background: var(--color-surface);
 }
 
-.template-chip-title {
+.worlog-template-chip-title {
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   color: var(--text-primary);
 }
 
-.template-chip-action {
+.worlog-template-chip-action {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--accent-blue);
 }
 
 /* Graph History Card */
-.graph-card-wrapper {
+.worlog-graph-card-wrapper {
   overflow: hidden;
 }
 
-.graph-card-header {
+.worlog-graph-card-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 14px;
 }
 
-.graph-card-header h3 {
+.worlog-graph-card-header h3 {
   margin: 0;
   font-size: 1.15rem;
   color: var(--text-primary);
 }
 
-.graph-card-desc {
+.worlog-graph-card-desc {
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
@@ -408,125 +435,128 @@ input[type="number"] {
    2. SCREEN 2: ACTIVE WORKOUT VIEW
    ────────────────────────────────────────────────────────────────────────────── */
 
-.active-workout-container {
+.worlog-active-container {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 16px 16px 80px;
+  padding: 12px 10px 90px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  box-sizing: border-box;
+  gap: 16px;
   overflow-x: hidden;
 }
 
-/* Top Bar */
-.active-workout-topbar {
+.worlog-active-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-thin);
 }
 
-.topbar-left {
+.worlog-topbar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-.back-btn {
+.worlog-back-btn {
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   padding: 7px 14px;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.back-btn:hover {
+.worlog-back-btn:hover {
   background: var(--color-surface);
   border-color: var(--accent-blue);
 }
 
-.autosave-badge {
+.worlog-autosave-status-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.worlog-autosave-badge {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 
-.autosave-badge.saved {
-  color: var(--accent-green, #10b981);
+.worlog-autosave-badge.worlog-saved {
+  color: var(--accent-green);
 }
 
-.autosave-badge.saving,
-.autosave-badge.pending {
-  color: var(--accent-blue, #3b82f6);
+.worlog-autosave-badge.worlog-saving,
+.worlog-autosave-badge.worlog-pending {
+  color: var(--accent-blue);
 }
 
-.autosave-badge.error {
-  color: var(--accent-red, #ef4444);
+.worlog-autosave-badge.worlog-error {
+  color: var(--accent-red);
 }
 
-.topbar-right {
+.worlog-topbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
-.workout-timer-pill {
+.worlog-timer-pill {
   display: flex;
   align-items: center;
   gap: 6px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  padding: 6px 12px;
+  border: var(--border-thin);
+  padding: 5px 10px;
   border-radius: 999px;
   cursor: pointer;
   font-family: monospace;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: var(--font-bold);
+  font-size: 0.85rem;
   color: var(--text-primary);
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
-.workout-timer-pill:hover {
+.worlog-timer-pill:hover {
   border-color: var(--accent-blue);
 }
 
-.topbar-action-btn {
-  padding: 6px 12px;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--color-border);
+.worlog-topbar-action-btn {
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  border: var(--border-thin);
   background: var(--color-bg);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.topbar-action-btn:hover {
+.worlog-topbar-action-btn:hover {
   background: var(--color-surface);
   border-color: var(--accent-blue);
 }
 
-.topbar-action-btn.favorite-btn.active {
-  color: #f59e0b;
-  border-color: #f59e0b;
+.worlog-topbar-action-btn.worlog-favorite-btn.worlog-active {
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
 }
 
 /* Active Workout Info Card */
-.active-workout-info-card {
-  padding: 16px 20px;
+.worlog-active-info-card {
+  padding: var(--space-md);
 }
 
-.active-workout-title-group {
+.worlog-active-title-group {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -534,140 +564,140 @@ input[type="number"] {
   gap: 14px;
 }
 
-.active-workout-title-input {
+.worlog-active-title-input {
   flex: 1;
-  min-width: 240px;
-  font-size: 1.4rem;
-  font-weight: 700;
+  min-width: 220px;
+  font-size: 1.35rem;
+  font-weight: var(--font-bold);
   border: none;
   background: transparent;
   color: var(--text-primary);
   border-bottom: 2px dashed transparent;
-  padding: 4px 0;
+  padding: var(--space-xs) 0;
   font-family: inherit;
 }
 
-.active-workout-title-input:hover,
-.active-workout-title-input:focus {
+.worlog-active-title-input:hover,
+.worlog-active-title-input:focus {
   border-bottom-color: var(--color-border);
   outline: none;
 }
 
-.active-workout-gym-row {
+.worlog-active-gym-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
-.gym-select-label {
+.worlog-gym-select-label {
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
-.gym-select-dropdown {
+.worlog-gym-select-dropdown {
   padding: 6px 10px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 0.85rem;
 }
 
 /* Heat Map Card */
-.heatmap-card-wrapper {
-  padding: 18px;
+.worlog-heatmap-card-wrapper {
+  padding: var(--space-md);
 }
 
-.heatmap-card-header {
+.worlog-heatmap-card-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 12px;
 }
 
-.heatmap-card-header h3 {
+.worlog-heatmap-card-header h3 {
   margin: 0;
   font-size: 1.15rem;
   color: var(--text-primary);
 }
 
-.heatmap-hint {
+.worlog-heatmap-hint {
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
 
 /* Exercises Section */
-.active-exercises-section {
+.worlog-active-exercises-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.exercises-section-header {
+.worlog-exercises-section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.exercises-section-header h3 {
+.worlog-exercises-section-header h3 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   color: var(--text-primary);
 }
 
-.add-exercise-trigger-btn {
-  padding: 8px 18px;
-  border-radius: var(--radius-md, 8px);
+.worlog-add-exercise-trigger-btn {
+  display: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
   background: var(--accent-blue);
-  color: #fff;
-  border: none;
+  color: var(--text-on-accent);
+  font-weight: var(--font-semibold);
   font-size: 0.9rem;
-  font-weight: 600;
+  border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.add-exercise-trigger-btn:hover {
+.worlog-add-exercise-trigger-btn:hover {
   opacity: 0.9;
   transform: translateY(-1px);
 }
 
-.empty-exercises-card {
+.worlog-empty-exercises-card {
   text-align: center;
-  padding: 36px 16px;
+  padding: var(--space-xl) var(--space-md);
 }
 
-.empty-exercises-card p {
+.worlog-empty-exercises-card p {
   color: var(--text-secondary);
-  margin-bottom: 16px;
-  font-size: 1.05rem;
+  margin: 0 0 var(--space-md) 0;
 }
 
-.exercises-accordion-list {
+.worlog-exercises-accordion-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.bottom-add-exercise-bar {
-  display: flex;
-  justify-content: center;
+.worlog-bottom-add-exercise-bar {
+  display: none;
+  margin-top: var(--space-xs);
 }
 
-.full-width-add-btn {
+.worlog-full-width-add-btn {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   background: var(--color-surface);
   border: 2px dashed var(--color-border);
-  border-radius: var(--radius-lg, 12px);
+  border-radius: var(--radius-lg);
   color: var(--accent-blue);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: var(--font-semibold);
+  font-size: 1rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.full-width-add-btn:hover {
+.worlog-full-width-add-btn:hover {
   background: var(--color-bg);
   border-color: var(--accent-blue);
 }
@@ -676,89 +706,89 @@ input[type="number"] {
    3. EXERCISE SET TABLE (ACCORDION CARDS & DETAILED SETS)
    ────────────────────────────────────────────────────────────────────────────── */
 
-.exercise-card {
-  background: var(--gradient-card, var(--color-surface));
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg, 12px);
+.worlog-exercise-card {
+  background: var(--gradient-card);
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: border-color 0.2s ease;
 }
 
-.exercise-card:hover {
-  border-color: rgba(59, 130, 246, 0.4);
+.worlog-exercise-card:hover {
+  border-color: var(--accent-blue-border);
 }
 
-.exercise-card-header {
+.worlog-exercise-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 18px;
+  padding: 12px 14px;
   background: var(--color-bg);
   cursor: pointer;
   user-select: none;
 }
 
-.exercise-card-title-group {
+.worlog-exercise-card-title-group {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
-.exercise-expand-indicator {
+.worlog-exercise-expand-indicator {
   font-size: 1rem;
   color: var(--text-secondary);
   width: 14px;
 }
 
-.exercise-card-title {
+.worlog-exercise-card-title {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: var(--font-bold);
   color: var(--text-primary);
 }
 
-.exercise-muscle-tag,
-.exercise-equipment-tag {
+.worlog-exercise-muscle-tag,
+.worlog-exercise-equipment-tag {
   font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   color: var(--text-secondary);
 }
 
-.exercise-card-actions {
+.worlog-exercise-card-actions {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.exercise-reorder-btn {
+.worlog-exercise-reorder-btn {
   background: transparent;
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   border-radius: 4px;
   font-size: 0.75rem;
   padding: 4px 8px;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.exercise-reorder-btn:hover:not(:disabled) {
+.worlog-exercise-reorder-btn:hover:not(:disabled) {
   border-color: var(--accent-blue);
   color: var(--accent-blue);
 }
 
-.exercise-reorder-btn:disabled {
+.worlog-exercise-reorder-btn:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 
-.exercise-delete-btn {
+.worlog-exercise-delete-btn {
   background: transparent;
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   border-radius: 4px;
   font-size: 0.85rem;
   padding: 4px 8px;
@@ -767,70 +797,92 @@ input[type="number"] {
   transition: all 0.15s ease;
 }
 
-.exercise-delete-btn:hover {
+.worlog-exercise-delete-btn:hover {
   background: var(--accent-red);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-red);
 }
 
 /* Accordion Body */
-.exercise-card-body {
-  padding: 16px 18px;
+.worlog-exercise-card-body {
+  padding: 12px;
 }
 
-.set-table-wrapper {
+.worlog-set-table-wrapper {
   overflow-x: auto;
 }
 
-.set-table {
+.worlog-set-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0 6px;
 }
 
-.set-table th {
-  font-size: 0.8rem;
-  font-weight: 600;
+.worlog-set-table th {
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
   text-transform: uppercase;
   color: var(--text-secondary);
   text-align: left;
-  padding: 6px 6px;
+  padding: 4px 2px;
 }
 
-.set-table .th-set { width: 48px; text-align: center; }
-.set-table .th-prev { width: 70px; text-align: center; }
-.set-table .th-weight { min-width: 105px; width: 120px; }
-.set-table .th-reps { min-width: 125px; width: 140px; } /* Reps is the widest column! */
-.set-table .th-done { width: 48px; text-align: center; }
-.set-table .th-actions { width: 66px; text-align: center; }
-
-/* Set Row Styling */
-.set-row {
-  background: var(--color-bg);
-  border-radius: 6px;
-  transition: all 0.2s ease;
-}
-
-.set-row td {
-  padding: 6px 6px;
-  vertical-align: middle;
-}
-
-.td-set,
-.td-prev,
-.td-done,
-.td-actions {
+.worlog-set-table .worlog-th-set {
+  width: 38px;
   text-align: center;
 }
 
-/* Visual Locking & Highlight Green If Done (Image 4) */
-.set-row-completed {
-  background: rgba(16, 185, 129, 0.12) !important;
-  border-left: 3px solid var(--accent-green, #10b981);
+.worlog-set-table .worlog-th-prev {
+  width: 52px;
+  text-align: center;
+}
+
+.worlog-set-table .worlog-th-weight {
+  min-width: 82px;
+  width: 88px;
+}
+
+.worlog-set-table .worlog-th-reps {
+  min-width: 95px;
+  width: 105px;
+}
+
+.worlog-set-table .worlog-th-done {
+  width: 38px;
+  text-align: center;
+}
+
+.worlog-set-table .worlog-th-actions {
+  width: 58px;
+  text-align: center;
+}
+
+/* Set Row Styling */
+.worlog-set-row {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.worlog-set-row td {
+  padding: 5px 2px;
+  vertical-align: middle;
+}
+
+.worlog-td-set,
+.worlog-td-prev,
+.worlog-td-done,
+.worlog-td-actions {
+  text-align: center;
+}
+
+.worlog-set-row.worlog-set-row-completed {
+  background: var(--accent-green-tint);
+  border-left: 3px solid var(--accent-green);
 }
 
 /* Set Badge & Hidden Overlay Select */
-.set-badge-container {
+.worlog-set-badge-container {
   position: relative;
   display: flex;
   align-items: center;
@@ -838,42 +890,42 @@ input[type="number"] {
   width: 100%;
 }
 
-.set-number-badge {
+.worlog-set-number-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  font-weight: 700;
-  font-size: 0.95rem;
+  border: var(--border-thin);
+  font-weight: var(--font-bold);
+  font-size: 0.85rem;
   color: var(--text-primary);
   pointer-events: none;
   transition: all 0.2s ease;
   user-select: none;
 }
 
-.set-number-badge.set-type-W {
-  background: rgba(245, 158, 11, 0.15);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: #f59e0b;
+.worlog-set-number-badge.worlog-set-type-W {
+  background: var(--accent-yellow-tint);
+  border-color: var(--accent-yellow-border);
+  color: var(--warning-text);
 }
 
-.set-number-badge.set-type-D {
-  background: rgba(139, 92, 246, 0.15);
-  border-color: rgba(139, 92, 246, 0.4);
-  color: #8b5cf6;
+.worlog-set-number-badge.worlog-set-type-D {
+  background: var(--accent-purple-tint);
+  border-color: var(--accent-purple-border);
+  color: var(--accent-purple);
 }
 
-.set-number-badge.set-type-F {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+.worlog-set-number-badge.worlog-set-type-F {
+  background: var(--accent-red-tint);
+  border-color: var(--accent-red-border);
+  color: var(--accent-red);
 }
 
-.set-type-select-hidden {
+.worlog-set-type-select-hidden {
   position: absolute;
   top: 0;
   left: 0;
@@ -885,23 +937,23 @@ input[type="number"] {
   appearance: none;
 }
 
-.set-type-select-hidden:disabled {
+.worlog-set-type-select-hidden:disabled {
   cursor: default;
 }
 
-.set-type-select {
+.worlog-set-type-select {
   padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
   background: var(--input-bg);
   color: var(--text-primary);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   width: 100%;
 }
 
-.prev-val {
-  font-size: 0.82rem;
+.worlog-prev-val {
+  font-size: 0.72rem;
   color: var(--text-secondary);
   font-family: monospace;
   text-align: center;
@@ -909,68 +961,62 @@ input[type="number"] {
   white-space: nowrap;
 }
 
-.weight-input-group {
+.worlog-weight-input-group {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.set-input {
+.worlog-set-input {
   width: 100%;
-  padding: 6px 8px;
+  padding: 8px 4px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  font-size: 0.9rem;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
   color: var(--text-primary);
   font-family: inherit;
 }
 
-.reps-input {
-  text-align: center;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.set-input:focus {
+.worlog-set-input:focus {
   outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
 }
 
-.set-input:disabled {
+.worlog-set-input:disabled {
   background: transparent;
   border-color: transparent;
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 
-.bw-toggle-btn {
+.worlog-bw-toggle-btn {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   border-radius: 4px;
-  padding: 6px 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  padding: 4px;
+  font-size: 0.65rem;
+  font-weight: var(--font-bold);
   cursor: pointer;
   color: var(--text-secondary);
   transition: all 0.15s ease;
 }
 
-.bw-toggle-btn.active {
+.worlog-bw-toggle-btn.worlog-active {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-blue);
 }
 
-.set-done-btn {
-  width: 32px;
-  height: 32px;
+.worlog-set-done-btn {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--color-border);
+  border: var(--border-medium);
   background: var(--color-surface);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
+  color: var(--text-on-accent);
+  font-size: 0.85rem;
+  font-weight: var(--font-bold);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -979,355 +1025,254 @@ input[type="number"] {
   transition: all 0.2s ease;
 }
 
-.set-done-btn.done {
-  background: var(--accent-green, #10b981);
-  border-color: var(--accent-green, #10b981);
+.worlog-set-done-btn.worlog-done {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
 }
 
-.set-row-actions {
+.worlog-set-row-actions {
   display: flex;
   align-items: center;
   gap: 2px;
   justify-content: center;
 }
 
-.set-arrow-btn {
+.worlog-set-arrow-btn {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 0.75rem;
-  padding: 3px 5px;
+  padding: 3px 4px;
   border-radius: 4px;
   cursor: pointer;
   line-height: 1;
   transition: all 0.15s ease;
 }
 
-.set-arrow-btn:hover:not(:disabled) {
+.worlog-set-arrow-btn:hover:not(:disabled) {
   background: var(--input-bg);
   color: var(--accent-blue);
   border-color: var(--color-border);
 }
 
-.set-arrow-btn:disabled {
+.worlog-set-arrow-btn:disabled {
   opacity: 0.2;
   cursor: not-allowed;
 }
 
-.set-remove-btn {
+.worlog-set-remove-btn {
   background: transparent;
   border: none;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   cursor: pointer;
-  padding: 2px 6px;
+  padding: 2px 4px;
   border-radius: 4px;
 }
 
-.set-remove-btn:hover:not(:disabled) {
+.worlog-set-remove-btn:hover:not(:disabled) {
   color: var(--accent-red);
 }
 
-.set-remove-btn:disabled {
-  opacity: 0.2;
+.worlog-set-remove-btn:disabled {
+  opacity: 0.25;
   cursor: not-allowed;
 }
 
-/* Mobile Responsive Adjustments for Set Table */
-@media (max-width: 600px) {
-  .active-workout-container {
-    padding: 12px 10px 90px;
-    overflow-x: hidden;
-  }
-
-  .topbar-right {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .topbar-action-btn {
-    padding: 5px 8px;
-    font-size: 0.78rem;
-  }
-
-  .workout-timer-pill {
-    padding: 5px 8px;
-    font-size: 0.85rem;
-  }
-
-  .set-table th {
-    padding: 4px 2px;
-    font-size: 0.72rem;
-  }
-
-  .set-row td {
-    padding: 5px 2px;
-  }
-
-  .set-table .th-set { width: 38px; }
-  .set-number-badge { width: 28px; height: 28px; font-size: 0.85rem; }
-
-  .set-table .th-prev { width: 52px; }
-  .prev-val { font-size: 0.72rem; }
-
-  .set-table .th-weight { min-width: 82px; width: 88px; }
-  .weight-input-group .set-input { padding: 8px 4px; font-size: 0.85rem; }
-  .bw-toggle-btn { padding: 4px 4px; font-size: 0.65rem; }
-
-  /* Reps is the widest column on mobile */
-  .set-table .th-reps { min-width: 95px; width: 105px; }
-  .reps-input { padding: 8px 6px; font-size: 0.95rem; }
-
-  .set-table .th-done { width: 38px; }
-  .set-done-btn { width: 28px; height: 28px; font-size: 0.85rem; }
-
-  .set-table .th-actions { width: 54px; }
-  .set-row-actions { gap: 1px; }
-  .set-arrow-btn { padding: 3px 2px; font-size: 0.65rem; }
-  .set-remove-btn { padding: 2px 2px; font-size: 0.85rem; }
-}
-
-/* Footer: Add Set & Stats */
-.exercise-table-footer {
+.worlog-exercise-table-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border-thin);
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.add-set-btn {
+.worlog-add-set-btn {
   background: transparent;
   border: 1px dashed var(--accent-blue);
   color: var(--accent-blue);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 14px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.add-set-btn:hover {
-  background: rgba(59, 130, 246, 0.1);
+.worlog-add-set-btn:hover {
+  background: var(--accent-blue-tint);
 }
 
-.exercise-stats {
+.worlog-exercise-stats {
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
 /* Workout Summary Card */
-.workout-summary-card {
+.worlog-summary-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.summary-stats-grid {
+.worlog-summary-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
-@media (max-width: 500px) {
-  .summary-stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.summary-stat-box {
+.worlog-summary-stat-box {
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
   padding: 14px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-xs);
 }
 
-.summary-stat-label {
+.worlog-summary-stat-label {
   font-size: 0.8rem;
   text-transform: uppercase;
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 
-.summary-stat-value {
+.worlog-summary-stat-value {
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   color: var(--text-primary);
 }
 
-.summary-finish-row {
+.worlog-summary-finish-row {
   display: flex;
   justify-content: flex-end;
 }
 
-.finish-workout-btn {
+.worlog-finish-workout-btn {
   padding: 12px 28px;
-  border-radius: var(--radius-md, 8px);
-  background: var(--accent-green, #10b981);
-  color: #fff;
-  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: var(--accent-green);
+  color: var(--text-on-accent);
+  font-weight: var(--font-bold);
   font-size: 1rem;
   border: none;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.finish-workout-btn:hover {
+.worlog-finish-workout-btn:hover {
   opacity: 0.9;
   transform: translateY(-1px);
 }
 
-/* Floating Action Button on Mobile */
-.mobile-fab-add-exercise {
-  display: none;
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  color: #fff;
-  border: none;
-  font-size: 2rem;
-  line-height: 1;
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  z-index: 99;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 768px) {
-  .mobile-fab-add-exercise {
-    display: flex;
-  }
-
-  .add-exercise-trigger-btn {
-    display: none !important;
-  }
-
-  .bottom-add-exercise-bar {
-    display: none !important;
-  }
+.worlog-mobile-fab {
+  display: flex;
 }
 
 /* ──────────────────────────────────────────────────────────────────────────────
    4. ADD EXERCISE DRAWER / SLIDE-UP SHEET
    ────────────────────────────────────────────────────────────────────────────── */
 
-.drawer-backdrop {
+.worlog-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--overlay-backdrop);
   backdrop-filter: blur(2px);
-  z-index: 1000;
+  z-index: var(--z-drawer);
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  animation: fadeIn 0.2s ease;
+  animation: worlogFadeIn 0.2s ease;
 }
 
-.drawer-container {
+.worlog-drawer-container {
   width: 100%;
   max-width: 680px;
   max-height: 85vh;
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
+  border: var(--border-medium);
   border-bottom: none;
   border-radius: 18px 18px 0 0;
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  animation: slideUp 0.25s ease;
+  animation: worlogSlideUp 0.25s ease;
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.drawer-header {
+.worlog-drawer-header {
   padding: 12px 18px 14px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-thin);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.drawer-handle {
+.worlog-drawer-handle {
   width: 40px;
   height: 4px;
-  background: var(--color-border);
   border-radius: 999px;
-  margin: 0 auto 4px;
+  background: var(--color-border);
+  margin: 0 auto;
 }
 
-.drawer-title-row {
+.worlog-drawer-title-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.drawer-title-row h3 {
+.worlog-drawer-title-row h3 {
   margin: 0;
   font-size: 1.25rem;
   color: var(--text-primary);
 }
 
-.drawer-header-actions {
+.worlog-drawer-header-actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.drawer-create-btn {
+.worlog-drawer-create-btn {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 12px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
 
-.drawer-create-btn:hover {
+.worlog-drawer-create-btn:hover {
   opacity: 0.9;
 }
 
-.drawer-empty-create-btn {
+.worlog-drawer-empty-create-btn {
   margin-top: 12px;
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 18px;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
 
-.drawer-empty-create-btn:hover {
+.worlog-drawer-empty-create-btn:hover {
   opacity: 0.9;
 }
 
-.drawer-close-btn {
+.worlog-drawer-close-btn {
   background: transparent;
   border: none;
   font-size: 1.2rem;
@@ -1335,22 +1280,22 @@ input[type="number"] {
   cursor: pointer;
 }
 
-.drawer-search-wrapper {
+.worlog-drawer-search-wrapper {
   position: relative;
   width: 100%;
 }
 
-.drawer-search-input {
+.worlog-drawer-search-input {
   width: 100%;
   padding: 10px 36px 10px 14px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 0.95rem;
 }
 
-.drawer-search-clear {
+.worlog-drawer-search-clear {
   position: absolute;
   right: 10px;
   top: 50%;
@@ -1361,42 +1306,42 @@ input[type="number"] {
   cursor: pointer;
 }
 
-.drawer-tabs {
+.worlog-drawer-tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
-.drawer-tab-btn {
+.worlog-drawer-tab-btn {
   flex: 1;
   padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
   background: var(--color-bg);
   color: var(--text-primary);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.drawer-tab-btn.active {
+.worlog-drawer-tab-btn.worlog-active {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-blue);
 }
 
-.drawer-chips-scroll {
+.worlog-drawer-chips-scroll {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: var(--space-xs);
 }
 
-.drawer-chip {
+.worlog-drawer-chip {
   white-space: nowrap;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   background: var(--color-bg);
   color: var(--text-primary);
   font-size: 0.8rem;
@@ -1404,119 +1349,124 @@ input[type="number"] {
   transition: all 0.15s ease;
 }
 
-.drawer-chip.active {
+.worlog-drawer-chip.worlog-active {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-blue);
 }
 
-.drawer-exercise-list {
+.worlog-drawer-exercise-list {
   flex: 1;
   overflow-y: auto;
   padding: 12px 18px 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
-.drawer-empty {
+.worlog-drawer-empty {
   text-align: center;
   padding: 30px;
   color: var(--text-secondary);
 }
 
-.drawer-exercise-row {
+.worlog-drawer-exercise-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.drawer-exercise-row:hover {
+.worlog-drawer-exercise-row:hover {
   border-color: var(--accent-blue);
   background: var(--color-surface);
 }
 
-.drawer-exercise-name {
+.worlog-drawer-exercise-info {
+  min-width: 0;
+}
+
+.worlog-drawer-exercise-name {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
   display: block;
 }
 
-.drawer-exercise-tags {
+.worlog-drawer-exercise-tags {
   display: flex;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: var(--space-xs);
+  flex-wrap: wrap;
 }
 
-.drawer-tag {
+.worlog-drawer-tag {
   font-size: 0.75rem;
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   color: var(--text-secondary);
 }
 
-.drawer-add-action-btn {
+.worlog-drawer-add-action-btn {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 12px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   cursor: pointer;
 }
 
 /* ──────────────────────────────────────────────────────────────────────────────
-   5. SHARE WORKOUT MODAL
+   5. SHARE WORKOUT & CREATE EXERCISE MODALS
    ────────────────────────────────────────────────────────────────────────────── */
 
-.modal-backdrop {
+.worlog-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--overlay-backdrop);
   backdrop-filter: blur(2px);
-  z-index: 1100;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: var(--space-md);
 }
 
-.share-modal-content {
+.worlog-share-modal-content {
   width: 100%;
   max-width: 480px;
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg, 12px);
-  padding: 24px;
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.modal-header {
+.worlog-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.modal-header h3 {
+.worlog-modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
   color: var(--text-primary);
 }
 
-.modal-close-btn {
+.worlog-modal-close-btn {
   background: transparent;
   border: none;
   font-size: 1.2rem;
@@ -1524,245 +1474,357 @@ input[type="number"] {
   cursor: pointer;
 }
 
-.share-modal-subtitle {
+.worlog-share-modal-subtitle {
   margin: 0;
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.4;
 }
 
-.share-modal-form {
+.worlog-share-modal-form {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.share-input-label {
+.worlog-share-input-label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
 }
 
-.share-friends-loading {
+.worlog-share-friends-loading {
   font-size: 0.85rem;
   color: var(--text-secondary);
   font-style: italic;
-  padding: 4px 0;
+  padding: var(--space-xs) 0;
 }
 
-.share-no-friends-notice {
-  padding: 16px;
+.worlog-share-no-friends-notice {
+  padding: var(--space-md);
   background: var(--color-bg);
   border: 1px dashed var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-align: center;
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
-.share-no-friends-notice p {
+.worlog-share-no-friends-notice p {
   margin: 0 0 6px 0;
 }
 
-.share-no-friends-sub {
-  font-size: 0.8rem !important;
-  color: var(--text-tertiary, #888);
+.worlog-share-no-friends-sub {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
 }
 
-.share-friend-select,
-.share-email-input {
+.worlog-share-friend-select,
+.worlog-share-email-input {
   width: 100%;
   padding: 10px 14px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   color: var(--text-primary);
 }
 
-.share-friend-select:focus,
-.share-email-input:focus {
+.worlog-share-friend-select:focus,
+.worlog-share-email-input:focus {
   outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
 }
 
-.share-status-message {
-  padding: 8px 12px;
-  border-radius: 6px;
+.worlog-share-status-message {
+  padding: var(--space-sm) 12px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: var(--font-medium);
 }
 
-.share-status-message.success {
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--accent-green, #10b981);
+.worlog-share-status-message.worlog-success {
+  background: var(--accent-green-tint);
+  color: var(--accent-green);
 }
 
-.share-status-message.error {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--accent-red, #ef4444);
+.worlog-share-status-message.worlog-error {
+  background: var(--accent-red-tint);
+  color: var(--accent-red);
 }
 
-.modal-actions {
+.worlog-modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: var(--space-sm);
 }
 
-.modal-actions .btn {
-  padding: 8px 18px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.modal-actions .btn-secondary {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  color: var(--text-primary);
-}
-
-.modal-actions .share-submit-btn {
+.worlog-share-submit-btn {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
 }
 
-/* ──────────────────────────────────────────────────────────────────────────────
-   6. CREATE EXERCISE MODAL
-   ────────────────────────────────────────────────────────────────────────────── */
-
-.create-exercise-modal-content {
+.worlog-create-exercise-modal-content {
   width: 100%;
   max-width: 540px;
   max-height: 90vh;
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg, 12px);
-  padding: 24px;
+  border: var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
   overflow-y: auto;
 }
 
-.create-exercise-form {
+.worlog-create-exercise-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.create-exercise-error-banner {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--accent-red, #ef4444);
-  border: 1px solid var(--accent-red, #ef4444);
-  border-radius: 6px;
+.worlog-create-exercise-error-banner {
+  background: var(--accent-red-tint);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: var(--font-medium);
 }
 
-.form-group {
+.worlog-form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.form-label {
+.worlog-form-label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-primary);
 }
 
-.required-star {
-  color: var(--accent-red, #ef4444);
+.worlog-required-star {
+  color: var(--accent-red);
 }
 
-.selection-count {
-  font-weight: 400;
+.worlog-selection-count {
+  font-weight: var(--font-normal);
   color: var(--accent-blue);
 }
 
-.form-input,
-.form-textarea {
+.worlog-form-input,
+.worlog-form-textarea {
   width: 100%;
   padding: 10px 14px;
   background: var(--input-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   color: var(--text-primary);
   font-family: inherit;
 }
 
-.form-input:focus,
-.form-textarea:focus {
+.worlog-form-input:focus,
+.worlog-form-textarea:focus {
   outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
 }
 
-.chips-selection-box {
+.worlog-chips-selection-box {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   max-height: 120px;
   overflow-y: auto;
-  padding: 8px;
+  padding: var(--space-sm);
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
 }
 
-.select-chip-btn {
+.worlog-select-chip-btn {
   background: var(--color-surface);
   color: var(--text-secondary);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   border-radius: 16px;
-  padding: 4px 10px;
+  padding: var(--space-xs) 10px;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.select-chip-btn:hover {
+.worlog-select-chip-btn:hover {
   border-color: var(--accent-blue);
   color: var(--text-primary);
 }
 
-.select-chip-btn.selected {
+.worlog-select-chip-btn.worlog-selected {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: var(--accent-blue);
 }
 
-.loading-hint {
+.worlog-loading-hint {
   font-size: 0.8rem;
   color: var(--text-secondary);
   font-style: italic;
 }
 
-.gif-preview-box {
-  margin-top: 8px;
-  text-align: center;
-  background: var(--color-bg);
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-}
-
-.gif-preview-box img {
-  max-width: 100%;
-  max-height: 140px;
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-.create-exercise-submit-btn {
+.worlog-create-exercise-submit-btn {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--text-on-accent);
   border: none;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   6. RESPONSIVE EXPANSIONS (TABLET >= 768px & DESKTOP >= 1200px)
+   ────────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  .worlog-landing-container {
+    padding: var(--space-lg) var(--space-md) 48px;
+  }
+
+  .worlog-landing-header h1 {
+    font-size: 2rem;
+  }
+
+  .worlog-card {
+    padding: 20px;
+  }
+
+  .worlog-quick-create-row {
+    flex-direction: row;
+  }
+
+  .worlog-row-item {
+    padding: 14px var(--space-md);
+  }
+
+  .worlog-active-container {
+    padding: var(--space-md) var(--space-md) 80px;
+    gap: 20px;
+  }
+
+  .worlog-topbar-action-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .worlog-timer-pill {
+    padding: 6px 12px;
+    font-size: 0.95rem;
+  }
+
+  .worlog-active-info-card {
+    padding: var(--space-md) 20px;
+  }
+
+  .worlog-active-title-input {
+    font-size: 1.4rem;
+  }
+
+  .worlog-heatmap-card-wrapper {
+    padding: 18px;
+  }
+
+  .worlog-add-exercise-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .worlog-bottom-add-exercise-bar {
+    display: block;
+  }
+
+  .worlog-mobile-fab {
+    display: none;
+  }
+
+  .worlog-exercise-card-header {
+    padding: 14px 18px;
+  }
+
+  .worlog-exercise-card-body {
+    padding: var(--space-md) 18px;
+  }
+
+  .worlog-set-table th {
+    padding: 6px;
+    font-size: 0.8rem;
+  }
+
+  .worlog-set-row td {
+    padding: 6px;
+  }
+
+  .worlog-set-table .worlog-th-set {
+    width: 48px;
+  }
+
+  .worlog-set-table .worlog-th-prev {
+    width: 70px;
+  }
+
+  .worlog-set-table .worlog-th-weight {
+    min-width: 105px;
+    width: 120px;
+  }
+
+  .worlog-set-table .worlog-th-reps {
+    min-width: 125px;
+    width: 140px;
+  }
+
+  .worlog-set-table .worlog-th-done {
+    width: 48px;
+  }
+
+  .worlog-set-table .worlog-th-actions {
+    width: 66px;
+  }
+
+  .worlog-set-number-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .worlog-prev-val {
+    font-size: 0.82rem;
+  }
+
+  .worlog-set-input {
+    padding: 6px 8px;
+    font-size: 0.9rem;
+  }
+
+  .worlog-bw-toggle-btn {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  .worlog-set-done-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .worlog-summary-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .worlog-landing-columns {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
 }

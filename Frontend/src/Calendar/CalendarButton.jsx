@@ -170,22 +170,22 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
     };
 
     return (
-        <div className="calendar-button-wrapper" ref={wrapperRef}>
-            <div style={{ display: open ? "block" : "none" }} className="calendar-popup-content">
+        <div className="cal-button-wrapper" ref={wrapperRef}>
+            <div className={`cal-popup-content ${open ? "" : "cal-popup-hidden"}`}>
                 <Calendar onCalendarSizeChange={(rows) => setCalendarRows(rows)} />
-                <div className="calendar-todo-row" style={{ top: todoTop }}>
-                    <div className="calendar-todo-panel">
-                        <h3 className="dashboard-todo-title">Workouts</h3>
+                <div className="cal-todo-row">
+                    <div className="cal-todo-panel">
+                        <h3 className="ahful-todo-title">Workouts</h3>
                         {loading ? (
-                            <div className="dashboard-todo-loading">Loading...</div>
+                            <div className="ahful-todo-loading">Loading...</div>
                         ) : dayWorkouts.length === 0 ? (
-                            <div className="dashboard-todo-empty">No workouts</div>
+                            <div className="ahful-todo-empty">No workouts</div>
                         ) : (
-                            <div className="dashboard-todo-items">
+                            <div className="ahful-todo-items cal-todo-scroll">
                                 {dayWorkouts.map((workout) => (
                                     <div
                                         key={workout._id}
-                                        className="workout-todo-clickable"
+                                        className="cal-workout-clickable"
                                         onClick={() => setSelectedWorkout(workout)}
                                         role="button"
                                         tabIndex={0}
@@ -200,44 +200,48 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
                                 ))}
                             </div>
                         )}
-                        <div className="dashboard-todo-footer">
-                            <a href="/WorkoutLogger" className="view-more-link">View More →</a>
+                        <div className="ahful-todo-footer">
+                            <a href="/WorkoutLogger" className="ahful-view-more-link">View More →</a>
                         </div>
                     </div>
-                    <div className="calendar-todo-panel">
-                        <h3 className="dashboard-todo-title">Foods</h3>
+                    <div className="cal-todo-panel">
+                        <h3 className="ahful-todo-title">Foods</h3>
                         {loading ? (
-                            <div className="dashboard-todo-loading">Loading...</div>
+                            <div className="ahful-todo-loading">Loading...</div>
                         ) : dayFoods.length === 0 ? (
-                            <div className="dashboard-todo-empty">No foods</div>
+                            <div className="ahful-todo-empty">No foods</div>
                         ) : (
-                            <div className="dashboard-todo-items">
+                            <div className="ahful-todo-items cal-todo-scroll">
                                 {dayFoods.map((food) => (
                                     <DashboardFoodTodoItem key={food._id} food={food} />
                                 ))}
                             </div>
                         )}
-                        <div className="dashboard-todo-footer">
-                            <a href="/FoodLog" className="view-more-link">View More →</a>
+                        <div className="ahful-todo-footer">
+                            <a href="/FoodLog" className="ahful-view-more-link">View More →</a>
                         </div>
                     </div>
                 </div>
             </div>
             <button
-                className={`calendar-button-trigger ${open ? "active" : ""}`}
+                type="button"
+                className={`ahful-fab ahful-fab-left cal-button-trigger ${open ? "active" : ""}`}
                 onClick={toggle}
+                aria-label="Toggle calendar"
+                aria-expanded={open}
             >
                 📅
             </button>
 
             {/* Workout Details Modal */}
             {selectedWorkout && (
-                <div className="workout-modal-overlay calendar-workout-modal" onClick={() => setSelectedWorkout(null)}>
-                    <div className="workout-modal-content calendar-workout-modal-content" onClick={(e) => e.stopPropagation()}>
-                        <div className="workout-modal-header">
-                            <h2>{selectedWorkout.title || "Untitled Workout"}</h2>
+                <div className="ahful-modal-overlay" onClick={() => setSelectedWorkout(null)}>
+                    <div className="ahful-modal-content cal-modal-card" onClick={(e) => e.stopPropagation()}>
+                        <div className="ahful-modal-header">
+                            <h2 className="cal-modal-title">{selectedWorkout.title || "Untitled Workout"}</h2>
                             <button
-                                className="workout-modal-close"
+                                type="button"
+                                className="ahful-modal-close"
                                 onClick={() => setSelectedWorkout(null)}
                                 aria-label="Close modal"
                             >
@@ -245,106 +249,106 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
                             </button>
                         </div>
 
-                        <div className="workout-modal-body">
-                            <div className="workout-detail-section">
-                                <label className="workout-detail-label">Workout Title</label>
-                                <p className="workout-detail-value">{selectedWorkout.title || "N/A"}</p>
+                        <div className="ahful-modal-body">
+                            <div className="cal-detail-section">
+                                <label className="cal-detail-label">Workout Title</label>
+                                <p className="cal-detail-value">{selectedWorkout.title || "N/A"}</p>
                             </div>
 
                             {selectedWorkout.gymId && (
-                                <div className="workout-detail-section">
-                                    <label className="workout-detail-label">Gym</label>
+                                <div className="cal-detail-section">
+                                    <label className="cal-detail-label">Gym</label>
                                     {gymLoading ? (
-                                        <p className="workout-gym-loading">Loading gym info…</p>
+                                        <p className="cal-status-box">Loading gym info…</p>
                                     ) : gymInfo ? (
-                                        <div className="workout-gym-info">
-                                            {gymInfo.name && <p className="workout-gym-name">{gymInfo.name}</p>}
-                                            {gymInfo.address && <p className="workout-gym-location">{gymInfo.address}</p>}
+                                        <div className="cal-gym-info">
+                                            {gymInfo.name && <p className="cal-gym-name">{gymInfo.name}</p>}
+                                            {gymInfo.address && <p className="cal-gym-location">{gymInfo.address}</p>}
                                         </div>
                                     ) : (
-                                        <p className="workout-gym-unavailable">Gym info not available</p>
+                                        <p className="cal-status-box">Gym info not available</p>
                                     )}
                                 </div>
                             )}
 
                             {selectedWorkout.startTime && (
-                                <div className="workout-detail-section">
-                                    <label className="workout-detail-label">Start Time</label>
-                                    <p className="workout-detail-value">{formatDate(selectedWorkout.startTime)}</p>
+                                <div className="cal-detail-section">
+                                    <label className="cal-detail-label">Start Time</label>
+                                    <p className="cal-detail-value">{formatDate(selectedWorkout.startTime)}</p>
                                 </div>
                             )}
 
                             {selectedWorkout.endTime && (
-                                <div className="workout-detail-section">
-                                    <label className="workout-detail-label">End Time</label>
-                                    <p className="workout-detail-value">{formatDate(selectedWorkout.endTime)}</p>
+                                <div className="cal-detail-section">
+                                    <label className="cal-detail-label">End Time</label>
+                                    <p className="cal-detail-value">{formatDate(selectedWorkout.endTime)}</p>
                                 </div>
                             )}
 
                             {selectedWorkout.startTime && selectedWorkout.endTime && (
-                                <div className="workout-detail-section">
-                                    <label className="workout-detail-label">Duration</label>
-                                    <p className="workout-detail-value">
+                                <div className="cal-detail-section">
+                                    <label className="cal-detail-label">Duration</label>
+                                    <p className="cal-detail-value">
                                         {calculateDuration(selectedWorkout.startTime, selectedWorkout.endTime)}
                                     </p>
                                 </div>
                             )}
 
                             {selectedWorkout.instructions && (
-                                <div className="workout-detail-section">
-                                    <label className="workout-detail-label">Instructions</label>
-                                    <p className="workout-detail-value">{selectedWorkout.instructions}</p>
+                                <div className="cal-detail-section">
+                                    <label className="cal-detail-label">Instructions</label>
+                                    <p className="cal-detail-value">{selectedWorkout.instructions}</p>
                                 </div>
                             )}
 
-                            <div className="workout-detail-section">
-                                <label className="workout-detail-label">Exercises</label>
+                            <div className="cal-detail-section">
+                                <label className="cal-detail-label">Exercises</label>
                                 {personalExercisesLoading ? (
-                                    <p className="workout-exercises-loading">Loading exercises…</p>
+                                    <p className="cal-status-box">Loading exercises…</p>
                                 ) : personalExercises.length === 0 ? (
-                                    <p className="workout-exercises-empty">No exercises recorded for this workout</p>
+                                    <p className="cal-status-box">No exercises recorded for this workout</p>
                                 ) : (
-                                    <div className="workout-exercises-list">
+                                    <div className="cal-exercises-list">
                                         {personalExercises.map((exercise, idx) => (
-                                            <div key={exercise._id || idx} className="workout-exercise-item">
-                                                <div className="exercise-item-header">
-                                                    <span className="exercise-item-number">
+                                            <div key={exercise._id || idx} className="cal-exercise-item">
+                                                <div className="cal-exercise-header">
+                                                    <span className="cal-exercise-name">
                                                         {exerciseNames[exercise.exercise_id] || "Unknown Exercise"}
                                                     </span>
                                                 </div>
                                                 {exercise.weight && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-detail-label">Weight:</span>{" "}
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-detail-label">Weight:</span>{" "}
                                                         <span>{exercise.weight} lbs</span>
                                                     </div>
                                                 )}
                                                 {exercise.sets != null && exercise.sets !== undefined && exercise.sets !== "" && exercise.sets !== 0 && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-detail-label">Sets:</span>{" "}
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-detail-label">Sets:</span>{" "}
                                                         <span>{exercise.sets}</span>
                                                     </div>
                                                 )}
                                                 {exercise.reps != null && exercise.reps !== undefined && exercise.reps !== "" && exercise.reps !== 0 && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-detail-label">Reps:</span>{" "}
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-detail-label">Reps:</span>{" "}
                                                         <span>{exercise.reps}</span>
                                                     </div>
                                                 )}
                                                 {exercise.duration != null && exercise.duration !== undefined && Number(exercise.duration) > 0 && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-detail-label">Duration:</span>{" "}
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-detail-label">Duration:</span>{" "}
                                                         <span>{exercise.duration}s</span>
                                                     </div>
                                                 )}
                                                 {exercise.distance != null && exercise.distance !== undefined && Number(exercise.distance) > 0 && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-detail-label">Distance:</span>{" "}
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-detail-label">Distance:</span>{" "}
                                                         <span>{exercise.distance}m</span>
                                                     </div>
                                                 )}
                                                 {(exercise.complete || exercise.completed) && (
-                                                    <div className="exercise-item-detail">
-                                                        <span className="exercise-item-completed">✓ Completed</span>
+                                                    <div className="cal-exercise-detail">
+                                                        <span className="cal-exercise-completed">✓ Completed</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -354,9 +358,10 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
                             </div>
                         </div>
 
-                        <div className="workout-modal-actions">
+                        <div className="ahful-modal-actions">
                             <button
-                                className="workout-modal-btn workout-modal-btn-close"
+                                type="button"
+                                className="ahful-btn ahful-btn-secondary"
                                 onClick={() => setSelectedWorkout(null)}
                             >
                                 Close

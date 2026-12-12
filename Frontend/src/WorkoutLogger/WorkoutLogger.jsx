@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import "./WorkoutLogger.css";
-import "../siteStyles.css";
 import { selectSelectedDateOrToday } from "../Calendar/CalendarSlicer";
 import {
   createWorkout,
@@ -640,10 +639,10 @@ export function WorkoutLogger() {
 
   if (workoutError) {
     return (
-      <div className="workout-error-container">
+      <div className="worlog-error-container">
         <h2>Error Loading Workout</h2>
         <p>{workoutError}</p>
-        <button className="btn btn-primary" onClick={() => window.location.reload()}>
+        <button className="ahful-btn ahful-btn-primary" onClick={() => window.location.reload()}>
           Retry
         </button>
       </div>

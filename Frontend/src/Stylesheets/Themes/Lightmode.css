@@ -60,6 +60,7 @@
   --button-bg: #f5f5f5;
   --button-hover: #e8e8e8;
   --button-active: #007bff;
+  --button-secondary-bg: #5a6268;
   --button-secondary-hover: #545b62;
 
   /* ACCENT BACKGROUNDS */
@@ -68,4 +69,70 @@
   --success-bg: #d4edda;
   --highlight-bg: #f0f7ff;
   --highlight-secondary-bg: #e3f2fd;
+
+  /* SEMANTIC TEXT & ON-ACCENT */
+  --text-tertiary: #666666;
+  --text-on-accent: #ffffff;
+  --error-text: #842029;
+  --warning-text: #664d03;
+  --success-text: #0f5132;
+
+  /* FONT WEIGHTS */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* SPACING SCALE */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* SHELL & FAB LAYOUT TOKENS */
+  --header-height: 60px;
+  --sidebar-width-tablet: 200px;
+  --sidebar-width-desktop: 240px;
+  --fab-size: 56px;
+  --fab-offset: 24px;
+
+  /* SHADOWS & FOCUS */
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --focus-ring: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  --shadow-blue-sm: 0 2px 6px rgba(0, 123, 255, 0.25);
+  --shadow-blue-md: 0 4px 12px rgba(0, 123, 255, 0.3);
+  --shadow-green-sm: 0 2px 8px rgba(40, 167, 69, 0.25);
+  --shadow-red-sm: 0 2px 8px rgba(220, 53, 69, 0.25);
+
+  /* Z-INDEX SCALE */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-fab: 150;
+  --z-header: 200;
+  --z-drawer: 300;
+  --z-popover: 400;
+  --z-modal: 500;
+  --z-tutorial: 600;
+
+  /* OVERLAYS, HOVER & STATUS TINTS */
+  --overlay-backdrop: rgba(0, 0, 0, 0.55);
+  --overlay-backdrop-heavy: rgba(0, 0, 0, 0.75);
+  --overlay-text: #ffffff;
+  --overlay-surface: rgba(255, 255, 255, 0.3);
+  --surface-hover: rgba(0, 0, 0, 0.06);
+  --spinner-track: #e2e8f0;
+  --accent-blue-tint: rgba(0, 123, 255, 0.1);
+  --accent-blue-tint-strong: rgba(0, 123, 255, 0.2);
+  --accent-blue-border: rgba(0, 123, 255, 0.35);
+  --accent-green-tint: rgba(40, 167, 69, 0.15);
+  --accent-green-tint-strong: rgba(40, 167, 69, 0.25);
+  --accent-green-ring: 0 0 0 4px rgba(40, 167, 69, 0.35);
+  --accent-red-tint: rgba(220, 53, 69, 0.12);
+  --accent-red-border: rgba(220, 53, 69, 0.3);
+  --accent-yellow-tint: rgba(255, 193, 7, 0.18);
+  --accent-yellow-border: rgba(255, 193, 7, 0.45);
+  --accent-purple: #7c3aed;
+  --accent-purple-tint: rgba(124, 58, 237, 0.12);
+  --accent-purple-border: rgba(124, 58, 237, 0.35);
 }
