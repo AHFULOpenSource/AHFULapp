@@ -1,0 +1,76 @@
+name: CI Checks & Vulnerability Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+      - Production
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-checks:
+    name: Frontend Tests, Build & Vuln Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install Frontend dependencies
+        run: npm ci
+
+      - name: Run Frontend unit tests
+        run: npm test
+
+      - name: Build Frontend bundle
+        run: npm run build
+
+      - name: Audit npm dependencies (High/Critical)
+        run: npm audit --audit-level=high
+
+  backend-checks:
+    name: Backend Compile & Vuln Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: Backend/requirements.txt
+
+      - name: Check Python syntax & compilation
+        run: python3 -m compileall -q Backend/APIRoutes Backend/Services Backend/DataModels Backend/Auth Backend/AHFULbackend.py
+
+      - name: Check PascalCase naming (advisory for legacy files)
+        continue-on-error: true
+        run: python3 Backend/LintingScripts/CheckPascalCase.py Backend/
+
+      - name: Audit Python dependencies (pip-audit)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pip-audit
+          pip-audit -r Backend/requirements.txt

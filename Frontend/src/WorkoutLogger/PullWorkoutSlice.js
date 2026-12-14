@@ -1,12 +1,13 @@
 // PullWorkoutSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export const pullWorkouts = createAsyncThunk(
   "pullWorkout/pullWorkouts",
   async (_, { rejectWithValue }) => {
     
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULworkouts/userid`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULworkouts/userid`, {
         credentials: "include",
       });
 
@@ -83,5 +84,6 @@ export const { addWorkout, updateWorkout } = pullWorkoutSlice.actions;
 export const selectWorkouts = (state) => state.pullWorkout.workouts;
 export const selectWorkoutsLoading = (state) => state.pullWorkout.loading;
 export const selectWorkoutsError = (state) => state.pullWorkout.error;
+export const selectWorkoutsHasFetched = (state) => state.pullWorkout.hasFetched;
 
 export default pullWorkoutSlice.reducer;

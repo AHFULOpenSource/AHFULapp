@@ -1,11 +1,12 @@
 // PullTemplateSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export const pullTemplates = createAsyncThunk(
   "pullTemplate/pullTemplates",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULtemplate/user`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULtemplate/user`, {
         credentials: "include",
       });
  

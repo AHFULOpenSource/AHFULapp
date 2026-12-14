@@ -9,9 +9,9 @@ import { WorkoutChart } from "../HistoryPRs/WorkoutChart";
 import { TodayFoodChart } from "../Food/TodayFoodChart";
 import { Calendar } from "../Calendar/Calendar.jsx";
 import { StreakCounter } from "./StreakCounter";
-import "../siteStyles.css";
 import { auth } from "../firebase.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function Dashboard() {
   const [workoutStreak, setWorkoutStreak] = useState({
@@ -27,8 +27,8 @@ export function Dashboard() {
       const fetchStreaks = async () => {
         try {
           const [workoutRes, foodRes] = await Promise.all([
-            fetch(`http://localhost:5000/api/AHFULworkouts/streak/${userID}`, {credentials: "include"}),
-            fetch(`http://localhost:5000/api/AHFULfoods/streak/${userID}`, {credentials: "include"}),
+            fetch(`${API_BASE_URL}/AHFULworkouts/streak/${userID}`, {credentials: "include"}),
+            fetch(`${API_BASE_URL}/AHFULfoods/streak/${userID}`, {credentials: "include"}),
           ]);
 
           const workoutData = await workoutRes.json();
@@ -47,11 +47,11 @@ export function Dashboard() {
   }, [userID]);
 
   return (
-    <div className="dashboard-internal">
-      <div className="dashboard-grid">
-        <div className="dashboard-main-content">
-          <div className="dashboard-widget dashboard-widget-streaks">
-            <div className="streaks-wrapper">
+    <div className="dash-internal">
+      <div className="dash-grid">
+        <div className="dash-main-content">
+          <div className="dash-widget dash-widget-streaks">
+            <div className="dash-streaks-wrapper">
               <StreakCounter
                 count={workoutStreak.streak}
                 type="workout"
@@ -65,29 +65,29 @@ export function Dashboard() {
             </div>
           </div>
 
-          <div className="dashboard-widget dashboard-widget-calendar">
+          <div className="dash-widget dash-widget-calendar">
             <Calendar />
           </div>
 
-          <div className="dashboard-tasks-subrow">
-            <div className="dashboard-widget dashboard-widget-food-todo">
+          <div className="dash-tasks-subrow">
+            <div className="dash-widget dash-widget-food-todo">
               <DashboardFoodTodoList />
             </div>
-            <div className="dashboard-widget dashboard-widget-workout-todo">
+            <div className="dash-widget dash-widget-workout-todo">
               <DashboardWorkoutTodoList />
             </div>
           </div>
 
-          <div className="dashboard-widget dashboard-widget-tasks">
+          <div className="dash-widget dash-widget-tasks">
             <DashboardTaskTodoList />
           </div>
         </div>
 
-        <div className="dashboard-side-content">
-          <div className="dashboard-widget dashboard-widget-food-chart">
+        <div className="dash-side-content">
+          <div className="dash-widget dash-widget-food-chart">
             <TodayFoodChart />
           </div>
-          <div className="dashboard-widget dashboard-widget-workout-chart">
+          <div className="dash-widget dash-widget-workout-chart">
             <WorkoutChart defaultWeeks={6} />
           </div>
         </div>

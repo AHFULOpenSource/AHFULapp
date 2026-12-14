@@ -1,11 +1,12 @@
 // PullUserFoodSlice.js
 import { createSlice, createAsyncThunk, createSelector } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export const pullUserFood = createAsyncThunk(
   "pullUserFood/pullUserFood",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULfoods/userid`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULfoods/userid`, {
         method: "GET",
         credentials: "include",
       });
@@ -98,6 +99,7 @@ export const { addFood, updateFood, removeFood } = pullUserFoodSlice.actions;
 export const selectFood = (state) => state.pullUserFood.food;
 export const selectFoodLoading = (state) => state.pullUserFood.loading;
 export const selectFoodError = (state) => state.pullUserFood.error;
+export const selectFoodHasFetched = (state) => state.pullUserFood.hasFetched;
 
 // Derived/normalized selector — computes display-ready fields (including Date
 // objects) on read, so the Redux store itself only ever holds serializable data.

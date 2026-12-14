@@ -108,17 +108,17 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
 
   return (
     <>
-      <div className="drawer-backdrop" onClick={onClose}>
-        <div className="drawer-container" onClick={(e) => e.stopPropagation()}>
+      <div className="worlog-drawer-backdrop" onClick={onClose}>
+        <div className="worlog-drawer-container" onClick={(e) => e.stopPropagation()}>
           {/* Drawer Header */}
-          <div className="drawer-header">
-            <div className="drawer-handle" />
-            <div className="drawer-title-row">
+          <div className="worlog-drawer-header">
+            <div className="worlog-drawer-handle" />
+            <div className="worlog-drawer-title-row">
               <h3>Add Exercises</h3>
-              <div className="drawer-header-actions">
+              <div className="worlog-drawer-header-actions">
                 <button
                   type="button"
-                  className="drawer-create-btn"
+                  className="worlog-drawer-create-btn"
                   onClick={() => setShowCreateModal(true)}
                   title="Create and save a new custom exercise"
                 >
@@ -126,7 +126,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
                 </button>
                 <button
                   type="button"
-                  className="drawer-close-btn"
+                  className="worlog-drawer-close-btn"
                   onClick={onClose}
                   aria-label="Close drawer"
                 >
@@ -136,10 +136,10 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
             </div>
 
             {/* Search bar */}
-            <div className="drawer-search-wrapper">
+            <div className="worlog-drawer-search-wrapper">
               <input
                 type="text"
-                className="drawer-search-input"
+                className="worlog-drawer-search-input"
                 placeholder="Search exercise by name, muscle, or equipment..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -148,7 +148,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
               {searchTerm && (
                 <button
                   type="button"
-                  className="drawer-search-clear"
+                  className="worlog-drawer-search-clear"
                   onClick={() => setSearchTerm("")}
                 >
                   ✕
@@ -157,10 +157,10 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
             </div>
 
             {/* Mode Tabs: All, By Muscle Group, By Equipment */}
-            <div className="drawer-tabs">
+            <div className="worlog-drawer-tabs">
               <button
                 type="button"
-                className={`drawer-tab-btn ${activeTab === "all" ? "active" : ""}`}
+                className={`worlog-drawer-tab-btn ${activeTab === "all" ? "worlog-active" : ""}`}
                 onClick={() => {
                   setActiveTab("all");
                   setSelectedMuscle("");
@@ -172,7 +172,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
 
               <button
                 type="button"
-                className={`drawer-tab-btn ${activeTab === "muscle" ? "active" : ""}`}
+                className={`worlog-drawer-tab-btn ${activeTab === "muscle" ? "worlog-active" : ""}`}
                 onClick={() => setActiveTab("muscle")}
               >
                 By Muscle Group
@@ -180,7 +180,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
 
               <button
                 type="button"
-                className={`drawer-tab-btn ${activeTab === "equipment" ? "active" : ""}`}
+                className={`worlog-drawer-tab-btn ${activeTab === "equipment" ? "worlog-active" : ""}`}
                 onClick={() => setActiveTab("equipment")}
               >
                 By Equipment
@@ -189,10 +189,10 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
 
             {/* Secondary Filter Chips */}
             {activeTab === "muscle" && (
-              <div className="drawer-chips-scroll">
+              <div className="worlog-drawer-chips-scroll">
                 <button
                   type="button"
-                  className={`drawer-chip ${selectedMuscle === "" ? "active" : ""}`}
+                  className={`worlog-drawer-chip ${selectedMuscle === "" ? "worlog-active" : ""}`}
                   onClick={() => setSelectedMuscle("")}
                 >
                   All Muscles
@@ -201,7 +201,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
                   <button
                     key={opt.value || opt.label}
                     type="button"
-                    className={`drawer-chip ${selectedMuscle === opt.label ? "active" : ""}`}
+                    className={`worlog-drawer-chip ${selectedMuscle === opt.label ? "worlog-active" : ""}`}
                     onClick={() => setSelectedMuscle(opt.label)}
                   >
                     {opt.label}
@@ -211,10 +211,10 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
             )}
 
             {activeTab === "equipment" && (
-              <div className="drawer-chips-scroll">
+              <div className="worlog-drawer-chips-scroll">
                 <button
                   type="button"
-                  className={`drawer-chip ${selectedEquipment === "" ? "active" : ""}`}
+                  className={`worlog-drawer-chip ${selectedEquipment === "" ? "worlog-active" : ""}`}
                   onClick={() => setSelectedEquipment("")}
                 >
                   All Equipment
@@ -223,7 +223,7 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
                   <button
                     key={opt.value || opt.label}
                     type="button"
-                    className={`drawer-chip ${selectedEquipment === opt.label ? "active" : ""}`}
+                    className={`worlog-drawer-chip ${selectedEquipment === opt.label ? "worlog-active" : ""}`}
                     onClick={() => setSelectedEquipment(opt.label)}
                   >
                     {opt.label}
@@ -234,13 +234,13 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
           </div>
 
           {/* Exercises Scroll List */}
-          <div className="drawer-exercise-list">
+          <div className="worlog-drawer-exercise-list">
             {filteredExercises.length === 0 ? (
-              <div className="drawer-empty">
+              <div className="worlog-drawer-empty">
                 <p>No exercises found matching your filter.</p>
                 <button
                   type="button"
-                  className="drawer-empty-create-btn"
+                  className="worlog-drawer-empty-create-btn"
                   onClick={() => setShowCreateModal(true)}
                 >
                   + Create "{searchTerm || "New Exercise"}"
@@ -255,28 +255,28 @@ export function AddExerciseDrawer({ isOpen, onClose, onSelectExercise }) {
                 return (
                   <div
                     key={ex._id || ex.id}
-                    className="drawer-exercise-row"
+                    className="worlog-drawer-exercise-row"
                     onClick={() => {
                       onSelectExercise(ex);
                       onClose();
                     }}
                   >
-                    <div className="drawer-exercise-info">
-                      <span className="drawer-exercise-name">{ex.name}</span>
-                      <div className="drawer-exercise-tags">
+                    <div className="worlog-drawer-exercise-info">
+                      <span className="worlog-drawer-exercise-name">{ex.name}</span>
+                      <div className="worlog-drawer-exercise-tags">
                         {ex.targetMuscles && (
-                          <span className="drawer-tag muscle">
+                          <span className="worlog-drawer-tag">
                             {Array.isArray(ex.targetMuscles)
                               ? ex.targetMuscles.join(", ")
                               : ex.targetMuscles}
                           </span>
                         )}
                         {equipmentDisplay && (
-                          <span className="drawer-tag equipment">{equipmentDisplay}</span>
+                          <span className="worlog-drawer-tag">{equipmentDisplay}</span>
                         )}
                       </div>
                     </div>
-                    <button type="button" className="drawer-add-action-btn">
+                    <button type="button" className="worlog-drawer-add-action-btn">
                       + Add
                     </button>
                   </div>

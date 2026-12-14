@@ -1,6 +1,7 @@
 import { resetAppSession, setAuthenticated, setUnverified } from "./AuthSlice.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
-export const API_BASE_URL = "http://localhost:5000/api";
+export { API_BASE_URL };
 export const SESSION_WARNING_LEAD_SECONDS = 300; // 5 minutes before expiry
 
 const EXCLUDED_AUTH_PATHS = [

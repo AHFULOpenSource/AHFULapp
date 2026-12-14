@@ -46,15 +46,21 @@ test('Theme Tokens & CSS Verification', async (t) => {
     assert.ok(darkCss.includes('--input-bg:'));
   });
 
-  await t.test('siteStyles.css defines dual-page layout classes', () => {
-    const siteCss = fs.readFileSync(
-      path.join(__dirname, '../src/siteStyles.css'),
+  await t.test('Layout.css and Components.css define dual-page layout and shared primitives', () => {
+    const layoutCss = fs.readFileSync(
+      path.join(__dirname, '../src/Stylesheets/Layout.css'),
       'utf8'
     );
-    assert.ok(siteCss.includes('.dual-page-container'));
-    assert.ok(siteCss.includes('.dual-page-sub-left'));
-    assert.ok(siteCss.includes('.dual-page-sub-right'));
-    assert.ok(siteCss.includes('.solo-page-container'));
+    const componentsCss = fs.readFileSync(
+      path.join(__dirname, '../src/Stylesheets/Components.css'),
+      'utf8'
+    );
+    assert.ok(layoutCss.includes('.dual-page-container'));
+    assert.ok(layoutCss.includes('.dual-page-sub-left'));
+    assert.ok(layoutCss.includes('.dual-page-sub-right'));
+    assert.ok(layoutCss.includes('.solo-page-container'));
+    assert.ok(componentsCss.includes('.ahful-card'));
+    assert.ok(componentsCss.includes('.ahful-fab'));
   });
 
   await t.test('Auth.css provides styles for login card and buttons', () => {
@@ -62,29 +68,32 @@ test('Theme Tokens & CSS Verification', async (t) => {
       path.join(__dirname, '../src/Auth/Auth.css'),
       'utf8'
     );
-    assert.ok(authCss.includes('.login-content .solo-page-container'));
-    assert.ok(authCss.includes('.login-google-button'));
-    assert.ok(authCss.includes('.login-button'));
-    assert.ok(authCss.includes('.login-button:disabled'));
+    assert.ok(authCss.includes('.auth-login-card'));
+    assert.ok(authCss.includes('.auth-login-google-button'));
+    assert.ok(authCss.includes('.auth-login-button'));
+    assert.ok(authCss.includes('.auth-login-button:disabled'));
     assert.ok(!authCss.includes('.google-login-centered'));
     assert.ok(!authCss.includes('.google-button-fixed'));
   });
 
-  await t.test('Dashboard.css defines 3-tier responsive layout and prunes dead classes', () => {
+  await t.test('Dashboard.css defines 3-tier mobile-first responsive layout', () => {
     const dashCss = fs.readFileSync(
       path.join(__dirname, '../src/Dashboard/Dashboard.css'),
       'utf8'
     );
-    // Desktop 12-column grid
-    assert.ok(dashCss.includes('repeat(12, 1fr)'));
-    assert.ok(dashCss.includes('.dashboard-widget-streaks'));
-    assert.ok(dashCss.includes('.dashboard-widget-food-chart'));
+    // Mobile single continuous scroll base
+    assert.ok(dashCss.includes('.dash-internal'));
+    assert.ok(dashCss.includes('flex-direction: column'));
 
     // Tablet dual-column unified scroll
+    assert.ok(dashCss.includes('@media (min-width: 768px)'));
     assert.ok(dashCss.includes('minmax(0, 1.15fr) minmax(0, 0.85fr)'));
 
-    // Mobile single continuous scroll
-    assert.ok(dashCss.includes('@media (max-width: 767px)'));
+    // Desktop 12-column grid
+    assert.ok(dashCss.includes('@media (min-width: 1200px)'));
+    assert.ok(dashCss.includes('repeat(12, 1fr)'));
+    assert.ok(dashCss.includes('.dash-widget-streaks'));
+    assert.ok(dashCss.includes('.dash-widget-food-chart'));
   });
 
   await t.test('Dashboard.jsx renders all modular widget sections', () => {
@@ -92,13 +101,13 @@ test('Theme Tokens & CSS Verification', async (t) => {
       path.join(__dirname, '../src/Dashboard/Dashboard.jsx'),
       'utf8'
     );
-    assert.ok(dashJsx.includes('dashboard-widget-streaks'));
-    assert.ok(dashJsx.includes('dashboard-widget-calendar'));
-    assert.ok(dashJsx.includes('dashboard-widget-food-todo'));
-    assert.ok(dashJsx.includes('dashboard-widget-workout-todo'));
-    assert.ok(dashJsx.includes('dashboard-widget-tasks'));
-    assert.ok(dashJsx.includes('dashboard-widget-food-chart'));
-    assert.ok(dashJsx.includes('dashboard-widget-workout-chart'));
+    assert.ok(dashJsx.includes('dash-widget-streaks'));
+    assert.ok(dashJsx.includes('dash-widget-calendar'));
+    assert.ok(dashJsx.includes('dash-widget-food-todo'));
+    assert.ok(dashJsx.includes('dash-widget-workout-todo'));
+    assert.ok(dashJsx.includes('dash-widget-tasks'));
+    assert.ok(dashJsx.includes('dash-widget-food-chart'));
+    assert.ok(dashJsx.includes('dash-widget-workout-chart'));
   });
 
   await t.test('Navbar.jsx includes Explore Friends link', () => {
@@ -116,17 +125,17 @@ test('Theme Tokens & CSS Verification', async (t) => {
       'utf8'
     );
     assert.ok(headerJsx.includes('to="/Profile"'));
-    assert.ok(headerJsx.includes('header-logout-btn'));
+    assert.ok(headerJsx.includes('ahful-header-logout-btn'));
     assert.ok(headerJsx.includes('HandleAHFULSignOut'));
   });
 
-  await t.test('siteStyles.css defines header-logout-btn styles', () => {
-    const siteCss = fs.readFileSync(
-      path.join(__dirname, '../src/siteStyles.css'),
+  await t.test('Layout.css defines ahful-header-logout-btn styles', () => {
+    const layoutCss = fs.readFileSync(
+      path.join(__dirname, '../src/Stylesheets/Layout.css'),
       'utf8'
     );
-    assert.ok(siteCss.includes('.header-logout-btn'));
-    assert.ok(siteCss.includes('.header-logout-btn:hover'));
+    assert.ok(layoutCss.includes('.ahful-header-logout-btn'));
+    assert.ok(layoutCss.includes('.ahful-header-logout-btn:hover'));
   });
 
   await t.test('Profile.jsx integrates settings and removes obsolete buttons', () => {
@@ -155,10 +164,10 @@ test('Theme Tokens & CSS Verification', async (t) => {
       path.join(__dirname, '../src/Auth/Profile.css'),
       'utf8'
     );
-    assert.ok(profileCss.includes('.profile-container'));
-    assert.ok(profileCss.includes('.profile-card'));
-    assert.ok(profileCss.includes('.setting-row'));
-    assert.ok(profileCss.includes('.dropdown-menu'));
+    assert.ok(profileCss.includes('.auth-profile-container'));
+    assert.ok(profileCss.includes('.auth-profile-card'));
+    assert.ok(profileCss.includes('.auth-setting-row'));
+    assert.ok(profileCss.includes('.auth-dropdown-menu'));
 
     // Pruned dead classes
     assert.ok(!profileCss.includes('.settings-save-section'));
@@ -195,13 +204,13 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/WorkoutLandingView.jsx'),
       'utf8'
     );
-    assert.ok(landingJsx.includes('workout-landing-container'));
+    assert.ok(landingJsx.includes('worlog-landing-container'));
     assert.ok(landingJsx.includes('<Calendar'));
     assert.ok(landingJsx.includes('selectedDate'));
-    assert.ok(landingJsx.includes('workouts-list-card'));
-    assert.ok(landingJsx.includes('quick-create-card'));
+    assert.ok(landingJsx.includes('worlog-workouts-list-card'));
+    assert.ok(landingJsx.includes('worlog-quick-create-card'));
     assert.ok(landingJsx.includes('onStartFromTemplate'));
-    assert.ok(landingJsx.includes('templates-chip-list'));
+    assert.ok(landingJsx.includes('worlog-templates-chip-list'));
     assert.ok(landingJsx.includes('WorkoutChart'));
   });
 
@@ -210,16 +219,16 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/ActiveWorkoutView.jsx'),
       'utf8'
     );
-    assert.ok(activeJsx.includes('active-workout-container'));
-    assert.ok(activeJsx.includes('back-btn'));
-    assert.ok(activeJsx.includes('workout-timer-pill'));
+    assert.ok(activeJsx.includes('worlog-active-container'));
+    assert.ok(activeJsx.includes('worlog-back-btn'));
+    assert.ok(activeJsx.includes('worlog-timer-pill'));
     assert.ok(activeJsx.includes('HeatMap'));
     assert.ok(activeJsx.includes('ShareWorkoutModal'));
     assert.ok(activeJsx.includes('AddExerciseDrawer'));
     assert.ok(activeJsx.includes('ExerciseSetTable'));
-    assert.ok(activeJsx.includes('template-btn'));
-    assert.ok(activeJsx.includes('share-btn'));
-    assert.ok(activeJsx.includes('summary-stats-grid'));
+    assert.ok(activeJsx.includes('worlog-template-btn'));
+    assert.ok(activeJsx.includes('worlog-share-btn'));
+    assert.ok(activeJsx.includes('worlog-summary-stats-grid'));
   });
 
   await t.test('ExerciseSetTable.jsx supports set types, BW toggle, lock-in done button, and reordering', () => {
@@ -227,11 +236,11 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/ExerciseSetTable.jsx'),
       'utf8'
     );
-    assert.ok(tableJsx.includes('set-type-select'));
-    assert.ok(tableJsx.includes('bw-toggle-btn'));
-    assert.ok(tableJsx.includes('set-done-btn'));
-    assert.ok(tableJsx.includes('set-row-completed'));
-    assert.ok(tableJsx.includes('add-set-btn'));
+    assert.ok(tableJsx.includes('worlog-set-type-select'));
+    assert.ok(tableJsx.includes('worlog-bw-toggle-btn'));
+    assert.ok(tableJsx.includes('worlog-set-done-btn'));
+    assert.ok(tableJsx.includes('worlog-set-row-completed'));
+    assert.ok(tableJsx.includes('worlog-add-set-btn'));
     assert.ok(tableJsx.includes('onMoveUp'));
     assert.ok(tableJsx.includes('onMoveDown'));
   });
@@ -241,15 +250,15 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/AddExerciseDrawer.jsx'),
       'utf8'
     );
-    assert.ok(drawerJsx.includes('drawer-backdrop'));
-    assert.ok(drawerJsx.includes('drawer-container'));
+    assert.ok(drawerJsx.includes('worlog-drawer-backdrop'));
+    assert.ok(drawerJsx.includes('worlog-drawer-container'));
     assert.ok(drawerJsx.includes('All Exercises'));
     assert.ok(drawerJsx.includes('By Muscle Group'));
     assert.ok(drawerJsx.includes('By Equipment'));
-    assert.ok(drawerJsx.includes('drawer-search-input'));
+    assert.ok(drawerJsx.includes('worlog-drawer-search-input'));
     assert.ok(drawerJsx.includes('CreateExerciseModal'));
-    assert.ok(drawerJsx.includes('drawer-create-btn'));
-    assert.ok(drawerJsx.includes('drawer-empty-create-btn'));
+    assert.ok(drawerJsx.includes('worlog-drawer-create-btn'));
+    assert.ok(drawerJsx.includes('worlog-drawer-empty-create-btn'));
   });
 
   await t.test('CreateExerciseModal.jsx allows creating and saving custom exercises', () => {
@@ -257,12 +266,12 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/CreateExerciseModal.jsx'),
       'utf8'
     );
-    assert.ok(createModalJsx.includes('create-exercise-modal-content'));
+    assert.ok(createModalJsx.includes('worlog-create-exercise-modal-content'));
     assert.ok(createModalJsx.includes('createExercise'));
     assert.ok(createModalJsx.includes('pullExercises'));
     assert.ok(createModalJsx.includes('new-exercise-name-input'));
-    assert.ok(createModalJsx.includes('chips-selection-box'));
-    assert.ok(createModalJsx.includes('create-exercise-submit-btn'));
+    assert.ok(createModalJsx.includes('worlog-chips-selection-box'));
+    assert.ok(createModalJsx.includes('worlog-create-exercise-submit-btn'));
   });
 
   await t.test('ShareWorkoutModal.jsx allows sharing workout with friends via email', () => {
@@ -270,10 +279,10 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
       path.join(__dirname, '../src/WorkoutLogger/ShareWorkoutModal.jsx'),
       'utf8'
     );
-    assert.ok(shareJsx.includes('share-modal-content'));
+    assert.ok(shareJsx.includes('worlog-share-modal-content'));
     assert.ok(shareJsx.includes('/AHFULsocial/shared-workouts'));
     assert.ok(shareJsx.includes('to_user_email'));
-    assert.ok(shareJsx.includes('share-email-input'));
+    assert.ok(shareJsx.includes('worlog-share-email-input'));
   });
 
   await t.test('WorkoutLogger.jsx coordinates view switching and autosave', () => {
@@ -289,21 +298,22 @@ test('Workout Logger Rework - Two-Screen Architecture & Components', async (t) =
     assert.ok(loggerJsx.includes('handleBackToLanding'));
   });
 
-  await t.test('WorkoutLogger.css provides comprehensive responsive styles for both screens', () => {
+  await t.test('WorkoutLogger.css provides comprehensive mobile-first responsive styles for both screens', () => {
     const loggerCss = fs.readFileSync(
       path.join(__dirname, '../src/WorkoutLogger/WorkoutLogger.css'),
       'utf8'
     );
-    assert.ok(loggerCss.includes('.workout-landing-container'));
-    assert.ok(loggerCss.includes('.active-workout-container'));
-    assert.ok(loggerCss.includes('.workout-row-item'));
-    assert.ok(loggerCss.includes('.set-table'));
-    assert.ok(loggerCss.includes('.set-row-completed'));
-    assert.ok(loggerCss.includes('.drawer-container'));
-    assert.ok(loggerCss.includes('.drawer-create-btn'));
-    assert.ok(loggerCss.includes('.create-exercise-modal-content'));
-    assert.ok(loggerCss.includes('.share-modal-content'));
-    assert.ok(loggerCss.includes('@media (max-width: 768px)'));
+    assert.ok(loggerCss.includes('.worlog-landing-container'));
+    assert.ok(loggerCss.includes('.worlog-active-container'));
+    assert.ok(loggerCss.includes('.worlog-row-item'));
+    assert.ok(loggerCss.includes('.worlog-set-table'));
+    assert.ok(loggerCss.includes('.worlog-set-row-completed'));
+    assert.ok(loggerCss.includes('.worlog-drawer-container'));
+    assert.ok(loggerCss.includes('.worlog-drawer-create-btn'));
+    assert.ok(loggerCss.includes('.worlog-create-exercise-modal-content'));
+    assert.ok(loggerCss.includes('.worlog-share-modal-content'));
+    assert.ok(loggerCss.includes('@media (min-width: 768px)'));
+    assert.ok(loggerCss.includes('@media (min-width: 1200px)'));
   });
 });
 

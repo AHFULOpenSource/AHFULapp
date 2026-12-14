@@ -1,163 +1,128 @@
 /* ==========================================================================
-   AHFUL Dashboard Styles
-   Responsive Viewports:
+   AHFUL Dashboard Styles (.dash-*) — Mobile-First 3-Tier Layout
    - Mobile (< 768px): Single continuous scrolling column
-   - Medium / Tablet (768px - 1199px): Dual-column layout (unified page scroll)
-   - Large / Desktop (>= 1200px): Modular 12-column grid view
+   - Tablet (>= 768px): Dual-column layout (unified page scroll)
+   - Desktop (>= 1200px): Modular 12-column grid view
    ========================================================================== */
 
-.dashboard-internal {
-  padding: 24px;
+.dash-internal {
+  padding: 12px;
   max-width: 1440px;
   margin: 0 auto;
-  box-sizing: border-box;
   width: 100%;
 }
 
-.streaks-wrapper {
+.dash-streaks-wrapper {
   display: flex;
-  gap: 16px;
-  justify-content: flex-start;
+  gap: var(--space-md);
+  justify-content: center;
   align-items: stretch;
   flex-wrap: wrap;
 }
 
-.streaks-wrapper .streak-counter {
+.dash-streaks-wrapper > * {
   flex: 1;
-  min-width: 160px;
+  min-width: 140px;
 }
 
-.dashboard-widget {
+.dash-widget {
+  width: 100%;
   min-width: 0;
-  box-sizing: border-box;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-
-/* ==========================================================================
-   Desktop Viewport (>= 1200px) - Modular 12-Column Grid
-   ========================================================================== */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 20px;
-  align-items: start;
+.dash-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
-/* Flatten containers on desktop so all widgets participate in the 12-column grid */
-@media (min-width: 1200px) {
-  .dashboard-main-content,
-  .dashboard-side-content,
-  .dashboard-tasks-subrow {
-    display: contents;
-  }
-
-  .dashboard-widget-streaks {
-    grid-column: span 8;
-  }
-
-  .dashboard-widget-calendar {
-    grid-column: span 4;
-  }
-
-  .dashboard-widget-food-todo {
-    grid-column: span 4;
-  }
-
-  .dashboard-widget-workout-todo {
-    grid-column: span 4;
-  }
-
-  .dashboard-widget-tasks {
-    grid-column: span 4;
-  }
-
-  .dashboard-widget-food-chart {
-    grid-column: span 6;
-  }
-
-  .dashboard-widget-workout-chart {
-    grid-column: span 6;
-  }
+.dash-main-content,
+.dash-side-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
 }
 
-/* ==========================================================================
-   Medium / Tablet Viewport (768px - 1199px) - Dual Column Unified Page Scroll
-   Left column for streaks and tasks, Right column for charts.
-   ========================================================================== */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .dashboard-grid {
+.dash-tasks-subrow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tablet Viewport (>= 768px) — Dual Column Unified Page Scroll */
+@media (min-width: 768px) {
+  .dash-internal {
+    padding: var(--space-lg);
+  }
+
+  .dash-streaks-wrapper {
+    justify-content: flex-start;
+  }
+
+  .dash-streaks-wrapper > * {
+    min-width: 160px;
+  }
+
+  .dash-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 20px;
     align-items: start;
   }
 
-  .dashboard-main-content {
-    display: flex;
-    flex-direction: column;
+  .dash-main-content,
+  .dash-side-content {
     gap: 20px;
-    min-width: 0;
   }
 
-  .dashboard-side-content {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-width: 0;
-  }
-
-  .dashboard-widget {
-    width: 100%;
-    grid-column: auto;
-  }
-
-  .dashboard-tasks-subrow {
+  .dash-tasks-subrow {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: var(--space-md);
   }
 }
 
-/* ==========================================================================
-   Mobile Phone Viewport (< 768px) - Single Continuous Vertical Scroll
-   ========================================================================== */
-@media (max-width: 767px) {
-  .dashboard-internal {
-    padding: 12px;
+/* Desktop Viewport (>= 1200px) — Modular 12-Column Grid */
+@media (min-width: 1200px) {
+  .dash-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
   }
 
-  .dashboard-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .dash-main-content,
+  .dash-side-content,
+  .dash-tasks-subrow {
+    display: contents;
   }
 
-  .dashboard-main-content,
-  .dashboard-side-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
+  .dash-widget-streaks {
+    grid-column: span 8;
   }
 
-  .dashboard-widget {
-    width: 100%;
-    grid-column: auto;
+  .dash-widget-calendar {
+    grid-column: span 4;
   }
 
-  .streaks-wrapper {
-    justify-content: center;
+  .dash-widget-food-todo {
+    grid-column: span 4;
   }
 
-  .streaks-wrapper .streak-counter {
-    min-width: 140px;
+  .dash-widget-workout-todo {
+    grid-column: span 4;
   }
 
-  .dashboard-tasks-subrow {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .dash-widget-tasks {
+    grid-column: span 4;
+  }
+
+  .dash-widget-food-chart {
+    grid-column: span 6;
+  }
+
+  .dash-widget-workout-chart {
+    grid-column: span 6;
   }
 }
-

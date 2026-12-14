@@ -1,8 +1,10 @@
 // ──  Template functions ─────────────────────────────────────────────────────────
+import { API_BASE_URL } from "../ApiConfig.js";
+
 export async function createTemplate(templateData) {
   try {
     const res = await fetch(
-      "http://localhost:5000/api/AHFULtemplate/create",
+      `${API_BASE_URL}/AHFULtemplate/create`,
       {
         method: "POST",
         credentials: 'include',

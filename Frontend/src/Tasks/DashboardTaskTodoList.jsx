@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import "../siteStyles.css";
 import { DashboardTaskTodoItem } from "./DashboardTaskTodoItem";
 import { updateTask, toggleTaskFavorite } from "./QueryFunctions-Tasks";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function DashboardTaskTodoList() {
   const [tasks, setTasks] = useState([]);
@@ -19,7 +19,7 @@ export function DashboardTaskTodoList() {
 
     const fetchTasks = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/AHFULtasks/user/${userId}`, {credentials: "include"});
+        const res = await fetch(`${API_BASE_URL}/AHFULtasks/user/${userId}`, {credentials: "include"});
         if (res.ok) {
           const data = await res.json();
           const sorted = (Array.isArray(data) ? data : [])
@@ -58,20 +58,20 @@ export function DashboardTaskTodoList() {
 
   if (loading) {
     return (
-      <div className="dashboard-todo-list">
-        <h3 className="dashboard-todo-title">Tasks</h3>
-        <div className="dashboard-todo-loading">Loading...</div>
+      <div className="ahful-todo-list">
+        <h3 className="ahful-todo-title">Tasks</h3>
+        <div className="ahful-todo-loading">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="dashboard-todo-list">
-      <h3 className="dashboard-todo-title">Tasks</h3>
+    <div className="ahful-todo-list">
+      <h3 className="ahful-todo-title">Tasks</h3>
       {tasks.length === 0 ? (
-        <div className="dashboard-todo-empty">No tasks yet</div>
+        <div className="ahful-todo-empty">No tasks yet</div>
       ) : (
-        <div className="dashboard-todo-items">
+        <div className="ahful-todo-items">
           {tasks.map((task) => (
             <DashboardTaskTodoItem 
               key={task._id} 
@@ -82,8 +82,8 @@ export function DashboardTaskTodoList() {
           ))}
         </div>
       )}
-      <div className="dashboard-todo-footer">
-        <Link to="/ExploreTasks" className="view-more-link">View More →</Link>
+      <div className="ahful-todo-footer">
+        <Link to="/ExploreTasks" className="ahful-view-more-link">View More →</Link>
       </div>
     </div>
   );

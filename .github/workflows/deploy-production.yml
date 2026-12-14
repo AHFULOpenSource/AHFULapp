@@ -4,10 +4,55 @@ on:
   push:
     branches:
       - Production
+  workflow_dispatch:
+    inputs:
+      deploy_frontend:
+        description: "Deploy Frontend to Firebase Hosting"
+        type: boolean
+        default: true
+      deploy_backend:
+        description: "Deploy Backend to GCP VM"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    name: Build & Deploy to Droplet
+  changes:
+    name: Detect Changed Paths
+    runs-on: ubuntu-latest
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+
+    steps:
+      - name: Checkout Production
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check Frontend & Backend changes
+        if: github.event_name == 'push'
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            frontend:
+              - 'Frontend/**'
+            backend:
+              - 'Backend/**'
+
+  deploy-frontend:
+    name: Build & Deploy Frontend (Firebase Hosting)
+    needs: changes
+    if: (github.event_name == 'push' && needs.changes.outputs.frontend == 'true') || (github.event_name == 'workflow_dispatch' && inputs.deploy_frontend)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -19,22 +64,24 @@ jobs:
         with:
           ref: Production
 
-      # ── Frontend: install & build ────────────────────────────────────────
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: 'Frontend/package-lock.json' 
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Run Frontend unit tests
+        run: npm test
+
       - name: Build Vite app
         run: npm run build
         env:
-          NODE_ENV: Production
-          # Add any VITE_ secrets your app needs, e.g.:
+          NODE_ENV: production
+          VITE_API_BASE_URL: https://api.ahful.app/api
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
@@ -42,20 +89,23 @@ jobs:
           VITE_FIREBASE_SENDER_ID: ${{ secrets.VITE_FIREBASE_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
 
-      # ── Frontend: SCP dist/ to Droplet ───────────────────────────────────
-      - name: Copy build to Droplet via SCP
-        uses: appleboy/scp-action@v0.1.7
+      - name: Authenticate to Google Cloud (WIF)
+        uses: google-github-actions/auth@v2
         with:
-          host:     ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key:      ${{ secrets.DEPLOY_SSH_KEY }}
-          port:     ${{ secrets.DEPLOY_PORT }}
-          source:   "Frontend/dist/"
-          target:   ${{ secrets.DEPLOY_FRONTEND_PATH }}   # e.g. /var/www/ahful/frontend
-          strip_components: 1   # copies dist/* directly into target, not dist/ subfolder
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_WIF_SERVICE_ACCOUNT }}
 
-      # ── Backend: SSH → pull Production → restart service ─────────────────
-      - name: Deploy backend on Droplet
+      - name: Deploy Frontend to Firebase Hosting
+        run: npx --yes firebase-tools deploy --only hosting --project hello-world-311604 --non-interactive
+
+  deploy-backend:
+    name: Deploy Backend to GCP VM
+    needs: changes
+    if: (github.event_name == 'push' && needs.changes.outputs.backend == 'true') || (github.event_name == 'workflow_dispatch' && inputs.deploy_backend)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy backend on GCP VM
         uses: appleboy/ssh-action@v1.0.3
         with:
           host:     ${{ secrets.DEPLOY_HOST }}
@@ -66,15 +116,26 @@ jobs:
             set -e
 
             echo ">>> Pulling latest Production branch..."
-            cd ${{ secrets.DEPLOY_BACKEND_PATH }}   # e.g. /var/www/ahful/backend
+            cd ${{ secrets.DEPLOY_BACKEND_PATH }}
             git fetch origin
             git checkout Production
             git pull origin Production
 
-            echo ">>> Installing backend dependencies (if needed)..."
-            # Uncomment what matches your stack:
-            # npm ci --omit=dev
-            # pip install -r requirements.txt
+            echo ">>> Installing backend dependencies..."
+            REQ_FILE="requirements.txt"
+            if [ ! -f "$REQ_FILE" ] && [ -f "Backend/requirements.txt" ]; then
+              REQ_FILE="Backend/requirements.txt"
+            fi
+
+            if [ -x ".venv/bin/pip" ]; then
+              .venv/bin/pip install -r "$REQ_FILE"
+            elif [ -x "Backend/.venv/bin/pip" ]; then
+              Backend/.venv/bin/pip install -r "$REQ_FILE"
+            elif [ -x "venv/bin/pip" ]; then
+              venv/bin/pip install -r "$REQ_FILE"
+            else
+              pip3 install -r "$REQ_FILE"
+            fi
 
             echo ">>> Restarting backend service..."
             sudo systemctl restart ${{ secrets.DEPLOY_SERVICE_NAME }}

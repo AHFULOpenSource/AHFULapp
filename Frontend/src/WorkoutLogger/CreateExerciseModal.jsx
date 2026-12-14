@@ -126,32 +126,32 @@ export function CreateExerciseModal({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="worlog-modal-backdrop" onClick={onClose}>
       <div
-        className="create-exercise-modal-content"
+        className="worlog-create-exercise-modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-header">
+        <div className="worlog-modal-header">
           <h3>Create New Exercise</h3>
-          <button type="button" className="modal-close-btn" onClick={onClose}>
+          <button type="button" className="worlog-modal-close-btn" onClick={onClose}>
             ✕
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="create-exercise-form">
+        <form onSubmit={handleSubmit} className="worlog-create-exercise-form">
           {errorMessage && (
-            <div className="create-exercise-error-banner">{errorMessage}</div>
+            <div className="worlog-create-exercise-error-banner">{errorMessage}</div>
           )}
 
           {/* Exercise Name */}
-          <div className="form-group">
-            <label className="form-label" htmlFor="new-exercise-name-input">
-              Exercise Name <span className="required-star">*</span>
+          <div className="worlog-form-group">
+            <label className="worlog-form-label" htmlFor="new-exercise-name-input">
+              Exercise Name <span className="worlog-required-star">*</span>
             </label>
             <input
               id="new-exercise-name-input"
               type="text"
-              className="form-input"
+              className="worlog-form-input"
               placeholder="e.g. Incline Dumbbell Bench Press"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -160,16 +160,16 @@ export function CreateExerciseModal({
           </div>
 
           {/* Target Muscles */}
-          <div className="form-group">
-            <label className="form-label">
+          <div className="worlog-form-group">
+            <label className="worlog-form-label">
               Target Muscles
               {selectedMuscles.length > 0 && (
-                <span className="selection-count"> ({selectedMuscles.length} selected)</span>
+                <span className="worlog-selection-count"> ({selectedMuscles.length} selected)</span>
               )}
             </label>
-            <div className="chips-selection-box">
+            <div className="worlog-chips-selection-box">
               {muscleOptions.length === 0 && isLoadingOptions ? (
-                <span className="loading-hint">Loading muscles…</span>
+                <span className="worlog-loading-hint">Loading muscles…</span>
               ) : (
                 muscleOptions.map((opt) => {
                   const val = opt.label || opt.value;
@@ -178,7 +178,7 @@ export function CreateExerciseModal({
                     <button
                       key={opt.value || opt.label}
                       type="button"
-                      className={`select-chip-btn ${isSelected ? "selected" : ""}`}
+                      className={`worlog-select-chip-btn ${isSelected ? "worlog-selected" : ""}`}
                       onClick={() => toggleSelection(selectedMuscles, setSelectedMuscles, val)}
                     >
                       {isSelected ? "✓ " : "+ "}
@@ -191,16 +191,16 @@ export function CreateExerciseModal({
           </div>
 
           {/* Body Parts */}
-          <div className="form-group">
-            <label className="form-label">
+          <div className="worlog-form-group">
+            <label className="worlog-form-label">
               Body Parts
               {selectedBodyParts.length > 0 && (
-                <span className="selection-count"> ({selectedBodyParts.length} selected)</span>
+                <span className="worlog-selection-count"> ({selectedBodyParts.length} selected)</span>
               )}
             </label>
-            <div className="chips-selection-box">
+            <div className="worlog-chips-selection-box">
               {bodyPartOptions.length === 0 && isLoadingOptions ? (
-                <span className="loading-hint">Loading body parts…</span>
+                <span className="worlog-loading-hint">Loading body parts…</span>
               ) : (
                 bodyPartOptions.map((opt) => {
                   const val = opt.label || opt.value;
@@ -209,7 +209,7 @@ export function CreateExerciseModal({
                     <button
                       key={opt.value || opt.label}
                       type="button"
-                      className={`select-chip-btn ${isSelected ? "selected" : ""}`}
+                      className={`worlog-select-chip-btn ${isSelected ? "worlog-selected" : ""}`}
                       onClick={() => toggleSelection(selectedBodyParts, setSelectedBodyParts, val)}
                     >
                       {isSelected ? "✓ " : "+ "}
@@ -222,16 +222,16 @@ export function CreateExerciseModal({
           </div>
 
           {/* Equipment */}
-          <div className="form-group">
-            <label className="form-label">
+          <div className="worlog-form-group">
+            <label className="worlog-form-label">
               Equipment
               {selectedEquipments.length > 0 && (
-                <span className="selection-count"> ({selectedEquipments.length} selected)</span>
+                <span className="worlog-selection-count"> ({selectedEquipments.length} selected)</span>
               )}
             </label>
-            <div className="chips-selection-box">
+            <div className="worlog-chips-selection-box">
               {equipmentOptions.length === 0 && isLoadingOptions ? (
-                <span className="loading-hint">Loading equipment…</span>
+                <span className="worlog-loading-hint">Loading equipment…</span>
               ) : (
                 equipmentOptions.map((opt) => {
                   const val = opt.label || opt.value;
@@ -240,7 +240,7 @@ export function CreateExerciseModal({
                     <button
                       key={opt.value || opt.label}
                       type="button"
-                      className={`select-chip-btn ${isSelected ? "selected" : ""}`}
+                      className={`worlog-select-chip-btn ${isSelected ? "worlog-selected" : ""}`}
                       onClick={() => toggleSelection(selectedEquipments, setSelectedEquipments, val)}
                     >
                       {isSelected ? "✓ " : "+ "}
@@ -253,13 +253,13 @@ export function CreateExerciseModal({
           </div>
 
           {/* Instructions */}
-          <div className="form-group">
-            <label className="form-label" htmlFor="new-exercise-instructions">
+          <div className="worlog-form-group">
+            <label className="worlog-form-label" htmlFor="new-exercise-instructions">
               Instructions (Optional)
             </label>
             <textarea
               id="new-exercise-instructions"
-              className="form-textarea"
+              className="worlog-form-textarea"
               rows={3}
               placeholder="Add cues, form notes, or setup steps..."
               value={instructions}
@@ -268,10 +268,10 @@ export function CreateExerciseModal({
           </div>
 
           {/* Modal Actions */}
-          <div className="modal-actions">
+          <div className="worlog-modal-actions">
             <button
               type="button"
-              className="btn btn-secondary"
+              className="ahful-btn ahful-btn-secondary"
               onClick={onClose}
               disabled={isSaving}
             >
@@ -279,7 +279,7 @@ export function CreateExerciseModal({
             </button>
             <button
               type="submit"
-              className="btn btn-primary create-exercise-submit-btn"
+              className="ahful-btn ahful-btn-primary worlog-create-exercise-submit-btn"
               disabled={!name.trim() || isSaving}
             >
               {isSaving ? "Saving..." : "Save & Add Exercise"}

@@ -136,14 +136,14 @@ export function CompanionAI() {
   };
 
   return (
-    <div className="ai-chat-container">
-      <header className="ai-chat-header">
+    <div className="aicha-chat-container">
+      <header className="aicha-chat-header">
         <h1>AI Companion</h1>
       </header>
-      <div className="ai-character-toggle-row">
+      <div className="aicha-character-toggle-row">
         <button
           type="button"
-          className="ai-character-toggle-btn"
+          className="aicha-character-toggle-btn"
           onClick={() => setIsCharacterVisible(prev => !prev)}
           title={isCharacterVisible ? 'Hide companion' : 'Show companion'}
           aria-expanded={isCharacterVisible}
@@ -151,24 +151,24 @@ export function CompanionAI() {
           {isCharacterVisible ? '▲ Hide Companion' : '▼ Show Companion'}
         </button>
       </div>
-      <div className={`ai-character-viewer ${isCharacterVisible ? '' : 'collapsed'}`}>
+      <div className={`aicha-character-viewer ${isCharacterVisible ? '' : 'aicha-collapsed'}`}>
         <img
           ref={imgRef}
-          id="ai-character-image"
+          className="aicha-character-image"
           src={closedMouthImg}
           alt="WakuWaku"
         />
       </div>
-      <div className="ai-response-history" ref={responsesContainerRef}>
+      <div className="aicha-response-history" ref={responsesContainerRef}>
         {responses.length === 0 ? (
-          <p className="ai-no-responses">No responses yet. Start chatting!</p>
+          <p className="aicha-no-responses">No responses yet. Start chatting!</p>
         ) : (
           responses.map(response => (
-            <div key={response.id} className="ai-response-box">
-              <p className="ai-response-text">{response.text}</p>
+            <div key={response.id} className="aicha-response-box">
+              <p className="aicha-response-text">{response.text}</p>
               <button
                 type="button"
-                className="ai-delete-button"
+                className="aicha-delete-button"
                 onClick={() => handleDeleteResponse(response.id)}
                 title="Delete this response"
               >
@@ -178,13 +178,13 @@ export function CompanionAI() {
           ))
         )}
       </div>
-      <footer className="ai-chat-input-area">
-        <span ref={statusRef} id="ai-status" className="ai-status-inline">
+      <footer className="aicha-chat-input-area">
+        <span ref={statusRef} className="aicha-status-inline">
           Ask me something!
         </span>
         <button
           type="button"
-          className={`ai-mute-button ${isMuted ? 'muted' : ''}`}
+          className={`aicha-mute-button ${isMuted ? 'aicha-muted' : ''}`}
           onClick={handleMuteToggle}
           title={isMuted ? 'Unmute AI' : 'Mute AI'}
         >
@@ -192,10 +192,10 @@ export function CompanionAI() {
         </button>
         <textarea
           ref={textRef}
-          id="ai-text-input"
+          className="aicha-text-input"
           placeholder="Ask me anything..."
         />
-        <button type="button" ref={sendRef} id="ai-send-button">
+        <button type="button" ref={sendRef} className="aicha-send-button">
           <svg
             xmlns="https://www.w3.org/2000/svg"
             viewBox="0 0 24 24"

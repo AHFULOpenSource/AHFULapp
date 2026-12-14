@@ -168,29 +168,29 @@ export function ExerciseSetTable({
   const completedSetsCount = sets.filter((s) => s.completed).length;
 
   return (
-    <div className={`exercise-card ${isExpanded ? "expanded" : "collapsed"}`}>
+    <div className={`worlog-exercise-card ${isExpanded ? "worlog-expanded" : "worlog-collapsed"}`}>
       {/* Exercise Card Header */}
-      <div className="exercise-card-header" onClick={onToggleExpand}>
-        <div className="exercise-card-title-group">
-          <span className="exercise-expand-indicator">{isExpanded ? "▾" : "▸"}</span>
-          <h4 className="exercise-card-title">{exerciseName}</h4>
+      <div className="worlog-exercise-card-header" onClick={onToggleExpand}>
+        <div className="worlog-exercise-card-title-group">
+          <span className="worlog-exercise-expand-indicator">{isExpanded ? "▾" : "▸"}</span>
+          <h4 className="worlog-exercise-card-title">{exerciseName}</h4>
           {exerciseInfo?.targetMuscles && (
-            <span className="exercise-muscle-tag">
+            <span className="worlog-exercise-muscle-tag">
               {Array.isArray(exerciseInfo.targetMuscles)
                 ? exerciseInfo.targetMuscles.slice(0, 2).join(", ")
                 : exerciseInfo.targetMuscles}
             </span>
           )}
           {exerciseInfo?.equipment && (
-            <span className="exercise-equipment-tag">{exerciseInfo.equipment}</span>
+            <span className="worlog-exercise-equipment-tag">{exerciseInfo.equipment}</span>
           )}
         </div>
 
-        <div className="exercise-card-actions" onClick={(e) => e.stopPropagation()}>
+        <div className="worlog-exercise-card-actions" onClick={(e) => e.stopPropagation()}>
           {onMoveUp && (
             <button
               type="button"
-              className="exercise-reorder-btn"
+              className="worlog-exercise-reorder-btn"
               onClick={onMoveUp}
               disabled={isFirst}
               title="Move Up"
@@ -201,7 +201,7 @@ export function ExerciseSetTable({
           {onMoveDown && (
             <button
               type="button"
-              className="exercise-reorder-btn"
+              className="worlog-exercise-reorder-btn"
               onClick={onMoveDown}
               disabled={isLast}
               title="Move Down"
@@ -211,7 +211,7 @@ export function ExerciseSetTable({
           )}
           <button
             type="button"
-            className="exercise-delete-btn"
+            className="worlog-exercise-delete-btn"
             onClick={onRemoveExercise}
             title="Remove Exercise"
           >
@@ -222,17 +222,17 @@ export function ExerciseSetTable({
 
       {/* Accordion Body */}
       {isExpanded && (
-        <div className="exercise-card-body">
-          <div className="set-table-wrapper">
-            <table className="set-table">
+        <div className="worlog-exercise-card-body">
+          <div className="worlog-set-table-wrapper">
+            <table className="worlog-set-table">
               <thead>
                 <tr>
-                  <th className="th-set">Set</th>
-                  <th className="th-prev">Previous</th>
-                  <th className="th-weight">Weight (lbs)</th>
-                  <th className="th-reps">Reps</th>
-                  <th className="th-done">Done</th>
-                  <th className="th-actions"></th>
+                  <th className="worlog-th-set">Set</th>
+                  <th className="worlog-th-prev">Previous</th>
+                  <th className="worlog-th-weight">Weight (lbs)</th>
+                  <th className="worlog-th-reps">Reps</th>
+                  <th className="worlog-th-done">Done</th>
+                  <th className="worlog-th-actions"></th>
                 </tr>
               </thead>
               <tbody>
@@ -241,15 +241,15 @@ export function ExerciseSetTable({
                   return (
                     <tr
                       key={set.id || `set-row-${idx}`}
-                      className={`set-row ${isDone ? "set-row-completed" : ""}`}
+                      className={`worlog-set-row ${isDone ? "worlog-set-row-completed" : ""}`}
                     >
-                      <td className="td-set">
-                        <div className="set-badge-container">
-                          <div className={`set-number-badge set-type-${set.setType || "N"}`}>
+                      <td className="worlog-td-set">
+                        <div className="worlog-set-badge-container">
+                          <div className={`worlog-set-number-badge worlog-set-type-${set.setType || "N"}`}>
                             {set.displayBadge}
                           </div>
                           <select
-                            className="set-type-select set-type-select-hidden"
+                            className="worlog-set-type-select worlog-set-type-select-hidden"
                             value={set.setType}
                             onChange={(e) => handleSetChange(idx, "setType", e.target.value)}
                             disabled={isDone}
@@ -264,16 +264,16 @@ export function ExerciseSetTable({
                         </div>
                       </td>
 
-                      <td className="td-prev">
-                        <span className="prev-val">{set.prev || "-"}</span>
+                      <td className="worlog-td-prev">
+                        <span className="worlog-prev-val">{set.prev || "-"}</span>
                       </td>
 
-                      <td className="td-weight">
-                        <div className="weight-input-group">
+                      <td className="worlog-td-weight">
+                        <div className="worlog-weight-input-group">
                           <input
                             type="text"
                             inputMode="decimal"
-                            className="set-input weight-input"
+                            className="worlog-set-input worlog-weight-input"
                             value={set.weight !== undefined ? set.weight : ""}
                             onChange={(e) => handleSetChange(idx, "weight", e.target.value)}
                             onFocus={(e) => e.target.select()}
@@ -282,7 +282,7 @@ export function ExerciseSetTable({
                           />
                           <button
                             type="button"
-                            className={`bw-toggle-btn ${set.weight === "body" ? "active" : ""}`}
+                            className={`worlog-bw-toggle-btn ${set.weight === "body" ? "worlog-active" : ""}`}
                             onClick={() => handleSetChange(idx, "weight", set.weight === "body" ? "" : "body")}
                             disabled={isDone}
                             title="Toggle Bodyweight"
@@ -292,11 +292,11 @@ export function ExerciseSetTable({
                         </div>
                       </td>
 
-                      <td className="td-reps">
+                      <td className="worlog-td-reps">
                         <input
                           type="number"
                           inputMode="numeric"
-                          className="set-input reps-input"
+                          className="worlog-set-input worlog-reps-input"
                           value={set.reps !== undefined && set.reps !== null ? set.reps : ""}
                           onChange={(e) => handleRepsChange(idx, e.target.value)}
                           onFocus={(e) => handleRepsFocus(e, idx)}
@@ -306,10 +306,10 @@ export function ExerciseSetTable({
                         />
                       </td>
 
-                      <td className="td-done">
+                      <td className="worlog-td-done">
                         <button
                           type="button"
-                          className={`set-done-btn ${isDone ? "done" : ""}`}
+                          className={`worlog-set-done-btn ${isDone ? "worlog-done" : ""}`}
                           onClick={() => handleToggleComplete(idx)}
                           aria-label={isDone ? "Unlock Set" : "Complete Set"}
                         >
@@ -317,11 +317,11 @@ export function ExerciseSetTable({
                         </button>
                       </td>
 
-                      <td className="td-actions">
-                        <div className="set-row-actions">
+                      <td className="worlog-td-actions">
+                        <div className="worlog-set-row-actions">
                           <button
                             type="button"
-                            className="set-arrow-btn"
+                            className="worlog-set-arrow-btn"
                             onClick={() => handleMoveSetUp(idx)}
                             disabled={idx === 0 || isDone}
                             title="Move set up"
@@ -331,7 +331,7 @@ export function ExerciseSetTable({
                           </button>
                           <button
                             type="button"
-                            className="set-arrow-btn"
+                            className="worlog-set-arrow-btn"
                             onClick={() => handleMoveSetDown(idx)}
                             disabled={idx === sets.length - 1 || isDone}
                             title="Move set down"
@@ -341,7 +341,7 @@ export function ExerciseSetTable({
                           </button>
                           <button
                             type="button"
-                            className="set-remove-btn"
+                            className="worlog-set-remove-btn"
                             onClick={() => handleRemoveSet(idx)}
                             disabled={sets.length <= 1 || isDone}
                             title="Delete set"
@@ -359,16 +359,16 @@ export function ExerciseSetTable({
           </div>
 
           {/* Add Set Row & Exercise Footer Stats */}
-          <div className="exercise-table-footer">
+          <div className="worlog-exercise-table-footer">
             <button
               type="button"
-              className="add-set-btn"
+              className="worlog-add-set-btn"
               onClick={handleAddSet}
             >
               + Add Set
             </button>
 
-            <div className="exercise-stats">
+            <div className="worlog-exercise-stats">
               <span>
                 Sets: <strong>{completedSetsCount}/{sets.length}</strong>
               </span>

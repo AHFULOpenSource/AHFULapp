@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import "./FavoritesHub.css";
-import "../siteStyles.css";
 import { createWorkout, toggleWorkoutFavorite } from "../QueryFunctions";
 import { getWorkoutFavorites} from "./QueryFunctions-Favorties.js";
 import { toggleTaskFavorite, getTaskFavorites } from "../Tasks/QueryFunctions-Tasks";
 import { getFoodFavorites, toggleFoodFavorite, createFood } from "../Food/QueryFunctions-Food";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function FavoritesHub() {
   const { user, loading: authLoading } = GetFirebaseUser();
@@ -134,7 +134,7 @@ export function FavoritesHub() {
 
     try {
       const now = Math.floor(Date.now() / 1000);
-      const res = await fetch(`http://localhost:5000/api/AHFULworkouts/create`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULworkouts/create`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -168,7 +168,7 @@ export function FavoritesHub() {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULtasks/create/${userId}`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULtasks/create/${userId}`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -240,60 +240,60 @@ export function FavoritesHub() {
   };
 
   return (
-    <div className="favorites-hub">
-      <div className="favorites-header">
+    <div className="fav-hub">
+      <div className="fav-header">
         <h1>Favorites Hub</h1>
-        <button className="refresh-btn" onClick={fetchFavorites} disabled={loading}>
+        <button className="fav-refresh-btn" onClick={fetchFavorites} disabled={loading}>
           {loading ? "Refreshing..." : "Refresh"}
         </button>
       </div>
 
-      {error && <div className="error-message">{error}</div>}
+      {error && <div className="ahful-alert-error">{error}</div>}
 
-      <div className="favorites-tabs">
+      <div className="fav-tabs">
         <button
-          className={`tab-btn ${activeTab === "foods" ? "active" : ""}`}
+          className={`fav-tab-btn ${activeTab === "foods" ? "fav-active" : ""}`}
           onClick={() => setActiveTab("foods")}
         >
           🍎 Foods ({favoriteFoods.length})
         </button>
         <button
-          className={`tab-btn ${activeTab === "workouts" ? "active" : ""}`}
+          className={`fav-tab-btn ${activeTab === "workouts" ? "fav-active" : ""}`}
           onClick={() => setActiveTab("workouts")}
         >
           💪 Workouts ({favoriteWorkouts.length})
         </button>
         <button
-          className={`tab-btn ${activeTab === "tasks" ? "active" : ""}`}
+          className={`fav-tab-btn ${activeTab === "tasks" ? "fav-active" : ""}`}
           onClick={() => setActiveTab("tasks")}
         >
           ✓ Tasks ({favoriteTasks.length})
         </button>
       </div>
 
-      <div className="favorites-content">
+      <div className="fav-content">
         {/* Foods Tab */}
         {activeTab === "foods" && (
-          <div className="tab-content">
+          <div className="fav-tab-content">
             {favoriteFoods.length === 0 ? (
-              <div className="empty-state">
+              <div className="fav-empty-state">
                 <p>No favorite foods yet</p>
                 <small>Star foods from your food log to add them here</small>
               </div>
             ) : (
-              <div className="favorites-list">
+              <div className="fav-list">
                 {favoriteFoods.map((food) => (
-                  <div key={food._id} className="favorite-item">
-                    <div className="favorite-info">
+                  <div key={food._id} className="fav-item">
+                    <div className="fav-info">
                       <h3>{food.name}</h3>
-                      <p className="food-meta">
+                      <p className="fav-food-meta">
                         {(food.calories)} cal/serving × {food.servings} servings = {(food.calories) * food.servings} cal
                       </p>
-                      <span className="food-type">{food.type}</span>
+                      <span className="fav-food-type">{food.type}</span>
                     </div>
-                    <div className="button-group">
+                    <div className="fav-button-group">
                       <button
-                        className="quick-add-btn"
+                        className="fav-quick-add-btn"
                         onClick={() => addFavoriteFoodToLog(food)}
                         disabled={addedToday.has(food._id)}
                         title={addedToday.has(food._id) ? "Already added today" : "Add this food to today's log"}
@@ -301,7 +301,7 @@ export function FavoritesHub() {
                         {addedToday.has(food._id) ? "✓ Added Today" : "+ Add Today"}
                       </button>
                       <button
-                        className="remove-btn"
+                        className="fav-remove-btn"
                         onClick={() => removeFavoriteFood(food._id)}
                         title="Remove from favorites"
                       >
@@ -317,27 +317,27 @@ export function FavoritesHub() {
 
         {/* Workouts Tab */}
         {activeTab === "workouts" && (
-          <div className="tab-content">
+          <div className="fav-tab-content">
             {favoriteWorkouts.length === 0 ? (
-              <div className="empty-state">
+              <div className="fav-empty-state">
                 <p>No favorite workouts yet</p>
                 <small>Star workouts from your workout logger to add them here</small>
               </div>
             ) : (
-              <div className="favorites-list">
+              <div className="fav-list">
                 {favoriteWorkouts.map((workout) => (
-                  <div key={workout._id} className="favorite-item">
-                    <div className="favorite-info">
+                  <div key={workout._id} className="fav-item">
+                    <div className="fav-info">
                       <h3>{workout.title}</h3>
                       {workout.exercises && Array.isArray(workout.exercises) && (
-                        <p className="exercise-count">
+                        <p className="fav-exercise-count">
                           {workout.exercises.length} exercise{workout.exercises.length !== 1 ? "s" : ""}
                         </p>
                       )}
                     </div>
-                    <div className="button-group">
+                    <div className="fav-button-group">
                       <button
-                        className="quick-add-btn"
+                        className="fav-quick-add-btn"
                         onClick={() => addFavoriteWorkoutToToday(workout)}
                         disabled={addedToday.has(workout._id)}
                         title={addedToday.has(workout._id) ? "Already added today" : "Add this workout to today"}
@@ -345,7 +345,7 @@ export function FavoritesHub() {
                         {addedToday.has(workout._id) ? "✓ Added Today" : "+ Add Today"}
                       </button>
                       <button
-                        className="remove-btn"
+                        className="fav-remove-btn"
                         onClick={() => removeFavoriteWorkout(workout._id)}
                         title="Remove from favorites"
                       >
@@ -361,26 +361,26 @@ export function FavoritesHub() {
 
         {/* Tasks Tab */}
         {activeTab === "tasks" && (
-          <div className="tab-content">
+          <div className="fav-tab-content">
             {favoriteTasks.length === 0 ? (
-              <div className="empty-state">
+              <div className="fav-empty-state">
                 <p>No favorite tasks yet</p>
                 <small>Star tasks from your task list to add them here</small>
               </div>
             ) : (
-              <div className="favorites-list">
+              <div className="fav-list">
                 {favoriteTasks.map((task) => (
-                  <div key={task._id} className="favorite-item">
-                    <div className="favorite-info">
+                  <div key={task._id} className="fav-item">
+                    <div className="fav-info">
                       <h3>{task.name}</h3>
-                      {task.note && <p className="task-note">{task.note}</p>}
+                      {task.note && <p className="fav-task-note">{task.note}</p>}
                       {task.recurring && (
-                        <span className="recurring-badge">🔄 Repeats {task.recurrenceType}</span>
+                        <span className="fav-recurring-badge">🔄 Repeats {task.recurrenceType}</span>
                       )}
                     </div>
-                    <div className="button-group">
+                    <div className="fav-button-group">
                       <button
-                        className="quick-add-btn"
+                        className="fav-quick-add-btn"
                         onClick={() => addFavoriteTaskToList(task)}
                         disabled={addedToday.has(task._id)}
                         title={addedToday.has(task._id) ? "Already added today" : "Add this task to your list"}
@@ -388,7 +388,7 @@ export function FavoritesHub() {
                         {addedToday.has(task._id) ? "✓ Added Today" : "+ Add"}
                       </button>
                       <button
-                        className="remove-btn"
+                        className="fav-remove-btn"
                         onClick={() => removeFavoriteTask(task._id)}
                         title="Remove from favorites"
                       >

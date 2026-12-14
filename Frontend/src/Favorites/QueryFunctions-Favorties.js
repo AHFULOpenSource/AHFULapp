@@ -1,7 +1,9 @@
+import { API_BASE_URL } from "../ApiConfig.js";
+
 export async function getWorkoutFavorites(userId) {
   try {
     const res = await fetch(
-      `http://localhost:5000/api/AHFULworkouts/favorites/${userId}`,
+      `${API_BASE_URL}/AHFULworkouts/favorites/${userId}`,
       {
         method: "GET",
         mode: "cors",

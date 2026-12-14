@@ -1,271 +1,252 @@
-.favorites-hub {
-  padding: 24px;
+/* Favorites Hub Feature Styles (.fav-*) — Mobile-First */
+
+.fav-hub {
+  padding: var(--space-md);
   max-width: 1200px;
   margin: 0 auto;
-  background: var(--color-bg);
-  min-height: 100vh;
+  color: var(--text-primary);
 }
 
-.favorites-header {
+.fav-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  border-bottom: 2px solid var(--color-border);
-  padding-bottom: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  border-bottom: var(--border-medium);
+  padding-bottom: var(--space-md);
 }
 
-.favorites-header h1 {
-  font-size: 32px;
+.fav-header h1 {
+  font-size: 1.5rem;
   color: var(--text-primary);
   margin: 0;
 }
 
-.refresh-btn {
+.fav-refresh-btn {
   background: var(--accent-blue);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: bold;
+  font-weight: var(--font-bold);
   transition: all 0.2s ease;
 }
 
-.refresh-btn:hover:not(:disabled) {
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+.fav-refresh-btn:hover:not(:disabled) {
+  background: var(--accent-blue-dark);
+  box-shadow: var(--shadow-blue-sm);
 }
 
-.refresh-btn:disabled {
+.fav-refresh-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.favorites-tabs {
+.fav-tabs {
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-  border-bottom: 2px solid var(--color-border);
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  border-bottom: var(--border-medium);
   padding-bottom: 12px;
 }
 
-.tab-btn {
+.fav-tab-btn {
   background: transparent;
-  border: 2px solid var(--color-border);
+  border: var(--border-medium);
   color: var(--text-primary);
-  padding: 10px 20px;
-  border-radius: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: bold;
+  font-weight: var(--font-bold);
   transition: all 0.2s ease;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.tab-btn:hover {
+.fav-tab-btn:hover {
   border-color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.1);
+  background: var(--accent-blue-tint);
 }
 
-.tab-btn.active {
+.fav-tab-btn.fav-active {
   background: var(--accent-blue);
-  color: white;
+  color: var(--text-on-accent);
   border-color: var(--accent-blue);
 }
 
-.favorites-content {
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.tab-content {
+.fav-content {
   min-height: 300px;
 }
 
-.empty-state {
+.fav-tab-content {
+  width: 100%;
+}
+
+.fav-empty-state {
   text-align: center;
   padding: 60px 20px;
   color: var(--text-secondary);
 }
 
-.empty-state p {
-  font-size: 20px;
-  margin: 0 0 8px 0;
+.fav-empty-state p {
+  font-size: 1.25rem;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--text-primary);
 }
 
-.empty-state small {
-  display: block;
-  font-size: 14px;
+.fav-empty-state small {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
 }
 
-.favorites-list {
+.fav-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
 }
 
-.favorite-item {
+.fav-item {
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
+  border: var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 12px;
   transition: all 0.2s ease;
 }
 
-.favorite-item:hover {
+.fav-item:hover {
   border-color: var(--accent-blue);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
-.favorite-info h3 {
+.fav-info h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 1.125rem;
+  font-weight: var(--font-bold);
 }
 
-.favorite-info p {
-  margin: 8px 0 0 0;
+.fav-info p {
+  margin: var(--space-sm) 0 0 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
-.food-meta {
-  color: var(--accent-blue);
-  font-weight: 500;
+.fav-food-meta {
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
 }
 
-.food-type {
+.fav-food-type {
   display: inline-block;
-  background: rgba(59, 130, 246, 0.2);
+  background: var(--accent-blue-tint-strong);
   color: var(--accent-blue);
   padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 8px;
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  font-weight: var(--font-bold);
+  margin-top: var(--space-sm);
 }
 
-.exercise-count {
-  color: var(--accent-green);
-  font-weight: 500;
+.fav-exercise-count {
+  color: var(--accent-blue);
+  font-weight: var(--font-medium);
 }
 
-.task-note {
+.fav-task-note {
+  color: var(--text-secondary);
   font-style: italic;
-  color: var(--text-secondary);
 }
 
-.recurring-badge {
+.fav-recurring-badge {
   display: inline-block;
-  background: rgba(34, 197, 94, 0.2);
+  background: var(--accent-green-tint);
   color: var(--accent-green);
   padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 8px;
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  font-weight: var(--font-bold);
+  margin-top: var(--space-sm);
 }
 
-.quick-add-btn {
+.fav-quick-add-btn {
   background: var(--accent-green);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
   padding: 10px 16px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: bold;
+  font-weight: var(--font-bold);
   transition: all 0.2s ease;
   align-self: flex-start;
 }
 
-.quick-add-btn:hover:not(:disabled) {
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+.fav-quick-add-btn:hover:not(:disabled) {
+  background: var(--accent-green-dark);
+  box-shadow: var(--shadow-green-sm);
 }
 
-.quick-add-btn:active:not(:disabled) {
-  transform: scale(0.95);
+.fav-quick-add-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.quick-add-btn:disabled {
-  background: var(--text-secondary);
-  cursor: not-allowed;
-  opacity: 0.7;
+.fav-quick-add-btn:disabled {
+  background: var(--color-border);
+  color: var(--text-secondary);
+  cursor: default;
 }
 
-.button-group {
+.fav-button-group {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
   flex-wrap: wrap;
 }
 
-.remove-btn {
+.fav-remove-btn {
   background: var(--accent-red);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: var(--space-sm) 12px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: bold;
+  font-weight: var(--font-bold);
   transition: all 0.2s ease;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
-.remove-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+.fav-remove-btn:hover {
+  background: var(--accent-red-dark);
+  box-shadow: var(--shadow-red-sm);
 }
 
-.remove-btn:active {
-  transform: scale(0.95);
+.fav-remove-btn:active {
+  transform: scale(0.98);
 }
 
-.error-message {
-  background: rgba(239, 68, 68, 0.1);
-  color: var(--accent-red);
-  padding: 12px 16px;
-  border-radius: 6px;
-  border-left: 4px solid var(--accent-red);
-  margin-bottom: 16px;
-}
-
-@media (max-width: 768px) {
-  .favorites-hub {
-    padding: 16px;
+/* Tablet breakpoint (>= 768px) */
+@media (min-width: 768px) {
+  .fav-hub {
+    padding: var(--space-lg);
   }
 
-  .favorites-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .fav-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .favorites-header h1 {
-    font-size: 24px;
+  .fav-header h1 {
+    font-size: 2rem;
   }
 
-  .favorites-list {
-    grid-template-columns: 1fr;
-  }
-
-  .favorites-tabs {
-    flex-wrap: wrap;
+  .fav-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }

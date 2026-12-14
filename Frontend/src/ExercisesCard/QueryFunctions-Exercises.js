@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "../ApiConfig.js";
+
 export function getDefaultNewExercise() {
   return {
     name: "",
@@ -11,7 +13,7 @@ export function getDefaultNewExercise() {
 
 export async function createExercise(exerciseData) {
   try {
-    const res = await fetch("http://localhost:5000/api/AHFULexercises/create/", {
+    const res = await fetch(`${API_BASE_URL}/AHFULexercises/create/`, {
       method: "POST",
       mode: "cors",
       credentials: 'include',
@@ -38,7 +40,7 @@ export async function createExercise(exerciseData) {
 
 export async function searchExercises(searchQuery) {
   const res = await fetch(
-    `http://localhost:5000/api/AHFULexercises/search?search=${encodeURIComponent(searchQuery)}`, {credentials: 'include'}
+    `${API_BASE_URL}/AHFULexercises/search?search=${encodeURIComponent(searchQuery)}`, {credentials: 'include'}
   );
   if (!res.ok) {
     let bodyText = "";

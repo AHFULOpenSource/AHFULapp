@@ -8,24 +8,24 @@ export function StreakCounter({ count, type, loading }) {
 
   if (loading) {
     return (
-      <div className="streak-counter streak-loading">
-        <div className="streak-icon-loading">🏃</div>
-        <div className="streak-value-loading"></div>
-        <div className="streak-label-loading"></div>
+      <div className="dash-streak-counter dash-streak-loading">
+        <div className="dash-streak-icon-loading">🏃</div>
+        <div className="dash-streak-value-loading"></div>
+        <div className="dash-streak-label-loading"></div>
       </div>
     );
   }
 
   return (
-    <div className={`streak-counter streak-${type}`}>
-      <div className="streak-icon">{icon}</div>
-      <div className="streak-value">
-        <span className="streak-number">{count}</span>
-        <span className="streak-period">{period}</span>
+    <div className={`dash-streak-counter dash-streak-${type}`}>
+      <div className="dash-streak-icon">{icon}</div>
+      <div className="dash-streak-value">
+        <span className="dash-streak-number">{count}</span>
+        <span className="dash-streak-period">{period}</span>
       </div>
-      <div className="streak-label">{label}</div>
+      <div className="dash-streak-label">{label}</div>
       {count > 0 && (
-        <div className="streak-flame">🔥</div>
+        <div className="dash-streak-flame">🔥</div>
       )}
     </div>
   );

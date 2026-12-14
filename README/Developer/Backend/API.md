@@ -34,8 +34,8 @@ The project integrates with several external services. Some require configuratio
 - **Purpose**: User sign-up, sign-in (Email/Password and Google Sign-In), and email verification emails
 - **Auth method**: Firebase Authentication on the frontend issues a Firebase ID token, which the backend verifies using Firebase Admin SDK and exchanges for session cookies
 - **Libraries used**: `firebase` (`firebase/auth` on frontend), `firebase-admin` (`firebase_admin.auth` on backend)
-- **Config vars**: `VITE_FIREBASE_*` keys (frontend `.env`), `firebaseSecret.json` (backend service account certificate)
-- **Usage**: Frontend handlers in `Frontend/src/Auth/` (`HandleAHFULEmailLogin.js`, `HandleAHFULEmailSignUp.js`, `HandleAHFULGoogleLogin.js`) authenticate against Firebase and send the ID token to `POST /api/AHFULauth/firebase-login`; backend `SignInDriver.ahful_backend_firebase_login()` calls `auth.verify_id_token()` and manages the user session. Email verification emails are also handled directly by Firebase Authentication (`sendEmailVerification()` in `Frontend/src/Auth/NotVerified.jsx`).
+- **Config**: Public Firebase Web App config in `Frontend/src/firebase.js`, private backend service account.
+- **Usage**: Frontend handlers in `Frontend/src/Auth/` (`HandleAHFULEmailLogin.js`, `HandleAHFULEmailSignUp.js`, `HandleAHFULGoogleLogin.js`, `NotVerified.jsx`, `VerifyEmail.jsx`) authenticate against Firebase, send/confirm Firebase email verification links, and post the refreshed ID token to `POST /api/AHFULauth/firebase-login`; backend `SignInDriver.ahful_backend_firebase_login()` calls `auth.verify_id_token()` and syncs the user's `email_verified` state and session cookies.
 
 ### Firebase Cloud Messaging — Push Notifications
 
@@ -43,7 +43,7 @@ The project integrates with several external services. Some require configuratio
 - **Endpoint**: `https://fcm.googleapis.com` (via Firebase SDK)
 - **Auth method**: Firebase project API key + VAPID key for web push
 - **Libraries used**: `firebase` (frontend), `firebase-admin` (backend)
-- **Config vars**: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID`
+- **Config**: Public Firebase Web App config in `Frontend/src/firebase.js` and `Frontend/public/firebase-messaging-sw.js` 
 - **Usage**: Frontend requests FCM tokens via service worker; backend `NotificationScheduler.py` sends messages via `firebase_admin.messaging`
 
 ### Google Gemini / Vertex AI — AI Chat Companion
@@ -54,15 +54,6 @@ The project integrates with several external services. Some require configuratio
 - **Auth method**: Google Cloud Application Default Credentials (ADC)
 - **Libraries used**: `google-adk` (v1.28.1), `google-genai`
 - **Usage**: Backend `character.py` defines an `LlmAgent`; `ChatRoutes.py` processes messages via `InMemoryRunner`
-
-### Gmail SMTP — Email Fallback
-
-- **Purpose**: Fallback email delivery when Gmail API is unavailable
-- **Endpoint**: `smtp.gmail.com:587` with TLS
-- **Auth method**: SMTP username/password
-- **Libraries used**: Flask-Mail
-- **Config vars**: `MAIL_USERNAME`, `MAIL_PASSWORD`
-- **Usage**: Backend `AHFULbackend.py` configures Flask-Mail as an alternative send method
 
 ### USDA FoodData Central — Nutritional Data
 

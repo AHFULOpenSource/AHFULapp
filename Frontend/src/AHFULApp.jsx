@@ -19,9 +19,6 @@ import { FavoritesHub } from "./Favorites/FavoritesHub.jsx";
 import { ExploreFriends } from "./SocialWall/ExploreFriends.jsx";
 import { SocialWorkouts } from "./SocialWall/SocialWorkouts.jsx";
 import { Templates } from "./Templates/Templates.jsx";
-import "./siteStyles.css";
-import "./Stylesheets/Themes/Lightmode.css";
-import "./Stylesheets/Themes/Darkmode.css";
 import { GetFirebaseUser } from "./Auth/GetFirebaseUser.js";
 import { Loading } from "./Loading.jsx";
 import {

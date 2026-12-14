@@ -1,0 +1,138 @@
+/* Templates Feature Stylesheet (.templ-*) — Mobile-First */
+
+.templ-root {
+  padding: var(--space-md);
+  color: var(--text-primary);
+  background: var(--color-bg);
+}
+
+.templ-card {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.templ-search-wrap {
+  width: 100%;
+}
+
+.templ-instructions {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.templ-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.templ-item {
+  background: var(--input-bg);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.templ-item:hover {
+  border-color: var(--accent-blue);
+  background: var(--highlight-bg);
+}
+
+.templ-item-title {
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.templ-item-meta {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.templ-modal-card {
+  background: var(--gradient-card);
+  border: 3px solid var(--color-border);
+}
+
+.templ-modal-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+}
+
+.templ-detail-section {
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-thin);
+}
+
+.templ-detail-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.templ-detail-label {
+  display: block;
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.templ-detail-value {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-md);
+  background: var(--input-bg);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--accent-green);
+}
+
+.templ-exercises-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.templ-exercise-item {
+  background: var(--input-bg);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.templ-exercise-name {
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.templ-exercise-detail {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  margin-top: var(--space-xs);
+}
+
+.templ-exercise-detail-label {
+  font-weight: var(--font-semibold);
+}
+
+@media (min-width: 768px) {
+  .templ-root {
+    padding: var(--space-lg);
+  }
+
+  .templ-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,124 +1,118 @@
-/* ==========================================================================
-   AHFUL Profile & Settings Styles
-   Centered Column Card Architecture
-   ========================================================================== */
+/* Auth Profile & Settings Styles (.auth-*) — Mobile-First */
 
-.profile-container {
+.auth-profile-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 24px 16px 48px;
+  padding: var(--space-md) var(--space-sm) var(--space-xl);
   width: 100%;
-  box-sizing: border-box;
 }
 
-.profile-card {
+.auth-profile-card {
   background: var(--gradient-card);
   border: 3px solid var(--color-border);
-  padding: 28px;
-  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   width: 100%;
   max-width: 680px;
-  box-sizing: border-box;
 }
 
-.profile-title {
+.auth-profile-title {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-lg);
 }
 
-.profile-title h1 {
-  font-size: 36px;
+.auth-profile-title h1 {
+  font-size: 28px;
   margin: 0;
   line-height: 1.2;
   color: var(--text-primary);
 }
 
 /* Profile Picture & User Info */
-.profile-picture-section {
+.auth-profile-picture-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-lg);
 }
 
-.profile-picture {
-  width: 130px;
-  height: 130px;
+.auth-profile-picture {
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   border: 3px solid var(--color-border);
   object-fit: cover;
   box-shadow: var(--shadow-sm);
 }
 
-.profile-name {
-  margin: 12px 0 4px;
+.auth-profile-name {
+  margin: 12px 0 var(--space-xs);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   color: var(--text-primary);
 }
 
-.profile-email {
+.auth-profile-email {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
 }
 
 /* Bio Section */
-.profile-bio-section {
+.auth-profile-bio-section {
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
-  padding: 16px;
+  border: var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
   margin-bottom: 20px;
 }
 
-.profile-bio-header {
+.auth-profile-bio-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
-.profile-bio-header h3 {
+.auth-profile-bio-header h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   color: var(--text-primary);
 }
 
-.profile-edit-btn {
+.auth-profile-edit-btn {
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   padding: 5px 14px;
   background: var(--button-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm, 6px);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--text-primary);
   transition: all 0.2s ease;
 }
 
-.profile-edit-btn:hover {
+.auth-profile-edit-btn:hover {
   background: var(--button-hover);
   transform: translateY(-1px);
 }
 
-.profile-bio-input {
+.auth-profile-bio-input {
   width: 100%;
   min-height: 80px;
   padding: 10px;
   font-family: inherit;
   font-size: var(--text-sm);
-  border: 1px solid var(--color-border);
+  border: var(--border-thin);
   border-radius: var(--radius-sm);
   resize: vertical;
-  box-sizing: border-box;
   background: var(--input-bg);
   color: var(--text-primary);
 }
 
-.profile-bio-text {
+.auth-profile-bio-text {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--text-primary);
@@ -127,47 +121,48 @@
 }
 
 /* Section Headings */
-.profile-section-heading {
+.auth-profile-section-heading {
   margin-top: 28px;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
-.profile-section-heading h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
+.auth-profile-section-heading h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
   color: var(--text-primary);
   margin: 0 0 6px 0;
   padding-bottom: 6px;
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: var(--border-medium);
 }
 
 /* Setting Rows & Controls */
-.setting-row {
+.auth-setting-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
   padding: 14px 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-thin);
 }
 
-.setting-label {
-  font-weight: 500;
+.auth-setting-label {
+  font-weight: var(--font-medium);
   font-size: var(--text-sm);
   color: var(--text-primary);
 }
 
-.setting-control {
-  width: 180px;
+.auth-setting-control {
+  width: 100%;
   display: flex;
   justify-content: flex-end;
   position: relative;
 }
 
-.setting-action {
-  width: 160px;
+.auth-setting-action {
+  width: 100%;
   height: 38px;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  border: var(--border-thin);
   background: var(--color-bg);
   color: var(--text-primary);
   cursor: pointer;
@@ -179,109 +174,112 @@
   transition: all 0.2s ease;
 }
 
-.setting-action:hover {
+.auth-setting-action:hover {
   background: var(--button-hover);
   border-color: var(--accent-blue);
 }
 
-.dropdown-trigger {
+.auth-dropdown-trigger {
   position: relative;
 }
 
-.arrow {
+.auth-dropdown-arrow {
   font-size: var(--text-xs);
   transition: transform 0.2s ease;
 }
 
-.dropdown-trigger.open .arrow {
+.auth-dropdown-trigger.open .auth-dropdown-arrow {
   transform: rotate(180deg);
 }
 
-.dropdown-menu {
+.auth-dropdown-menu {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + var(--space-xs));
   right: 0;
-  width: 160px;
+  width: 100%;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  z-index: 9999;
+  z-index: var(--z-popover);
   overflow: hidden;
 }
 
-.dropdown-item {
-  padding: 8px 12px;
+.auth-dropdown-item {
+  padding: var(--space-sm) 12px;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease;
   font-size: var(--text-sm);
   color: var(--text-primary);
 }
 
-.dropdown-item:hover {
+.auth-dropdown-item:hover {
   background: var(--button-hover);
 }
 
-.dropdown-item.selected {
+.auth-dropdown-item.selected {
   background: var(--accent-blue);
-  color: #fff;
-  font-weight: 600;
+  color: var(--text-on-accent);
+  font-weight: var(--font-semibold);
 }
 
-.setting-input {
+.auth-setting-input {
   width: 100%;
   height: 38px;
   padding: 0 10px;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  border: var(--border-thin);
   background: var(--input-bg);
   color: var(--text-primary);
   font-size: var(--text-sm);
-  box-sizing: border-box;
 }
 
-.setting-input:focus {
+.auth-setting-input:focus {
   outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
 }
 
-.save-success {
-  color: var(--accent-green, #10b981);
+.auth-save-success {
+  color: var(--accent-green);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
+  margin-top: 12px;
+  text-align: right;
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
-  .profile-card {
-    padding: 16px;
+@media (min-width: 768px) {
+  .auth-profile-container {
+    padding: var(--space-lg) var(--space-md) 48px;
   }
 
-  .profile-title h1 {
-    font-size: 28px;
+  .auth-profile-card {
+    padding: 28px;
   }
 
-  .profile-picture {
-    width: 90px;
-    height: 90px;
+  .auth-profile-title h1 {
+    font-size: 36px;
   }
 
-  .setting-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+  .auth-profile-picture {
+    width: 130px;
+    height: 130px;
   }
 
-  .setting-control {
-    width: 100%;
-  }
-
-  .setting-action {
-    width: 100%;
+  .auth-setting-row {
+    flex-direction: row;
     justify-content: space-between;
+    align-items: center;
   }
 
-  .dropdown-menu {
-    width: 100%;
+  .auth-setting-control {
+    width: 180px;
+  }
+
+  .auth-setting-action {
+    width: 160px;
+  }
+
+  .auth-dropdown-menu {
+    width: 160px;
   }
 }

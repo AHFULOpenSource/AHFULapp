@@ -26,20 +26,20 @@ export const TUTORIAL_STEPS = [
   {
     page: '/WorkoutLogger',
     title: 'Track Your Workouts',
-    message: 'Search and add exercises to your workout. Click the "Add Selected Exercises" button to add them to your routine.',
-    highlightSelector: '#add-exercises-btn'
+    message: 'Create a workout here or open an existing session to log exercises and track your sets.',
+    highlightSelector: '.worlog-quick-create-card'
   },
   {
     page: '/AIChat',
     title: 'Chat with AI',
     message: 'Ask questions and get instant answers from our AI chatbot.',
-    highlightSelector: '#ai-text-input'
+    highlightSelector: '.aicha-text-input'
   },
   {
     page: '/HistoryPRs',
     title: 'Workout History & Personal Exercise Records',
     message: 'Visit Previous workouts and view their details. Our Heat Map visualization helps you identify trends and patterns in your workout history.',
-    highlightSelector: '#heatmap-container'
+    highlightSelector: '.hisprs-workout-list'
   },
   {
     page: '/FoodLog',
@@ -69,7 +69,7 @@ export const TUTORIAL_STEPS = [
     page: '/Profile',
     title: 'Your Profile',
     message: "View your profile information. Don't forget the logout button when you're done!",
-    highlightSelector: '#logout-btn'
+    highlightSelector: '.ahful-header-logout-btn'
   }
 ];
 

@@ -1,12 +1,13 @@
 // PersonalExerciseSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export const pullPersonalExercises = createAsyncThunk(
   "pullExercise/pullPersonalExercises",
   async (_, { rejectWithValue }) => {
 
     try {
-      const res = await fetch(`http://localhost:5000/api/AHFULpersonalEx/userid`, {
+      const res = await fetch(`${API_BASE_URL}/AHFULpersonalEx/userid`, {
         credentials: "include",
       });
 

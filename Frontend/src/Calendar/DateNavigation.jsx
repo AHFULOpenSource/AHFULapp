@@ -32,9 +32,9 @@ export default function DateNavigation() {
   };
 
   return (
-    <div className="date-navigation">
+    <div className="cal-date-navigation">
       <button
-        className="period-btn"
+        className="cal-nav-btn"
         type="button"
         onClick={() => shiftDay(-1)}
         aria-label="Previous day"
@@ -43,12 +43,12 @@ export default function DateNavigation() {
       </button>
       <input
         type="date"
-        className="date-input"
+        className="cal-date-input"
         value={dateValue}
         onChange={handleDateChange}
       />
       <button
-        className="period-btn"
+        className="cal-nav-btn"
         type="button"
         onClick={() => shiftDay(1)}
         aria-label="Next day"

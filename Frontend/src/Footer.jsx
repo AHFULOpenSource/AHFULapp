@@ -1,7 +1,7 @@
 export function Footer(){
 
     return(
-        <footer className="AHFUL_footer">
+        <footer className="ahful-footer">
             <div>© {new Date().getFullYear()} AHFUL — A Helpful Fitness Utilization Logger, Built for better habits</div>
         </footer>
     )

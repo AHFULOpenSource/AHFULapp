@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "../siteStyles.css";
+import "./SocialWall.css";
 import * as socialApi from "./socialApi";
 import { useSelector } from "react-redux";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
@@ -122,52 +122,43 @@ export function ExploreFriends() {
     }, []);
 
     return (
-        <div style={{ padding: "1rem" }}>
+        <div className="socwal-friends-root">
             {/* Top input hbox */}
-            <div
-                className="add-friend-hbox"
-                style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "1.25rem" }}
-            >
-                <label htmlFor="friend-email" style={{ minWidth: "140px", fontWeight: 600 }}>
+            <div className="socwal-friends-add-row">
+                <label htmlFor="friend-email" className="ahful-label socwal-friends-email-label">
                     Add friend by email
                 </label>
                 <input
                     id="friend-email"
+                    className="ahful-input socwal-friends-email-input"
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder="friend@example.com"
                     aria-label="Friend email"
-                    style={{ flex: 1, padding: "0.5rem" }}
                 />
-                <button onClick={handleAddFriend} aria-label="Send friend request">
+                <button type="button" className="ahful-btn ahful-btn-primary" onClick={handleAddFriend} aria-label="Send friend request">
                     Send Request
                 </button>
             </div>
 
             {error && (
-                <p className="error" style={{ color: "red", marginBottom: "1rem" }}>
+                <p className="ahful-alert-error socwal-alert-gap">
                     {error}
                 </p>
             )}
 
             {/* Two-column layout: left = pending, right = confirmed */}
-            <div
-                style={{
-                    display: "flex",
-                    gap: "1rem",
-                    alignItems: "flex-start",
-                }}
-            >
+            <div className="socwal-friends-columns">
                 {/* Left: Pending Requests */}
-                <div style={{ flex: 1, minWidth: 260, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-                    <h3 style={{ marginTop: 0 }}>Pending Requests</h3>
+                <div className="ahful-card socwal-friends-col">
+                    <h3 className="socwal-friends-col-title">Pending Requests</h3>
                                 {loading ? (
                                     <p>Loading...</p>
                                 ) : pendingRequests.length === 0 ? (
                                     <p>No pending friend requests.</p>
                                 ) : (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                                    <div className="socwal-friends-stack">
                                         {/* Split pending into requests sent by the current user vs received */}
                                         {(() => {
                                             const currentEmail = (user && user.email.toLowerCase()) || "";
@@ -178,16 +169,16 @@ export function ExploreFriends() {
                                                     <div>
                                                         <strong>Requests you sent</strong>
                                                         {sent.length === 0 ? (
-                                                            <div style={{ padding: '0.5rem', color: '#666' }}>None</div>
+                                                            <div className="socwal-friends-none">None</div>
                                                         ) : (
-                                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
+                                                            <div className="socwal-friends-stack socwal-friends-subblock">
                                                                 {sent.map((p) => {
                                                                     const otherEmail = (p.User2Email || p.User1Email || "");
                                                                     return (
-                                                                        <div key={p._id || p.id || otherEmail} className="pending-card" style={{ border: '1px solid #ddd', padding: '0.75rem', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                                            <div style={{ fontWeight: 600 }}>{otherEmail}</div>
+                                                                        <div key={p._id || p.id || otherEmail} className="socwal-friends-card">
+                                                                            <div className="socwal-friends-card-email">{otherEmail}</div>
                                                                             <div>
-                                                                                <button onClick={() => handleCancelPending(p)}>Cancel</button>
+                                                                                <button type="button" className="ahful-btn ahful-btn-secondary" onClick={() => handleCancelPending(p)}>Cancel</button>
                                                                             </div>
                                                                         </div>
                                                                     );
@@ -196,20 +187,20 @@ export function ExploreFriends() {
                                                         )}
                                                     </div>
 
-                                                    <div style={{ marginTop: '0.75rem' }}>
+                                                    <div className="socwal-friends-subblock">
                                                         <strong>Requests you received</strong>
                                                         {received.length === 0 ? (
-                                                            <div style={{ padding: '0.5rem', color: '#666' }}>None</div>
+                                                            <div className="socwal-friends-none">None</div>
                                                         ) : (
-                                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
+                                                            <div className="socwal-friends-stack socwal-friends-subblock">
                                                                 {received.map((p) => {
                                                                     const otherEmail = (p.User1Email || p.User2Email || "");
                                                                     return (
-                                                                        <div key={p._id || p.id || otherEmail} className="pending-card" style={{ border: '1px solid #ddd', padding: '0.75rem', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                                            <div style={{ fontWeight: 600 }}>{otherEmail}</div>
-                                                                            <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                                                                <button onClick={() => handleAccept(p)}>Accept</button>
-                                                                                <button onClick={() => handleCancelPending(p)}>Decline</button>
+                                                                        <div key={p._id || p.id || otherEmail} className="socwal-friends-card">
+                                                                            <div className="socwal-friends-card-email">{otherEmail}</div>
+                                                                            <div className="socwal-friends-card-actions">
+                                                                                <button type="button" className="ahful-btn ahful-btn-primary" onClick={() => handleAccept(p)}>Accept</button>
+                                                                                <button type="button" className="ahful-btn ahful-btn-secondary" onClick={() => handleCancelPending(p)}>Decline</button>
                                                                             </div>
                                                                         </div>
                                                                     );
@@ -225,14 +216,14 @@ export function ExploreFriends() {
                 </div>
 
                 {/* Right: Confirmed Friends */}
-                <div style={{ flex: 1, minWidth: 260, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-                    <h3 style={{ marginTop: 0 }}>Your Friends</h3>
+                <div className="ahful-card socwal-friends-col">
+                    <h3 className="socwal-friends-col-title">Your Friends</h3>
                     {loading ? (
                         <p>Loading...</p>
                     ) : friends.length === 0 ? (
                         <p>You have no friends yet.</p>
                     ) : (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        <div className="socwal-friends-stack">
                             {friends.map((f) => {
                                 //TODO UPDATE HERE: backend will return a stic shape and this is too loose. 
                                 let email = f.User1Email ;
@@ -245,20 +236,11 @@ export function ExploreFriends() {
                                 return (
                                 <div
                                     key={key}
-                                    style={{
-                                        border: '1px solid #eee',
-                                        padding: '0.5rem',
-                                        borderRadius: '6px',
-                                        display: 'flex',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        width: '100%',
-                                        boxSizing: 'border-box',
-                                    }}
+                                    className="socwal-friends-card"
                                 >
-                                    <div>{email}</div>
+                                    <div className="socwal-friends-card-email">{email}</div>
                                     <div>
-                                        <button onClick={() => handleRemoveFriend(f)}>Remove</button>
+                                        <button type="button" className="ahful-btn ahful-btn-danger" onClick={() => handleRemoveFriend(f)}>Remove</button>
                                     </div>
                                 </div>
                                 );

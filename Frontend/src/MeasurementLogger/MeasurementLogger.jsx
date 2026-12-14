@@ -2,10 +2,10 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import "./MeasurementLogger.css";
-import "../siteStyles.css";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { API_BASE_URL } from "../ApiConfig.js";
 
-const API_BASE = "http://localhost:5000/api/AHFULmeasurements";
+const API_BASE = `${API_BASE_URL}/AHFULmeasurements`;
 
 export function MeasurementLogger() {
     const [measurements, setMeasurements] = useState([]);
@@ -250,18 +250,18 @@ export function MeasurementLogger() {
         }));
 
     return (
-        <div className="measurement-container">
-            <div className="measurement-header">
+        <div className="mealog-container">
+            <div className="mealog-header">
                 <h1>Measurement Logger</h1>
-                <div className="unit-toggle">
+                <div className="mealog-unit-toggle">
                     <button
-                        className={`unit-btn ${!isMetric ? 'active' : ''}`}
+                        className={`mealog-unit-btn ${!isMetric ? 'mealog-active' : ''}`}
                         onClick={() => setIsMetric(false)}
                     >
                         Imperial
                     </button>
                     <button
-                        className={`unit-btn ${isMetric ? 'active' : ''}`}
+                        className={`mealog-unit-btn ${isMetric ? 'mealog-active' : ''}`}
                         onClick={() => setIsMetric(true)}
                     >
                         Metric
@@ -269,15 +269,15 @@ export function MeasurementLogger() {
                 </div>
             </div>
 
-            <div className="measurement-content">
+            <div className="mealog-content">
                 {/* Add/Edit Measurement Form */}
-                <div className="add-measurement-section">
+                <div className="mealog-add-section">
                     <h2>{editingId ? "Edit Measurement" : "Log New Measurements"}</h2>
-                    {errors && <div className="error-message">{errors}</div>}
+                    {errors && <div className="ahful-alert-error">{errors}</div>}
 
-                    <form onSubmit={handleAddMeasurement} className="measurement-form">
-                        <div className="form-group">
-                            <label htmlFor="date">Date</label>
+                    <form onSubmit={handleAddMeasurement} className="mealog-form">
+                        <div className="ahful-form-group">
+                            <label htmlFor="date" className="ahful-label">Date</label>
                             <input
                                 id="date"
                                 type="date"
@@ -285,12 +285,13 @@ export function MeasurementLogger() {
                                 value={formData.date}
                                 onChange={handleInputChange}
                                 disabled={loading}
+                                className="ahful-input"
                             />
                         </div>
 
                         {measurements_to_track.map(measurement => (
-                            <div key={measurement.key} className="form-group">
-                                <label htmlFor={measurement.key}>{getLabel(measurement)}</label>
+                            <div key={measurement.key} className="ahful-form-group">
+                                <label htmlFor={measurement.key} className="ahful-label">{getLabel(measurement)}</label>
                                 <input
                                     id={measurement.key}
                                     type="number"
@@ -300,14 +301,15 @@ export function MeasurementLogger() {
                                     onChange={handleInputChange}
                                     placeholder={`Enter ${getLabel(measurement).toLowerCase()}`}
                                     disabled={loading}
+                                    className="ahful-input"
                                 />
                             </div>
                         ))}
 
-                        <div className="form-buttons">
+                        <div className="mealog-form-buttons">
                             <button
                                 type="submit"
-                                className="btn btn-primary"
+                                className="ahful-btn ahful-btn-primary"
                                 disabled={loading}
                             >
                                 {loading ? "Saving..." : editingId ? "Update Measurement" : "Add Measurement"}
@@ -315,7 +317,7 @@ export function MeasurementLogger() {
                             {editingId && (
                                 <button
                                     type="button"
-                                    className="btn btn-secondary"
+                                    className="ahful-btn ahful-btn-secondary"
                                     onClick={handleCancelEdit}
                                     disabled={loading}
                                 >
@@ -328,12 +330,12 @@ export function MeasurementLogger() {
 
                 {/* Charts Section */}
                 {chartData.length > 0 && (
-                    <div className="charts-section">
+                    <div className="mealog-charts-section">
                         <h2>Measurement Trends</h2>
 
                         {/* Weight Chart */}
                         {chartData.some(d => d.weight) && (
-                            <div className="chart-container">
+                            <div className="mealog-chart-container">
                                 <h3>Weight Progress</h3>
                                 <ResponsiveContainer width="100%" height={300}>
                                     <LineChart data={chartData}>
@@ -350,7 +352,7 @@ export function MeasurementLogger() {
 
                         {/* Body Measurements Chart */}
                         {chartData.some(d => d.chest || d.waist || d.hips || d.arms || d.thighs) && (
-                            <div className="chart-container">
+                            <div className="mealog-chart-container">
                                 <h3>Body Measurements Progress</h3>
                                 <ResponsiveContainer width="100%" height={300}>
                                     <LineChart data={chartData}>
@@ -372,19 +374,19 @@ export function MeasurementLogger() {
                 )}
 
                 {/* Measurement History */}
-                <div className="measurement-history">
+                <div className="mealog-history">
                     <h2>Measurement History</h2>
                     {loading && <p>Loading...</p>}
                     {measurements.length === 0 && !loading && <p>No measurements recorded yet. Add your first measurement above!</p>}
 
                     {measurements.length > 0 && (
-                        <div className="measurements-list">
+                        <div className="mealog-list">
                             {measurements.slice().reverse().map(measurement => (
-                                <div key={measurement._id} className="measurement-card">
-                                    <div className="measurement-date">
+                                <div key={measurement._id} className="mealog-card">
+                                    <div className="mealog-date">
                                         {new Date(measurement.date * 1000).toLocaleDateString()}
                                     </div>
-                                    <div className="measurement-values">
+                                    <div className="mealog-values">
                                         {measurement.weight && <p><strong>Weight:</strong> {isMetric ? lbsToKg(measurement.weight) : measurement.weight} {isMetric ? 'kg' : 'lbs'}</p>}
                                         {measurement.chest && <p><strong>Chest:</strong> {isMetric ? inchesToCm(measurement.chest) : measurement.chest} {isMetric ? 'cm' : '"'}</p>}
                                         {measurement.waist && <p><strong>Waist:</strong> {isMetric ? inchesToCm(measurement.waist) : measurement.waist} {isMetric ? 'cm' : '"'}</p>}
@@ -392,16 +394,16 @@ export function MeasurementLogger() {
                                         {measurement.arms && <p><strong>Arms:</strong> {isMetric ? inchesToCm(measurement.arms) : measurement.arms} {isMetric ? 'cm' : '"'}</p>}
                                         {measurement.thighs && <p><strong>Thighs:</strong> {isMetric ? inchesToCm(measurement.thighs) : measurement.thighs} {isMetric ? 'cm' : '"'}</p>}
                                     </div>
-                                    <div className="measurement-actions">
+                                    <div className="mealog-actions">
                                         <button
-                                            className="btn btn-edit"
+                                            className="ahful-btn ahful-btn-success"
                                             onClick={() => handleEditMeasurement(measurement)}
                                             disabled={loading}
                                         >
                                             Edit
                                         </button>
                                         <button
-                                            className="btn btn-delete"
+                                            className="ahful-btn ahful-btn-danger"
                                             onClick={() => handleDeleteMeasurement(measurement._id)}
                                             disabled={loading}
                                         >

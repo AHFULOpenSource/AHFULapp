@@ -1,5 +1,7 @@
 // Small wrapper around social-related backend endpoints
-const BASE = "http://localhost:5000/api/AHFULsocial";
+import { API_BASE_URL } from "../ApiConfig.js";
+
+const BASE = `${API_BASE_URL}/AHFULsocial`;
 
 async function safeJson(res) {
   try {

@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import "./WorkoutLogger.css";
-import "../siteStyles.css";
 import { selectSelectedDateOrToday } from "../Calendar/CalendarSlicer";
 import {
   createWorkout,
@@ -23,6 +22,7 @@ import { useAutosave } from "./useAutosave.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
 import { WorkoutLandingView } from "./WorkoutLandingView.jsx";
 import { ActiveWorkoutView } from "./ActiveWorkoutView.jsx";
+import { API_BASE_URL } from "../ApiConfig.js";
 
 export function WorkoutLogger() {
   // ─── Redux & Auth State ──────────────────────────────────────────────────
@@ -478,7 +478,7 @@ export function WorkoutLogger() {
         setDetails: ex.setDetails || [],
       }));
 
-      const res = await fetch("http://localhost:5000/api/AHFULtemplate/create", {
+      const res = await fetch(`${API_BASE_URL}/AHFULtemplate/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -639,10 +639,10 @@ export function WorkoutLogger() {
 
   if (workoutError) {
     return (
-      <div className="workout-error-container">
+      <div className="worlog-error-container">
         <h2>Error Loading Workout</h2>
         <p>{workoutError}</p>
-        <button className="btn btn-primary" onClick={() => window.location.reload()}>
+        <button className="ahful-btn ahful-btn-primary" onClick={() => window.location.reload()}>
           Retry
         </button>
       </div>

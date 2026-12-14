@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import "./Profile.css";
-import "../siteStyles.css";
 import { DropdownRow, ActionRow } from "./SettingsHook.jsx";
 import { updateSetting, setSettings } from "./SettingsSlice.jsx";
 import { updateUserSettings } from "./QueryFunctions-Auth.js";
@@ -91,16 +90,16 @@ export function Profile() {
   };
 
   return (
-    <div className="profile-container">
-      <div className="profile-card">
-        <div className="profile-title">
+    <div className="auth-profile-container">
+      <div className="auth-profile-card">
+        <div className="auth-profile-title">
           <h1>Profile & Settings</h1>
         </div>
 
         {/* Profile Picture & User Info */}
-        <div className="profile-picture-section">
+        <div className="auth-profile-picture-section">
           <img
-            className="profile-picture"
+            className="auth-profile-picture"
             src={
               user?.photoURL ||
               "https://ui-avatars.com/api/?name=AH&background=c3cfe2&color=333&size=150"
@@ -108,17 +107,17 @@ export function Profile() {
             alt={`${user?.displayName || "AHFUL Athlete"}'s profile`}
             referrerPolicy="no-referrer"
           />
-          <h2 className="profile-name">{user?.displayName || "AHFUL Athlete"}</h2>
-          <p className="profile-email">{user?.email || ""}</p>
+          <h2 className="auth-profile-name">{user?.displayName || "AHFUL Athlete"}</h2>
+          <p className="auth-profile-email">{user?.email || ""}</p>
         </div>
 
         {/* Bio Section */}
-        <div className="profile-bio-section">
-          <div className="profile-bio-header">
+        <div className="auth-profile-bio-section">
+          <div className="auth-profile-bio-header">
             <h3>Bio</h3>
             <button
               type="button"
-              className="profile-edit-btn"
+              className="auth-profile-edit-btn"
               onClick={() => {
                 if (isEditingBio) handleSaveBio();
                 else setIsEditingBio(true);
@@ -129,21 +128,21 @@ export function Profile() {
           </div>
           {isEditingBio ? (
             <textarea
-              className="profile-bio-input"
+              className="auth-profile-bio-input"
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Tell us about yourself..."
               maxLength={300}
             />
           ) : (
-            <p className="profile-bio-text">
+            <p className="auth-profile-bio-text">
               {bio || "No Bio Yet. Click Edit to Add One!"}
             </p>
           )}
         </div>
 
         {/* Personal Settings */}
-        <div className="profile-section-heading">
+        <div className="auth-profile-section-heading">
           <h2>Personal Settings</h2>
         </div>
 
@@ -182,48 +181,48 @@ export function Profile() {
           onChange={(v) => update("timezone", v)}
         />
 
-        <div className="setting-row">
-          <span className="setting-label">Gender</span>
-          <div className="setting-control">
+        <div className="auth-setting-row">
+          <span className="auth-setting-label">Gender</span>
+          <div className="auth-setting-control">
             <input
               type="text"
               value={answers.gender || ""}
               onChange={(e) => dispatch(updateSetting({ key: "gender", value: e.target.value }))}
               onBlur={(e) => update("gender", e.target.value)}
               placeholder="Enter gender"
-              className="setting-input"
+              className="auth-setting-input"
             />
           </div>
         </div>
 
-        <div className="setting-row">
-          <span className="setting-label">Pronouns</span>
-          <div className="setting-control">
+        <div className="auth-setting-row">
+          <span className="auth-setting-label">Pronouns</span>
+          <div className="auth-setting-control">
             <input
               type="text"
               value={answers.pronouns || ""}
               onChange={(e) => dispatch(updateSetting({ key: "pronouns", value: e.target.value }))}
               onBlur={(e) => update("pronouns", e.target.value)}
               placeholder="e.g. they/them"
-              className="setting-input"
+              className="auth-setting-input"
             />
           </div>
         </div>
 
-        <div className="setting-row">
-          <span className="setting-label">Date of Birth</span>
-          <div className="setting-control">
+        <div className="auth-setting-row">
+          <span className="auth-setting-label">Date of Birth</span>
+          <div className="auth-setting-control">
             <input
               type="date"
               value={answers.dateOfBirth || ""}
               onChange={(e) => update("dateOfBirth", e.target.value)}
-              className="setting-input"
+              className="auth-setting-input"
             />
           </div>
         </div>
 
         {/* Workout Settings */}
-        <div className="profile-section-heading">
+        <div className="auth-profile-section-heading">
           <h2>Workout Settings</h2>
         </div>
 
@@ -235,7 +234,7 @@ export function Profile() {
         />
 
         {/* Account Settings */}
-        <div className="profile-section-heading">
+        <div className="auth-profile-section-heading">
           <h2>Account Settings</h2>
         </div>
 
@@ -273,7 +272,7 @@ export function Profile() {
         />
 
         {notificationStatus && (
-          <p className="save-success" style={{ marginTop: 12, textAlign: "right" }}>
+          <p className="auth-save-success">
             {notificationStatus}
           </p>
         )}

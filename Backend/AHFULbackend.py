@@ -2,7 +2,6 @@ from flask import Blueprint, Flask, app, app, current_app, send_from_directory #
 import os # Import Function from os to get .env variables
 from flask_cors import CORS #Import Main Flask application class
 from dotenv import load_dotenv # Load environment variables from .env file
-from flask_mail import Mail
 
 #Services/Drivers Imports
 from Services.SignInDriver import SignInDriver
@@ -34,9 +33,6 @@ from firebase_admin import credentials
 #Notification Scheduler
 from Services.NotificationScheduler import NotificationScheduler
 
-# Start mail obj
-mail = Mail()
-
 #Main AHFUL APP Backend Entry Point.
 def create_app():
     print("----------------------------Let's Get AHFUL!--------------------------------------------")
@@ -55,18 +51,6 @@ def create_app():
     cred = credentials.Certificate("./firebaseSecret.json")
     app.AHFULFirebaseDriver = firebase_admin.initialize_app(cred)
     print("Firebase Admin SDK initialized successfully")
-
-    # Configure mail server
-    app.config.update(
-        MAIL_SERVER="smtp.gmail.com",
-        MAIL_PORT=587,
-        MAIL_USE_TLS=True,
-        MAIL_USERNAME=os.getenv("MAIL_USERNAME"),
-        MAIL_PASSWORD=os.getenv("MAIL_PASSWORD"),
-        MAIL_DEFAULT_SENDER=("AHFUL", os.getenv("MAIL_USERNAME"))
-    )
-    mail.init_app(app)
-    app.mail = mail
 
     #Register App Routes and Blueprints
     #Swagger routes add prefix to match server url
@@ -94,13 +78,18 @@ def create_app():
     app.register_blueprint(AHFULAPI)
     app.register_blueprint(swaggerUIBlueprint)
 
-    # Enable CORS - includes CloudFront production URL and custom domain
-    allowed_origins = [
-        'http://localhost:5173',
-        'http://localhost:5000'
+    # Enable CORS - configurable via CORS_ORIGINS (comma-separated) with local dev defaults
+    rawCorsOrigins = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:5000",
+    )
+    allowedOrigins = [
+        origin.strip().rstrip("/")
+        for origin in rawCorsOrigins.split(",")
+        if origin.strip()
     ]
 
-    CORS(app, origins=allowed_origins, supports_credentials=True)
+    CORS(app, origins=allowedOrigins, supports_credentials=True)
 
     #Start the notification scheduler
     app.notificationScheduler = NotificationScheduler(app=app, interval_seconds=300)

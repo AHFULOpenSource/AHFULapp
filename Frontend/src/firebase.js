@@ -2,32 +2,31 @@
 
 //Import Main Firebase SDK to Init App
 import { initializeApp } from 'firebase/app';
-
-//Import Commented out as Firestore is not activated. 
-// import { getFirestore } from 'firebase/firestore';
+// TODO(analytics): Uncomment when enabling Firebase Analytics next.
+// import { getAnalytics } from 'firebase/analytics';
 
 //Import Auth SDK to handle user authentication
 import { getAuth,GoogleAuthProvider} from 'firebase/auth';
 
 //Import Messaging SDK to handle push notifications
 import { getMessaging, getToken, onMessage} from 'firebase/messaging';
+import { API_BASE_URL } from './ApiConfig.js';
 
-// Firebase configuration object, using environment variables to sheild Auth info. 
+// Public Firebase web app configuration.
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
+  apiKey: "AIzaSyBEMyDCvc9CojFoPuk8IEXh-u7aoyW0mZ4",
+  authDomain: "www.ahful.app",
+  projectId: "hello-world-311604",
+  messagingSenderId: "178689462685",
+  appId: "1:178689462685:web:ca5268e9602f1b7dcadf74",
+  // TODO(analytics): Implement Firebase Analytics next (set measurementId & call getAnalytics(app)).
+  // measurementId: "G-XXXXXXXXXX"
 };
 
 //Initialize Firebase App with the config object. This is done ONCE, HERE. 
 // app itself is never exported — the services are what you use
 const app = initializeApp(firebaseConfig);
-
-// export const db = getFirestore(app);
+// TODO(analytics): export const analytics = getAnalytics(app);
 
 // Initialize Firebase Authentication and get a reference to the service. 
 //EXPORTED so other modules can import and use it.
@@ -44,7 +43,7 @@ export function getMessagingService() {
   return messaging;
 }
 
-const BACKEND_URL = "http://localhost:5000/api";
+const BACKEND_URL = API_BASE_URL;
 
 async function sendTokenToBackend(token, userId) {
   try {

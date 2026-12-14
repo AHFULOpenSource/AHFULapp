@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import "./SocialWall.css";
 import {
   sendWallPost,
   removeWallPost,
@@ -62,35 +63,35 @@ export function PublicWallTab() {
 
   return (
     <div>
-      <form className="social-composer" onSubmit={handleCreatePublicPost}>
+      <form className="socwal-composer" onSubmit={handleCreatePublicPost}>
         <textarea
-          className="task-input"
+          className="ahful-textarea"
           rows={3}
           placeholder="Share a public update with everyone..."
           value={postNotes}
           onChange={(e) => setPostNotes(e.target.value)}
         />
-        <div className="social-composer-actions">
-          <button type="submit" className="social-btn-primary" disabled={sending}>
+        <div className="socwal-composer-actions">
+          <button type="submit" className="ahful-btn ahful-btn-primary" disabled={sending}>
             {sending ? "Posting..." : "Post Publicly"}
           </button>
         </div>
       </form>
 
       {(localError || sliceError) && (
-        <div className="explore-error" style={{ marginBottom: 12 }}>
+        <div className="ahful-alert-error socwal-alert-gap">
           {localError || sliceError}
         </div>
       )}
 
       {publicPosts.length === 0 ? (
-        <div className="wh-status">
+        <div className="ahful-empty-state">
           {loadingPublic
             ? "Loading public posts..."
             : "No public posts yet. Be the first to post on the Public Wall!"}
         </div>
       ) : (
-        <div className="social-feed-list">
+        <div className="socwal-feed-list">
           {publicPosts.map((post) => {
             const authorLabel =
               post.owner?.name || post.owner?.email || "Member";
@@ -98,33 +99,33 @@ export function PublicWallTab() {
             const isConfirming = confirmDeleteId === post._id;
 
             return (
-              <article key={post._id} className="social-post-card">
-                <div className="social-post-meta">
-                  <div className="social-post-author-row">
+              <article key={post._id} className="socwal-post-card">
+                <div className="socwal-post-meta">
+                  <div className="socwal-post-author-row">
                     <strong>{authorLabel}</strong>
-                    <span className="social-badge-public">Public</span>
+                    <span className="socwal-badge-public">Public</span>
                   </div>
-                  <span className="social-post-time">
+                  <span className="socwal-post-time">
                     {formatTimestamp(post.created_at)}
                   </span>
                 </div>
 
-                <p className="social-post-body">{post.notes}</p>
+                <p className="socwal-post-body">{post.notes}</p>
 
                 {isMine && (
-                  <div className="social-post-footer">
+                  <div className="socwal-post-footer">
                     {isConfirming ? (
                       <>
                         <button
                           type="button"
-                          className="social-btn-danger"
+                          className="ahful-btn ahful-btn-danger socwal-btn-xs"
                           onClick={() => handleConfirmDelete(post._id)}
                         >
                           Confirm Delete
                         </button>
                         <button
                           type="button"
-                          className="social-btn-secondary"
+                          className="ahful-btn ahful-btn-secondary socwal-btn-xs"
                           onClick={() => setConfirmDeleteId(null)}
                         >
                           Cancel
@@ -133,7 +134,7 @@ export function PublicWallTab() {
                     ) : (
                       <button
                         type="button"
-                        className="social-btn-danger"
+                        className="ahful-btn ahful-btn-danger socwal-btn-xs"
                         onClick={() => setConfirmDeleteId(post._id)}
                       >
                         Delete

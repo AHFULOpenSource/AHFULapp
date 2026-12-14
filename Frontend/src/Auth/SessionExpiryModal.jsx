@@ -135,18 +135,18 @@ export function SessionExpiryModal() {
   };
 
   return (
-    <div className="session-expiry-backdrop" role="dialog" aria-modal="true" aria-labelledby="session-expiry-title">
-      <div className="session-expiry-modal">
+    <div className="auth-session-expiry-backdrop" role="dialog" aria-modal="true" aria-labelledby="session-expiry-title">
+      <div className="auth-session-expiry-modal">
         <h2 id="session-expiry-title">Are you still there?</h2>
-        <p className="session-expiry-message">
+        <p className="auth-session-expiry-message">
           Your session is about to expire due to inactivity. You will be signed out in{" "}
-          <span className="session-expiry-countdown">{formatCountdown(secondsLeft ?? 0)}</span>.
+          <span className="auth-session-expiry-countdown">{formatCountdown(secondsLeft ?? 0)}</span>.
         </p>
-        {extendError && <p className="session-expiry-error">{extendError}</p>}
-        <div className="session-expiry-actions">
+        {extendError && <p className="auth-session-expiry-error">{extendError}</p>}
+        <div className="auth-session-expiry-actions">
           <button
             type="button"
-            className="session-expiry-stay-btn"
+            className="auth-session-expiry-stay-btn"
             onClick={handleStayLoggedIn}
             disabled={isExtending}
           >
@@ -154,7 +154,7 @@ export function SessionExpiryModal() {
           </button>
           <button
             type="button"
-            className="session-expiry-logout-btn"
+            className="auth-session-expiry-logout-btn"
             onClick={handleManualLogout}
             disabled={isExtending}
           >
