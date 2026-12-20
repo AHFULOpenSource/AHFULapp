@@ -120,23 +120,27 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
     }, [personalExercises]);
 
     useEffect(() => {
+        let isActive = true;
         if (selectedWorkout?.gym_id) {
             const loadGymInfo = async () => {
                 setGymLoading(true);
                 try {
                     const gym = await fetchGym(selectedWorkout.gym_id);
-                    setGymInfo(gym);
+                    if (isActive) setGymInfo(gym);
                 } catch (err) {
                     console.error("Failed to fetch gym info:", err);
-                    setGymInfo(null);
+                    if (isActive) setGymInfo(null);
                 } finally {
-                    setGymLoading(false);
+                    if (isActive) setGymLoading(false);
                 }
             };
             loadGymInfo();
         } else {
             setGymInfo(null);
         }
+        return () => {
+            isActive = false;
+        };
     }, [selectedWorkout]);
 
     const toggle = () => {

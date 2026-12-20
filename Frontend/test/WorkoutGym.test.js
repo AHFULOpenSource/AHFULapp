@@ -246,6 +246,35 @@ for (const [page, source] of [['History', historyJsx], ['Calendar', calendarJsx]
     assert.strictEqual(details.state.gymInfo, null);
     assert.ok(!run(`return ${isShown}`, { selectedWorkout: withoutGym }));
   });
+
+  test(`${page} workout details ignore a late answer for a workout opened before`, async () => {
+    const [first, second] = await cacheWorkouts([
+      serverWorkout('first', { gym_id: GYM_A }),
+      serverWorkout('second', { gym_id: GYM_B }),
+    ]);
+    for (const settle of ['answer', 'fail']) {
+      const early = createDetails();
+      early.open(first);
+      early.open(second);
+      await early[settle](GYM_A);
+      assert.deepStrictEqual(early.state, { gymInfo: null, gymLoading: true }, 'the current gym is still loading');
+      await early.answer(GYM_B);
+      assert.deepStrictEqual(early.state, { gymInfo: gyms[2], gymLoading: false });
+
+      const late = createDetails();
+      late.open(first);
+      late.open(second);
+      await late.answer(GYM_B);
+      await late[settle](GYM_A);
+      assert.deepStrictEqual(late.state, { gymInfo: gyms[2], gymLoading: false }, 'the current gym must stay');
+    }
+    const failed = createDetails();
+    failed.open(first);
+    await failed.answer(GYM_A);
+    failed.open(second);
+    await failed.fail(GYM_B);
+    assert.deepStrictEqual(failed.state, { gymInfo: null, gymLoading: false }, 'a failure must not keep the previous gym');
+  });
 }
 
 test('History fetches workouts once when the cache has not been fetched', async () => {
