@@ -4,6 +4,7 @@
 import React, {useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import "./FoodLog.css";
+import { getLocalDayRange } from "./FoodLogDates.js";
 import DateNavigation from "../Calendar/DateNavigation";
 import { selectSelectedDateOrToday } from "../Calendar/CalendarSlicer";
 import { toLocalDateString } from "../Calendar/UseCalendar";
@@ -35,8 +36,7 @@ export function FoodLog() {
 
     //Define Variables for Date Range Filtering based off of the Current Selected Date on the Calendar.
     const selectedDate = useSelector(selectSelectedDateOrToday);
-    const [year, month, day] = selectedDate.split("-").map(Number);
-    const startOfDay = new Date(year, month - 1, day); // month is 0-indexed    //Start of currently selected Week
+    const { start: startOfDay, end: startOfNextDay } = getLocalDayRange(selectedDate);
     const weekStart = new Date(startOfDay);
     weekStart.setDate(weekStart.getDate() - weekStart.getDay());
     //End of currently selected Week
@@ -126,10 +126,7 @@ export function FoodLog() {
         const foodDate = food.loggedAt;
 
         if (timePeriod === "daily") {
-            const selectedStart = new Date(selectedDate);
-            const selectedEnd = new Date(selectedStart);
-            selectedEnd.setDate(selectedEnd.getDate() + 1);
-            return foodDate >= selectedStart && foodDate < selectedEnd;
+            return foodDate >= startOfDay && foodDate < startOfNextDay;
         }
 
         if (timePeriod === "weekly") {
