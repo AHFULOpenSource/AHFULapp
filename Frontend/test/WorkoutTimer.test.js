@@ -5,20 +5,20 @@ import fs from 'node:fs';
 const loggerJsx = fs.readFileSync(new URL('../src/WorkoutLogger/WorkoutLogger.jsx', import.meta.url), 'utf8');
 const autosaveJs = fs.readFileSync(new URL('../src/WorkoutLogger/useAutosave.js', import.meta.url), 'utf8');
 
-function createAutosave(saveFn, options) {
+function createAutosaveClock(hooks = { useRef: (current) => ({ current }), useCallback: (fn) => fn, useEffect: () => {} }) {
   const timers = new Map();
   let nextId = 0;
   let now = 0;
   const factory = new Function('useRef', 'useCallback', 'useEffect', 'setTimeout', 'clearTimeout',
     `${autosaveJs.replace(/^import[^\n]*\n/, '').replace('export function', 'function')}; return useAutosave;`);
-  const useAutosave = factory((current) => ({ current }), (fn) => fn, () => {},
+  const useAutosave = factory(hooks.useRef, hooks.useCallback, hooks.useEffect,
     (fn, delay) => {
       const id = ++nextId;
       timers.set(id, { fn, delay, at: now + delay });
       return id;
     }, (id) => timers.delete(id));
   return {
-    ...useAutosave(saveFn, options),
+    useAutosave,
     timers,
     runTimers: () => {
       for (const [id, timer] of [...timers]) {
@@ -40,6 +40,97 @@ function createAutosave(saveFn, options) {
       now = end;
     },
   };
+}
+
+function createAutosave(saveFn, options) {
+  const { useAutosave, ...clock } = createAutosaveClock();
+  return { ...useAutosave(saveFn, options), ...clock };
+}
+
+// Minimal React hook semantics: slots keyed by call order, memoized callbacks, effects after render.
+function createHooks() {
+  const slots = [];
+  const effects = [];
+  let index = 0;
+  const unchanged = (slot, deps) => slot !== undefined && deps.every((dep, i) => Object.is(dep, slot.deps[i]));
+  return {
+    render(component) {
+      index = 0;
+      const result = component();
+      for (const run of effects.splice(0)) run();
+      return result;
+    },
+    useRef(initial) {
+      const at = index++;
+      if (!slots[at]) slots[at] = { current: initial };
+      return slots[at];
+    },
+    useCallback(fn, deps) {
+      const at = index++;
+      if (unchanged(slots[at], deps)) return slots[at].fn;
+      slots[at] = { fn, deps };
+      return fn;
+    },
+    useEffect(effect, deps) {
+      const at = index++;
+      const slot = slots[at];
+      if (unchanged(slot, deps)) return;
+      effects.push(() => {
+        slot?.cleanup?.();
+        slots[at] = { deps, cleanup: effect() };
+      });
+    },
+  };
+}
+
+const autosaveSection = loggerJsx.match(/\n( {2}\/\/ ─── Autosave Persistence Engine[\s\S]*?)\n {2}\/\/ ─── Action: Select and Open Workout/);
+const moduleConstants = (loggerJsx.match(/^const [A-Z][A-Z0-9_]* = [^\n]*;$/gm) || []).join('\n');
+const WORKOUT_START = 1000;
+
+// Renders the logger's autosave section with real hook semantics against recording API stubs.
+function mountAutosaveSection(exports) {
+  assert.ok(autosaveSection, 'the autosave section must be extractable');
+  const hooks = createHooks();
+  const clock = createAutosaveClock(hooks);
+  const writes = [];
+  const state = { time: 0, isRunning: false };
+  const timeRef = { current: 0 };
+  const bindings = {
+    useRef: hooks.useRef, useCallback: hooks.useCallback, useEffect: hooks.useEffect, useAutosave: clock.useAutosave,
+    workoutRef: { current: { _id: 'workout', title: 'Leg day', gym_id: 'home-gym', startTime: WORKOUT_START } },
+    workoutTitleRef: { current: 'Leg day' }, selectedGymIdRef: { current: 'home-gym' },
+    exercisesInProgressTableRef: { current: [
+      { _id: 'personal-a', id: 'personal-a', exercise_id: 'squat', setDetails: [{ weight: 100, reps: 5, completed: false }] },
+    ] },
+    personalExToRemoveRef: { current: {} }, timeRef, userId: 'user',
+    setSaveStatus: () => {}, setExercisesInProgressTable: () => {}, setPersonalExToRemove: () => {},
+    createPersonalExercise: async (payload) => { writes.push({ kind: 'exercise', payload }); return { personal_ex_id: 'new' }; },
+    updatePersonalExercise: async (id, payload) => { writes.push({ kind: 'exercise', id, payload }); },
+    deletePersonalExercise: async (id) => { writes.push({ kind: 'exercise', id }); },
+    updateWorkout: async (id, payload) => { writes.push({ kind: 'workout', id, payload }); },
+    dispatch: (action) => { writes.push({ kind: 'refetch', action }); },
+    pullWorkouts: () => 'pullWorkouts', pullPersonalExercises: () => 'pullPersonalExercises',
+  };
+  const component = new Function(...Object.keys(bindings), 'time', 'isRunning',
+    `${moduleConstants}\n${autosaveSection[1]}\nreturn { ${exports.join(', ')} };`);
+  const mounted = {
+    state, clock, writes, api: null,
+    render() {
+      mounted.api = hooks.render(() => component(...Object.values(bindings), state.time, state.isRunning));
+    },
+    async runTimer(seconds, afterTick = () => {}) {
+      for (let tick = 0; tick < seconds; tick++) {
+        await clock.advance(1000);
+        // The time mirror effect runs before the autosave section's effects.
+        timeRef.current = ++state.time;
+        mounted.render();
+        afterTick();
+      }
+    },
+    workoutPuts: () => writes.filter((write) => write.kind === 'workout'),
+  };
+  mounted.render();
+  return mounted;
 }
 
 function deferred() {
@@ -78,6 +169,35 @@ test('Workout timer reaches the autosave hook through its queue wrapper on runni
   assert.strictEqual(saved, 2);
   assert.match(loggerJsx, /setTime\(\(prev\) => prev \+ 1\);[\s\S]*?\}, 1000\);/);
   assert.match(loggerJsx, /endTime: \(activeWorkout.startTime \|\| 0\) \+ timeRef.current/);
+});
+
+test('Workout timer persists the running duration at a coarse cadence without full saves', async () => {
+  const workout = mountAutosaveSection(['queueAutosave']);
+  workout.state.isRunning = true;
+  workout.render();
+  let persisted = 0;
+  await workout.runTimer(300, () => {
+    const second = workout.state.time;
+    // Ticks alone change nothing but the duration: no exercise write and no cache refetch may follow.
+    assert.deepStrictEqual(workout.writes.filter((write) => write.kind !== 'workout'), [],
+      `timer ticks must not run the full save (at ${second}s)`);
+    const puts = workout.workoutPuts();
+    assert.ok(puts.length <= Math.ceil(second / 60), `duration saves must stay coarse (${puts.length} by ${second}s)`);
+    if (puts.length > 0) persisted = puts.at(-1).payload.endTime - WORKOUT_START;
+    // One 60 s interval plus the 2 s autosave debounce.
+    assert.ok(second - persisted <= 62, `running duration must be persisted within the interval (at ${second}s)`);
+  });
+  for (const { id, payload } of workout.workoutPuts()) {
+    assert.strictEqual(id, 'workout');
+    assert.deepStrictEqual(Object.keys(payload).sort(), ['endTime', 'gym_id', 'startTime', 'title']);
+    assert.deepStrictEqual([payload.title, payload.gym_id, payload.startTime], ['Leg day', 'home-gym', WORKOUT_START]);
+  }
+  // An edit while the timer runs still reaches exactly one full save.
+  workout.api.queueAutosave();
+  await workout.runTimer(30);
+  assert.deepStrictEqual(workout.writes.filter((write) => write.kind === 'exercise').map((write) => write.id), ['personal-a']);
+  assert.deepStrictEqual(workout.writes.filter((write) => write.kind === 'refetch').map((write) => write.action),
+    ['pullWorkouts', 'pullPersonalExercises']);
 });
 
 test('Workout autosave clears old deadlines when joining an active request', async () => {
