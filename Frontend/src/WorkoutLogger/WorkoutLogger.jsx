@@ -13,7 +13,7 @@ import {
 } from "../QueryFunctions.js";
 import { fetchWorkoutById, fetchExerciseById } from "./QueryFunctions-WorkoutLogger.js";
 import { fetchAllGyms } from "../Gyms/QueryFunctions-Gym.js";
-import { pullWorkouts } from "./PullWorkoutSlice.js";
+import { pullWorkouts, updateWorkout as updateCachedWorkout } from "./PullWorkoutSlice.js";
 import { pullPersonalExercises } from "../HistoryPRs/PullPersonalExerciseSlice.js";
 import { pullTemplates, selectTemplates } from "../Templates/PullTemplateSlice.js";
 import { pullExercises } from "../ExercisesCard/PullExercise.jsx";
@@ -23,6 +23,8 @@ import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
 import { WorkoutLandingView } from "./WorkoutLandingView.jsx";
 import { ActiveWorkoutView } from "./ActiveWorkoutView.jsx";
 import { API_BASE_URL } from "../ApiConfig.js";
+
+const DURATION_AUTOSAVE_SECONDS = 60;
 
 export function WorkoutLogger() {
   // ─── Redux & Auth State ──────────────────────────────────────────────────
@@ -162,6 +164,22 @@ export function WorkoutLogger() {
   }, [personalExNames]);
 
   // ─── Autosave Persistence Engine ─────────────────────────────────────────
+  const persistedTimeRef = useRef(0);
+  const fullSaveQueuedRef = useRef(false);
+
+  const persistWorkoutFields = useCallback(async (activeWorkout) => {
+    const workoutPayload = {
+      title: workoutTitleRef.current || activeWorkout.title,
+      gym_id: selectedGymIdRef.current || activeWorkout.gym_id || "000000000000000000000000",
+      startTime: activeWorkout.startTime,
+      endTime: (activeWorkout.startTime || 0) + timeRef.current,
+    };
+    await updateWorkout(activeWorkout._id, workoutPayload);
+    persistedTimeRef.current = workoutPayload.endTime - (activeWorkout.startTime || 0);
+    // A duration-only save skips the refetch; reopening the workout restores its time from this cache.
+    dispatch(updateCachedWorkout({ ...activeWorkout, ...workoutPayload }));
+  }, [dispatch]);
+
   const persistWorkout = useCallback(async () => {
     const activeWorkout = workoutRef.current;
     if (!activeWorkout?._id) return { ok: true };
@@ -243,14 +261,7 @@ export function WorkoutLogger() {
       await Promise.all(deleteRequests);
 
       // 3. Update workout title, gym, and duration
-      const workoutPayload = {
-        title: workoutTitleRef.current || activeWorkout.title,
-        gym_id: selectedGymIdRef.current || activeWorkout.gym_id || "000000000000000000000000",
-        startTime: activeWorkout.startTime,
-        endTime: (activeWorkout.startTime || 0) + timeRef.current,
-      };
-
-      await updateWorkout(activeWorkout._id, workoutPayload);
+      await persistWorkoutFields(activeWorkout);
 
       // Refresh Redux caches in background
       dispatch(pullWorkouts());
@@ -264,22 +275,61 @@ export function WorkoutLogger() {
       setSaveStatus("error");
       return { ok: false, error: err };
     }
-  }, [dispatch, userId]);
+  }, [dispatch, persistWorkoutFields, userId]);
+
+  const persistDuration = useCallback(async () => {
+    const activeWorkout = workoutRef.current;
+    if (!activeWorkout?._id) return { ok: true };
+
+    setSaveStatus("saving");
+    try {
+      await persistWorkoutFields(activeWorkout);
+      setSaveStatus("saved");
+      return { ok: true };
+    } catch (err) {
+      console.error("Duration autosave error:", err);
+      setSaveStatus("error");
+      return { ok: false, error: err };
+    }
+  }, [persistWorkoutFields]);
+
+  // Timer-only changes take the workout-only save; any edit takes the full save.
+  const persistQueuedChanges = useCallback(async () => {
+    if (!fullSaveQueuedRef.current) return persistDuration();
+    fullSaveQueuedRef.current = false;
+    const result = await persistWorkout();
+    if (result.ok === false) fullSaveQueuedRef.current = true;
+    return result;
+  }, [persistDuration, persistWorkout]);
 
   const {
     trigger: triggerWorkoutAutosave,
-    flush: flushWorkoutAutosave,
+    flush: flushQueuedChanges,
     isPending: isWorkoutAutosavePending,
-  } = useAutosave(persistWorkout);
+  } = useAutosave(persistQueuedChanges);
 
   const queueAutosave = useCallback(() => {
+    fullSaveQueuedRef.current = true;
     setSaveStatus((curr) => (curr === "saving" ? curr : "pending"));
     triggerWorkoutAutosave();
   }, [triggerWorkoutAutosave]);
 
+  const queueDurationSave = useCallback(() => {
+    if (timeRef.current !== persistedTimeRef.current) triggerWorkoutAutosave();
+  }, [triggerWorkoutAutosave]);
+
+  // Back and Finish stop the timer in the same handler, so the duration is queued here, not by an effect.
+  const flushWorkoutAutosave = useCallback(async ({ fullSave = false } = {}) => {
+    const flushed = await flushQueuedChanges();
+    if (isWorkoutAutosavePending()) return flushed;
+    if (fullSave) queueAutosave();
+    else queueDurationSave();
+    return isWorkoutAutosavePending() ? flushQueuedChanges() : flushed;
+  }, [flushQueuedChanges, isWorkoutAutosavePending, queueAutosave, queueDurationSave]);
+
   useEffect(() => {
-    if (isRunning) queueAutosave();
-  }, [time, isRunning, queueAutosave]);
+    if (isRunning && time > 0 && time % DURATION_AUTOSAVE_SECONDS === 0) queueDurationSave();
+  }, [time, isRunning, queueDurationSave]);
 
   // ─── Action: Select and Open Workout (Transition to Screen 2) ────────────
   const handleSelectWorkout = useCallback(
@@ -289,11 +339,12 @@ export function WorkoutLogger() {
       setSelectedWorkout(workout);
       setWorkoutTitle(workout.title || "");
       setSelectedGymId(workout.gym_id || "");
-      setTime(
+      const savedTime =
         workout.startTime && workout.endTime && workout.endTime > workout.startTime
           ? workout.endTime - workout.startTime
-          : 0
-      );
+          : 0;
+      setTime(savedTime);
+      persistedTimeRef.current = savedTime;
       setIsRunning(false);
       setSaveStatus("idle");
       setPersonalExToRemove({});
@@ -609,6 +660,11 @@ export function WorkoutLogger() {
     queueAutosave();
   };
 
+  const handleToggleTimer = () => {
+    if (isRunning) queueDurationSave();
+    setIsRunning((running) => !running);
+  };
+
   const handleBackToLanding = async () => {
     setIsRunning(false);
     await flushWorkoutAutosave();
@@ -627,7 +683,8 @@ export function WorkoutLogger() {
       })
     );
     setIsRunning(false);
-    await flushWorkoutAutosave();
+    // Marking the sets completed is an edit, so it needs the full save.
+    await flushWorkoutAutosave({ fullSave: true });
     if (isWorkoutAutosavePending()) return;
     alert("Workout completed! Great effort today!");
   };
@@ -676,7 +733,7 @@ export function WorkoutLogger() {
         onBack={handleBackToLanding}
         time={time}
         isRunning={isRunning}
-        onToggleTimer={() => setIsRunning((r) => !r)}
+        onToggleTimer={handleToggleTimer}
         saveStatus={saveStatus}
         onFinishWorkout={handleFinishWorkout}
       />

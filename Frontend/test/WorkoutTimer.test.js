@@ -88,7 +88,7 @@ const moduleConstants = (loggerJsx.match(/^const [A-Z][A-Z0-9_]* = [^\n]*;$/gm) 
 const WORKOUT_START = 1000;
 
 // Renders the logger's autosave section with real hook semantics against recording API stubs.
-function mountAutosaveSection(exports) {
+function mountAutosaveSection(exports, overrides = {}) {
   assert.ok(autosaveSection, 'the autosave section must be extractable');
   const hooks = createHooks();
   const clock = createAutosaveClock(hooks);
@@ -108,13 +108,15 @@ function mountAutosaveSection(exports) {
     updatePersonalExercise: async (id, payload) => { writes.push({ kind: 'exercise', id, payload }); },
     deletePersonalExercise: async (id) => { writes.push({ kind: 'exercise', id }); },
     updateWorkout: async (id, payload) => { writes.push({ kind: 'workout', id, payload }); },
-    dispatch: (action) => { writes.push({ kind: 'refetch', action }); },
+    dispatch: (action) => { writes.push({ kind: action.cachedWorkout ? 'cache' : 'refetch', action }); },
     pullWorkouts: () => 'pullWorkouts', pullPersonalExercises: () => 'pullPersonalExercises',
+    updateCachedWorkout: (cachedWorkout) => ({ cachedWorkout }),
+    ...overrides,
   };
   const component = new Function(...Object.keys(bindings), 'time', 'isRunning',
     `${moduleConstants}\n${autosaveSection[1]}\nreturn { ${exports.join(', ')} };`);
   const mounted = {
-    state, clock, writes, api: null,
+    state, clock, writes, api: null, exercisesRef: bindings.exercisesInProgressTableRef,
     render() {
       mounted.api = hooks.render(() => component(...Object.values(bindings), state.time, state.isRunning));
     },
@@ -142,33 +144,37 @@ function deferred() {
 
 const settleMicrotasks = () => new Promise((resolve) => setImmediate(resolve));
 
-test('Workout timer reaches the autosave hook through its queue wrapper on running ticks', async () => {
-  // The effect must observe both elapsed time and running state: a toggle-only save goes stale.
-  const effect = loggerJsx.match(/useEffect\(\(\) => \{\s*if \(isRunning\) \{?\s*queueAutosave\(\);\s*\}?\s*\}, \[time, isRunning, queueAutosave\]\);/);
-  assert.ok(effect, 'running timer ticks must queue autosave');
-  const body = effect[0].match(/useEffect\(\(\) => \{([\s\S]*)\}, \[/)[1];
-  const queueBody = loggerJsx.match(/const queueAutosave = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[triggerWorkoutAutosave\]\);/)[1];
-  let saved = 0;
-  const autosave = createAutosave(async () => { saved++; return { ok: true }; });
+test('Workout timer ticks queue a workout-only save at the interval while edits queue the full save', async () => {
   let status = 'idle';
-  const queueAutosave = new Function('setSaveStatus', 'triggerWorkoutAutosave', queueBody).bind(
-    null, (update) => { status = update(status); }, autosave.trigger
-  );
-  const tick = new Function('isRunning', 'queueAutosave', body);
-  tick(false, queueAutosave);
-  assert.strictEqual(autosave.isPending(), false); // A paused tick must not queue a save.
-  tick(true, queueAutosave);
-  assert.strictEqual(autosave.isPending(), true); // Catches a disconnected queue-to-hook call.
-  assert.strictEqual(status, 'pending');
-  assert.strictEqual(await autosave.flush(), true);
+  const workout = mountAutosaveSection(['queueAutosave', 'isWorkoutAutosavePending'], {
+    setSaveStatus: (update) => { status = typeof update === 'function' ? update(status) : update; },
+  });
+  const exerciseWrites = () => workout.writes.filter((write) => write.kind === 'exercise').length;
+  workout.state.isRunning = true;
+  workout.render();
+  await workout.runTimer(59);
+  assert.strictEqual(workout.api.isWorkoutAutosavePending(), false); // Ticks inside an interval must not queue.
+  await workout.runTimer(1);
+  assert.strictEqual(workout.api.isWorkoutAutosavePending(), true); // Catches a disconnected tick-to-hook call.
+  await workout.clock.advance(2000);
+  assert.deepStrictEqual(workout.workoutPuts().map((put) => put.payload.endTime), [WORKOUT_START + 60]);
+  assert.strictEqual(exerciseWrites(), 0);
+  assert.strictEqual(status, 'saved');
+  workout.state.isRunning = false;
+  workout.render();
+  await workout.runTimer(60);
+  assert.strictEqual(workout.api.isWorkoutAutosavePending(), false); // A paused tick must not queue a save.
   status = 'saving';
-  tick(true, queueAutosave);
+  workout.api.queueAutosave();
   assert.strictEqual(status, 'saving');
-  assert.strictEqual(autosave.isPending(), true); // A tick after a flush must queue again.
-  assert.strictEqual(await autosave.flush(), true);
-  assert.strictEqual(saved, 2);
+  status = 'idle';
+  workout.api.queueAutosave();
+  assert.strictEqual(status, 'pending');
+  assert.strictEqual(workout.api.isWorkoutAutosavePending(), true); // Catches a disconnected queue-to-hook call.
+  await workout.clock.advance(2000);
+  assert.strictEqual(exerciseWrites(), 1);
+  assert.strictEqual(workout.api.isWorkoutAutosavePending(), false);
   assert.match(loggerJsx, /setTime\(\(prev\) => prev \+ 1\);[\s\S]*?\}, 1000\);/);
-  assert.match(loggerJsx, /endTime: \(activeWorkout.startTime \|\| 0\) \+ timeRef.current/);
 });
 
 test('Workout timer persists the running duration at a coarse cadence without full saves', async () => {
@@ -179,7 +185,7 @@ test('Workout timer persists the running duration at a coarse cadence without fu
   await workout.runTimer(300, () => {
     const second = workout.state.time;
     // Ticks alone change nothing but the duration: no exercise write and no cache refetch may follow.
-    assert.deepStrictEqual(workout.writes.filter((write) => write.kind !== 'workout'), [],
+    assert.deepStrictEqual(workout.writes.filter((write) => write.kind === 'exercise' || write.kind === 'refetch'), [],
       `timer ticks must not run the full save (at ${second}s)`);
     const puts = workout.workoutPuts();
     assert.ok(puts.length <= Math.ceil(second / 60), `duration saves must stay coarse (${puts.length} by ${second}s)`);
@@ -282,7 +288,7 @@ test('Workout persistence reconciles saved identities and sends current edits in
     setDetails: [{ weight, reps: 5, completed: false }],
   });
   const tableRef = { current: [exercise('personal-a', 10), exercise('temp-b', 30, true), exercise('personal-c', 60)] };
-  const persistBody = loggerJsx.match(/const persistWorkout = useCallback\(async \(\) => \{([\s\S]*?)\n  \}, \[dispatch, userId\]\);/)[1];
+  const persistBody = loggerJsx.match(/const persistWorkout = useCallback\(async \(\) => \{([\s\S]*?)\n  \}, \[dispatch, persistWorkoutFields, userId\]\);/)[1];
   let batch = 0;
   const writes = [];
   const bindings = {
@@ -299,7 +305,7 @@ test('Workout persistence reconciles saved identities and sends current edits in
       writes.push({ batch, method: 'update', id, payload });
       if (batch === 1) await request.promise;
     },
-    deletePersonalExercise: async () => {}, updateWorkout: async () => {},
+    deletePersonalExercise: async () => {}, persistWorkoutFields: async () => {},
     setExercisesInProgressTable: (value) => {
       tableRef.current = typeof value === 'function' ? value(tableRef.current) : value;
     },
@@ -414,6 +420,50 @@ for (const [actionName, handlerName] of [['Back', 'handleBackToLanding'], ['Fini
         await acting;
       }
     }
+  });
+}
+
+for (const [actionName, handlerName] of [['Pause', 'handleToggleTimer'], ['Back', 'handleBackToLanding'], ['Finish', 'handleFinishWorkout']]) {
+  test(`${actionName} persists the running duration when nothing else is pending`, async () => {
+    const handler = loggerJsx.match(new RegExp(`const ${handlerName} = (?:async )?\\(\\) => \\{([\\s\\S]*?)\\n  \\};`));
+    assert.ok(handler, `${handlerName} must be extractable`);
+    const workout = mountAutosaveSection(['flushWorkoutAutosave', 'isWorkoutAutosavePending', 'queueDurationSave']);
+    workout.state.isRunning = true;
+    workout.render();
+    await workout.runTimer(75);
+    assert.strictEqual(workout.api.isWorkoutAutosavePending(), false, 'nothing may be pending before the action');
+    const events = [];
+    const record = (event) => events.push([event, workout.workoutPuts().length]);
+    const action = new Function('isRunning', 'setIsRunning', 'queueDurationSave', 'flushWorkoutAutosave',
+      'isWorkoutAutosavePending', 'setSelectedWorkout', 'setExercisesInProgressTable', 'setActiveView', 'alert',
+      `return async () => {${handler[1]}}`)(
+      workout.state.isRunning,
+      (value) => { workout.state.isRunning = typeof value === 'function' ? value(workout.state.isRunning) : value; },
+      workout.api.queueDurationSave, workout.api.flushWorkoutAutosave, workout.api.isWorkoutAutosavePending,
+      (value) => record(value),
+      // The table mirror effect has run by the time the flush awaits settle.
+      (value) => { workout.exercisesRef.current = typeof value === 'function' ? value(workout.exercisesRef.current) : value; },
+      record, () => record('completed'),
+    );
+    const savesBefore = workout.workoutPuts().length;
+    await action();
+    workout.render();
+    await workout.clock.advance(2000);
+    assert.strictEqual(workout.state.isRunning, false, `${actionName} must stop the timer`);
+    const puts = workout.workoutPuts();
+    assert.strictEqual(puts.length, savesBefore + 1, `${actionName} must save the duration once`);
+    assert.deepStrictEqual(puts.at(-1).payload, { title: 'Leg day', gym_id: 'home-gym', startTime: WORKOUT_START, endTime: WORKOUT_START + 75 });
+    // Finish marks every set completed, an edit that must reach the full save; the others edit nothing.
+    assert.deepStrictEqual(workout.writes.filter((write) => write.kind === 'exercise' || write.kind === 'refetch')
+      .map(({ kind, id, payload, action }) => kind === 'exercise' ? [id, payload.complete] : action),
+    actionName === 'Finish' ? [['personal-a', true], 'pullWorkouts', 'pullPersonalExercises'] : []);
+    // Reopening the workout restores its time from the cache, so the cache must carry the saved duration.
+    const cachedEndTimes = workout.writes.filter((write) => write.kind === 'cache').map((write) => write.action.cachedWorkout.endTime);
+    assert.strictEqual(cachedEndTimes.at(-1), WORKOUT_START + 75, 'the cached workout must carry the saved duration');
+    // Back clears the workout, so its duration must be saved before any visible step.
+    assert.deepStrictEqual(events, {
+      Pause: [], Back: [[null, savesBefore + 1], ['landing', savesBefore + 1]], Finish: [['completed', savesBefore + 1]],
+    }[actionName]);
   });
 }
 
