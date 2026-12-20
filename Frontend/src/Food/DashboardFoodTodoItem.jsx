@@ -13,7 +13,7 @@ export function DashboardFoodTodoItem({ food }) {
         <span className="ahful-todo-item-meta">{food.type || ""}</span>
       </div>
       <div className="ahful-todo-item-sub">
-        <span>{totalCalories} cal</span>
+        <span>{Math.round(totalCalories)} cal</span>
         <span className="ahful-todo-item-date">{formatDate(food.time)}</span>
       </div>
     </div>
