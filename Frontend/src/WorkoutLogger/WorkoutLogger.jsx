@@ -320,6 +320,7 @@ export function WorkoutLogger() {
 
   // Back and Finish stop the timer in the same handler, so the duration is queued here, not by an effect.
   const flushWorkoutAutosave = useCallback(async ({ fullSave = false } = {}) => {
+    // When an edit was queued, the first flush runs that full save, so Finish must not queue another.
     const fullSaveWasQueued = fullSaveQueuedRef.current;
     const flushed = await flushQueuedChanges();
     if (isWorkoutAutosavePending()) return flushed;
