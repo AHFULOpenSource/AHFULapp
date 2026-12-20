@@ -31,9 +31,8 @@ async function countFetches(response, action) {
   const originalFetch = globalThis.fetch;
   let fetches = 0;
   globalThis.fetch = async () => {
-    // Failing the request stops a fetch loop from hanging the test.
-    if (++fetches > 5) throw new Error('too many fetches');
-    return response;
+    // A request left open ends a fetch loop, so the count fails instead of the test hanging.
+    return ++fetches > 5 ? new Promise(() => {}) : response;
   };
   try {
     await action();
