@@ -332,7 +332,7 @@ export function WorkoutLogger() {
     if (isRunning && time > 0 && time % DURATION_AUTOSAVE_SECONDS === 0) queueDurationSave();
   }, [time, isRunning, queueDurationSave]);
 
-  // Layout cleanups run before the autosave hook's passive unmount flush, so leaving the page saves the duration.
+  // Layout cleanups run before the autosave hook's passive unmount flush, so leaving the logger in-app saves the duration.
   useLayoutEffect(() => () => queueDurationSave(), [queueDurationSave]);
 
   // ─── Action: Select and Open Workout (Transition to Screen 2) ────────────
