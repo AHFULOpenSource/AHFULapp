@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import "./WorkoutLogger.css";
 import { selectSelectedDateOrToday } from "../Calendar/CalendarSlicer";
@@ -320,9 +320,10 @@ export function WorkoutLogger() {
 
   // Back and Finish stop the timer in the same handler, so the duration is queued here, not by an effect.
   const flushWorkoutAutosave = useCallback(async ({ fullSave = false } = {}) => {
+    const fullSaveWasQueued = fullSaveQueuedRef.current;
     const flushed = await flushQueuedChanges();
     if (isWorkoutAutosavePending()) return flushed;
-    if (fullSave) queueAutosave();
+    if (fullSave && !fullSaveWasQueued) queueAutosave();
     else queueDurationSave();
     return isWorkoutAutosavePending() ? flushQueuedChanges() : flushed;
   }, [flushQueuedChanges, isWorkoutAutosavePending, queueAutosave, queueDurationSave]);
@@ -330,6 +331,9 @@ export function WorkoutLogger() {
   useEffect(() => {
     if (isRunning && time > 0 && time % DURATION_AUTOSAVE_SECONDS === 0) queueDurationSave();
   }, [time, isRunning, queueDurationSave]);
+
+  // Layout cleanups run before the autosave hook's passive unmount flush, so leaving the page saves the duration.
+  useLayoutEffect(() => () => queueDurationSave(), [queueDurationSave]);
 
   // ─── Action: Select and Open Workout (Transition to Screen 2) ────────────
   const handleSelectWorkout = useCallback(
