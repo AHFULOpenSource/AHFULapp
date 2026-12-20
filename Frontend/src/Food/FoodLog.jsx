@@ -648,10 +648,17 @@ export function FoodLog() {
                                     Edit
                                 </button>
                                 <button
+                                    type="button"
                                     className="food-btn-remove"
-                                    onClick={() => removeFood(food.id)}
+                                    onClick={() => {
+                                        if (window.confirm(`Delete "${food.name}"?`)) {
+                                            removeFood(food.id);
+                                        }
+                                    }}
+                                    title="Delete Food"
+                                    aria-label="Delete Food"
                                 >
-                                    X
+                                    🗑
                                 </button>
                             </div>
                         </div>))}

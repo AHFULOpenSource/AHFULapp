@@ -4,6 +4,7 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const foodLogJsx = read('../src/Food/FoodLog.jsx');
+const foodLogCss = read('../src/Food/FoodLog.css');
 const foodSliceJs = read('../src/Food/PullUserFoodSlice.js');
 const chartJsx = read('../src/Food/TodayFoodChart.jsx');
 const dashboardItemJsx = read('../src/Food/DashboardFoodTodoItem.jsx');
@@ -182,4 +183,32 @@ test('The API docs describe calories and servings as decimals in every food sche
   const types = [...swaggerPy.matchAll(/"(calories|servings)":\s*\{ "type": "(\w+)"/g)];
   assert.ok(types.length > 0);
   assert.deepStrictEqual(types.filter(([, , type]) => type !== 'number').map(([declaration]) => declaration), []);
+});
+
+const deleteButton = foodLogJsx.match(/<div className="food-item-actions">[\s\S]*?<\/div>/)[0]
+  .split('<button').find((button) => button.includes('food-btn-remove'));
+
+test('The food delete button asks first and deletes only when confirmed', async () => {
+  const onClick = deleteButton.match(/onClick=\{([\s\S]*?)\}\n\s+(?:[\w-]+=|>)/)[1];
+  for (const confirmed of [false, true]) {
+    const page = createPage();
+    const questions = [];
+    page.food = loggedFood;
+    page.window = { confirm: (question) => { questions.push(question); return confirmed; } };
+    await evaluate(onClick, page)();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepStrictEqual(questions, ['Delete "Oats"?']);
+    assert.deepStrictEqual(page.calls.remove, confirmed ? ['food-1'] : []);
+    assert.deepStrictEqual(page.calls.dispatched, confirmed ? ['food-1'] : []);
+  }
+});
+
+test('The food delete button is named and styled as a delete button', () => {
+  const rule = (selector) => foodLogCss.split(`\n${selector} {`)[1].split('}')[0];
+  assert.match(deleteButton, />\s*🗑\s*<\/button>/);
+  assert.match(deleteButton, /title="Delete Food"/);
+  assert.match(deleteButton, /aria-label="Delete Food"/);
+  assert.match(rule('.food-btn-remove'), /border: var\(--border-thin\);/);
+  assert.match(rule('.food-btn-remove:hover'), /background: var\(--accent-red\);/);
+  assert.match(rule('.food-item-actions'), /align-items: stretch;/);
 });

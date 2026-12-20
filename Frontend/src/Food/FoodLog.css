@@ -420,7 +420,7 @@
 
 .food-item-actions {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-xs);
 }
 
@@ -461,23 +461,20 @@
 }
 
 .food-btn-remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  font-size: 1rem;
+  background: transparent;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 0.9rem;
   cursor: pointer;
-  color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
 }
 
 .food-btn-remove:hover {
-  background-color: var(--color-surface);
-  color: var(--accent-red);
+  background: var(--accent-red);
+  color: var(--text-on-accent);
+  border-color: var(--accent-red);
 }
 
 .food-empty-message {
