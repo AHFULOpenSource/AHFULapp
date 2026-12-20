@@ -120,11 +120,11 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
     }, [personalExercises]);
 
     useEffect(() => {
-        if (selectedWorkout?.gymId) {
+        if (selectedWorkout?.gym_id) {
             const loadGymInfo = async () => {
                 setGymLoading(true);
                 try {
-                    const gym = await fetchGym(selectedWorkout.gymId);
+                    const gym = await fetchGym(selectedWorkout.gym_id);
                     setGymInfo(gym);
                 } catch (err) {
                     console.error("Failed to fetch gym info:", err);
@@ -255,7 +255,7 @@ export function CalendarButton({ trigger = undefined, setTrigger = undefined, to
                                 <p className="cal-detail-value">{selectedWorkout.title || "N/A"}</p>
                             </div>
 
-                            {selectedWorkout.gymId && (
+                            {selectedWorkout.gym_id && (
                                 <div className="cal-detail-section">
                                     <label className="cal-detail-label">Gym</label>
                                     {gymLoading ? (

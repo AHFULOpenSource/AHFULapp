@@ -334,7 +334,6 @@ export function HistoryPRsPage() {
                           {workout.endTime && (
                             <span> • End: {new Date(workout.endTime * 1000).toLocaleDateString()}</span>
                           )}
-                          {workout.gym_id && <span> • Workout Gym : {workout.gym_id}</span>}
                           <button
                           type="button"
                           className="hisprs-favorite-btn"

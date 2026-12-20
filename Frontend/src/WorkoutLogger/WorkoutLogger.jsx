@@ -660,7 +660,8 @@ export function WorkoutLogger() {
         }}
         selectedGymId={selectedGymId}
         onChangeGymId={(gymId) => {
-          setSelectedGymId(gymId);
+          // A blank selection falls back to the saved gym on save, so clearing it needs the no-gym id.
+          setSelectedGymId(gymId || "000000000000000000000000");
           queueAutosave();
         }}
         availableGyms={availableGyms}

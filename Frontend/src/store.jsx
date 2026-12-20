@@ -1,6 +1,7 @@
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import {
+  createMigrate,
   createTransform,
   persistStore,
   persistReducer,
@@ -61,7 +62,11 @@ const rootReducer = combineReducers({
   setting: persistReducer({ key: "settings", storage }, withSessionReset(settingsReducer)),
   pullExercise: persistReducer({ key: "pullExercise", storage }, withSessionReset(pullExerciseReducer)),
   pullTemplate: persistReducer({ key: "pullTemplate", storage }, withSessionReset(pullTemplateReducer)),
-  pullWorkout: persistReducer({ key: "pullWorkout", storage }, withSessionReset(pullWorkoutReducer)),
+  pullWorkout: persistReducer(
+    // Workouts cached before version 1 have no gym_id, and saving one would erase its gym.
+    { key: "pullWorkout", storage, version: 1, migrate: createMigrate({ 1: () => undefined }) },
+    withSessionReset(pullWorkoutReducer)
+  ),
   pullPersonalExercise: persistReducer(
     { key: "pullPersonalExercise", storage },
     withSessionReset(pullPersonalExerciseReducer)
