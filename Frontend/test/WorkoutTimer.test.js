@@ -108,7 +108,8 @@ function mountAutosaveSection(exports, overrides = {}) {
   const bindings = {
     useRef: hooks.useRef, useCallback: hooks.useCallback, useEffect: hooks.useEffect,
     useLayoutEffect: hooks.useLayoutEffect, useAutosave: clock.useAutosave,
-    workoutRef: { current: { _id: 'workout', title: 'Leg day', gym_id: 'home-gym', startTime: WORKOUT_START } },
+    // The opened workout's fields are stale: saves must send the current title, gym and time.
+    workoutRef: { current: { _id: 'workout', title: 'Old title', gym_id: 'old-gym', startTime: WORKOUT_START, endTime: WORKOUT_START + 5 } },
     workoutTitleRef: { current: 'Leg day' }, selectedGymIdRef: { current: 'home-gym' },
     exercisesInProgressTableRef: { current: [
       { _id: 'personal-a', id: 'personal-a', exercise_id: 'squat', setDetails: [{ weight: 100, reps: 5, completed: false }] },
@@ -127,7 +128,7 @@ function mountAutosaveSection(exports, overrides = {}) {
   const component = new Function(...Object.keys(bindings), 'time', 'isRunning',
     `${moduleConstants}\n${autosaveSection[1]}\nreturn { ${exports.join(', ')} };`);
   const mounted = {
-    state, clock, writes, api: null, exercisesRef: bindings.exercisesInProgressTableRef,
+    state, clock, writes, timeRef, api: null, exercisesRef: bindings.exercisesInProgressTableRef,
     render() {
       mounted.api = hooks.render(() => component(...Object.values(bindings), state.time, state.isRunning));
     },
@@ -549,6 +550,41 @@ test('Finish with a pending edit runs one full save carrying the completed sets'
   assert.deepStrictEqual(workout.writes.filter((write) => write.kind === 'exercise').map(({ id, payload }) => [id, payload.complete]),
     [['personal-a', true]], 'Finish must not repeat the full save');
   assert.strictEqual(workout.workoutPuts().at(-1).payload.endTime, WORKOUT_START + 75);
+});
+
+test('Leaving a workout saves nothing when its time is already saved', async () => {
+  const select = loggerJsx.match(/const handleSelectWorkout = useCallback\(\s*async \(workout\) => \{([\s\S]*?)\n {4}\},\n {4}\[cachedPersonalExercises, loadMissingExerciseNames\]/);
+  assert.ok(select, 'handleSelectWorkout must be extractable');
+  const workout = mountAutosaveSection([...ACTION_EXPORTS, 'persistedTimeRef']);
+  const open = new Function('setSelectedWorkout', 'setWorkoutTitle', 'setSelectedGymId', 'setTime', 'persistedTimeRef',
+    'setIsRunning', 'setSaveStatus', 'setPersonalExToRemove', 'cachedPersonalExercises', 'setExercisesInProgressTable',
+    'loadMissingExerciseNames', 'setActiveView', `return async (workout) => {${select[1]}}`)(
+    () => {}, () => {}, () => {},
+    (value) => { workout.state.time = value; workout.timeRef.current = value; },
+    workout.api.persistedTimeRef, (value) => { workout.state.isRunning = value; }, () => {}, () => {}, [], () => {}, () => {}, () => {},
+  );
+  const events = [];
+  const back = async () => {
+    workout.render();
+    await bindHandler('handleBackToLanding', workout, (event) => events.push(event))();
+  };
+  await open({ _id: 'workout', title: 'Leg day', gym_id: 'home-gym', startTime: WORKOUT_START, endTime: WORKOUT_START + 5 });
+  await back();
+  assert.deepStrictEqual(events, [null, 'landing']);
+  assert.deepStrictEqual(workout.workoutPuts(), [], 'opening and leaving a workout without running time must not save');
+  // After the pause has saved the time, Back has nothing more to save.
+  await open({ _id: 'workout', title: 'Leg day', gym_id: 'home-gym', startTime: WORKOUT_START, endTime: WORKOUT_START + 5 });
+  workout.state.isRunning = true;
+  workout.render();
+  await workout.runTimer(10);
+  await bindHandler('handleToggleTimer', workout, () => {})();
+  workout.render();
+  await workout.clock.advance(2000);
+  await back();
+  workout.unmount();
+  await settleMicrotasks();
+  assert.deepStrictEqual(workout.workoutPuts().map((put) => put.payload.endTime), [WORKOUT_START + 15],
+    'only the pause may save the time');
 });
 
 test('Leaving the logger while the timer runs saves the current duration', async () => {
