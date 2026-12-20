@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import * as reduxPersist from 'redux-persist';
-import pullWorkoutReducer, { pullWorkouts, selectWorkouts } from '../src/WorkoutLogger/PullWorkoutSlice.js';
+import * as workoutSlice from '../src/WorkoutLogger/PullWorkoutSlice.js';
 
 const readSource = (file) => fs.readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
 const loggerJsx = readSource('WorkoutLogger/WorkoutLogger.jsx');
@@ -11,6 +11,8 @@ const landingJsx = readSource('WorkoutLogger/WorkoutLandingView.jsx');
 const historyJsx = readSource('HistoryPRs/HistoryPRs.jsx');
 const calendarJsx = readSource('Calendar/CalendarButton.jsx');
 const storeJsx = readSource('store.jsx');
+
+const { default: pullWorkoutReducer, pullWorkouts, selectWorkouts } = workoutSlice;
 
 const NO_GYM = '0'.repeat(24);
 const GYM_A = 'a1'.repeat(12);
@@ -21,15 +23,69 @@ const serverWorkout = (id, gym) => ({ _id: id, user_id: 'user', title: id, start
 
 const flushPromises = () => new Promise((resolve) => setImmediate(resolve));
 
-async function fetchInto(store, workouts) {
+const okResponse = (workouts) => ({ status: 200, ok: true, json: async () => workouts });
+const errorResponse = (status) => ({ status, ok: false, statusText: 'Error', text: async () => '' });
+
+// Answers every request with the response and returns how many requests the action made.
+async function countFetches(response, action) {
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () => ({ status: 200, ok: true, json: async () => workouts });
+  let fetches = 0;
+  globalThis.fetch = async () => {
+    // Failing the request stops a fetch loop from hanging the test.
+    if (++fetches > 5) throw new Error('too many fetches');
+    return response;
+  };
   try {
-    await store.dispatch(pullWorkouts()).unwrap();
+    await action();
+    await flushPromises();
+    await flushPromises();
   } finally {
     globalThis.fetch = originalFetch;
   }
+  return fetches;
 }
+
+const fetchInto = (store, workouts) =>
+  countFetches(okResponse(workouts), () => store.dispatch(pullWorkouts()).unwrap());
+
+// Only the names a file really imports, so a missing import fails as it would in the app.
+function pickImported(source, modules) {
+  const names = [...source.matchAll(/import [^;]*?\{([^}]*)\}\s*from/g)]
+    .flatMap((match) => match[1].split(',').map((name) => name.trim()));
+  return Object.fromEntries(Object.entries(modules).filter(([name]) => names.includes(name)));
+}
+
+const run = (body, bindings) => new Function(...Object.keys(bindings), body)(...Object.values(bindings));
+
+// The Redux values a History render binds, read from its own declarations.
+function historyBindings(store) {
+  const hooks = pickImported(historyJsx, {
+    ...workoutSlice, useSelector: (selector) => selector(store.getState()), useDispatch: () => store.dispatch,
+  });
+  const declarations = [...historyJsx.matchAll(/\n  const (\w+) = (use(?:Selector|Dispatch)\([^;]*\));/g)];
+  return { ...hooks, ...Object.fromEntries(declarations.map(([, name, hook]) => [name, run(`return ${hook}`, hooks)])) };
+}
+
+// Re-renders on every store change and runs the fetch effect when its dependencies change, as React does.
+function mountHistory(store) {
+  const [, effect, deps] = historyJsx.match(
+    /useEffect\(\(\) => \{((?:(?!useEffect)[\s\S])*?dispatch\(pullWorkouts\(\)\);\s*\}\s*)\}, (\[[^\]]*\])\);/
+  ) ?? [null, '', '[]'];
+  let lastDeps;
+  const render = () => {
+    const bindings = historyBindings(store);
+    const nextDeps = run(`return ${deps}`, bindings);
+    if (lastDeps && nextDeps.every((dep, idx) => Object.is(dep, lastDeps[idx]))) return;
+    lastDeps = nextDeps;
+    run(effect, bindings);
+  };
+  render();
+  return store.subscribe(render);
+}
+
+const setUser = (id) => ({ type: 'setUser', id });
+const settingReducer = (state = { user_id: '' }, action) => (action.type === 'setUser' ? { user_id: action.id } : state);
+const createHistoryStore = () => configureStore({ reducer: { pullWorkout: pullWorkoutReducer, setting: settingReducer } });
 
 async function cacheWorkouts(workouts) {
   const store = configureStore({ reducer: { pullWorkout: pullWorkoutReducer } });
@@ -43,11 +99,13 @@ function openLogger(workout) {
   const changeGym = loggerJsx.match(/onChangeGymId=\{\(gymId\) => \{([\s\S]*?)\n {8}\}\}/)[1];
   const savedGym = loggerJsx.match(/gym_id: (selectedGymIdRef\.current[^\n]*),\n/)[1];
   const selectedGymIdRef = { current: GYM_OPEN_BEFORE };
+  let queuedSaves = 0;
   const setSelectedGymId = (gymId) => { selectedGymIdRef.current = gymId; };
   setSelectedGymId(new Function('workout', `return ${openedGym}`)(workout));
   return {
     selected: () => selectedGymIdRef.current,
-    pick: (gymId) => new Function('gymId', 'setSelectedGymId', 'queueAutosave', changeGym)(gymId, setSelectedGymId, () => {}),
+    pick: (gymId) => new Function('gymId', 'setSelectedGymId', 'queueAutosave', changeGym)(gymId, setSelectedGymId, () => { queuedSaves++; }),
+    queuedSaves: () => queuedSaves,
     save: () => new Function('selectedGymIdRef', 'activeWorkout', `return ${savedGym}`)(selectedGymIdRef, workout),
   };
 }
@@ -85,7 +143,9 @@ test('Changing the gym of an opened workout saves the new choice, including No G
   const logger = openLogger(workout);
   logger.pick(GYM_B);
   assert.strictEqual(logger.save(), GYM_B);
+  assert.strictEqual(logger.queuedSaves(), 1, 'changing the gym must queue a save');
   logger.pick('');
+  assert.strictEqual(logger.queuedSaves(), 2, 'clearing the gym must queue a save');
   assert.strictEqual(logger.save(), NO_GYM, 'clearing the gym must not fall back to the saved one');
 });
 
@@ -96,9 +156,12 @@ test('Workouts persisted without a gym are dropped, and persisted gyms survive a
     setItem: async (key, value) => { entries.set(key, value); },
     removeItem: async (key) => { entries.delete(key); },
   };
-  const config = new Function('storage', 'createMigrate', `return ${
-    storeJsx.match(/pullWorkout: persistReducer\([^{]*(\{[^\n]*\}),\s*withSessionReset\(pullWorkoutReducer\)/)[1]
-  }`)(storage, reduxPersist.createMigrate);
+  let config;
+  assert.doesNotThrow(() => {
+    config = run(`return ${
+      storeJsx.match(/pullWorkout: persistReducer\([^{]*(\{[\s\S]*?\}),\s*withSessionReset\(pullWorkoutReducer\)/)[1]
+    }`, { storage, ...pickImported(storeJsx, reduxPersist) });
+  });
   const loadPage = async () => {
     const store = configureStore({
       reducer: combineReducers({ pullWorkout: reduxPersist.persistReducer(config, pullWorkoutReducer) }),
@@ -119,9 +182,23 @@ test('Workouts persisted without a gym are dropped, and persisted gyms survive a
   assert.deepStrictEqual(selectWorkouts(upgraded.store.getState()), []);
   assert.strictEqual(upgraded.store.getState().pullWorkout.hasFetched, false);
 
-  await fetchInto(upgraded.store, [serverWorkout('first', { gym_id: GYM_A })]);
+  // The emptied cache must not count as fetched after a reload, or pages would show no workouts for good.
+  await countFetches(errorResponse(500), () => upgraded.store.dispatch(pullWorkouts()));
   await upgraded.persistor.flush();
   upgraded.persistor.pause();
+  const retried = await loadPage();
+  assert.strictEqual(retried.store.getState().pullWorkout.hasFetched, false, 'a failed fetch must be retried after a reload');
+
+  // A page closed during a fetch must not reload as still fetching.
+  retried.store.dispatch(pullWorkouts.pending('request'));
+  await retried.persistor.flush();
+  retried.persistor.pause();
+  const interrupted = await loadPage();
+  assert.strictEqual(interrupted.store.getState().pullWorkout.loading, false);
+
+  await fetchInto(interrupted.store, [serverWorkout('first', { gym_id: GYM_A })]);
+  await interrupted.persistor.flush();
+  interrupted.persistor.pause();
   const reloaded = await loadPage();
   reloaded.persistor.pause();
   const [workout] = selectWorkouts(reloaded.store.getState());
@@ -130,24 +207,85 @@ test('Workouts persisted without a gym are dropped, and persisted gyms survive a
 });
 
 for (const [page, source] of [['History', historyJsx], ['Calendar', calendarJsx]]) {
+  const effect = source.match(/useEffect\(\(\) => \{((?:(?!useEffect)[\s\S])*?fetchGym\([\s\S]*?)\n\s*\}, \[selectedWorkout\]\);/)[1];
+  // Each request stays open until its answer is given, so a test decides the order of the answers.
+  const createDetails = () => {
+    const state = { gymInfo: null, gymLoading: false };
+    const requests = new Map();
+    let cleanup;
+    return {
+      state,
+      answer: async (gymId) => { requests.get(gymId).resolve(gyms.find((g) => g._id === gymId)); await flushPromises(); },
+      fail: async (gymId) => { requests.get(gymId).reject(new Error('offline')); await flushPromises(); },
+      open: (selectedWorkout) => {
+        cleanup?.();
+        cleanup = run(effect, {
+          selectedWorkout,
+          fetchGym: (gymId) => new Promise((resolve, reject) => { requests.set(gymId, { resolve, reject }); }),
+          setGymInfo: (value) => { state.gymInfo = value; },
+          setGymLoading: (value) => { state.gymLoading = value; },
+          console: { error: () => {} },
+        });
+      },
+    };
+  };
+
   test(`${page} workout details show the gym of a cached workout only when it has one`, async () => {
-    const effect = source.match(/useEffect\(\(\) => \{(\s*if \(selectedWorkout\?\.gym[\s\S]*?)\n\s*\}, \[selectedWorkout\]\);/)[1];
     const isShown = source.match(/\{(selectedWorkout\.gym\w+) && \(/)[1];
     const [withGym, withoutGym] = await cacheWorkouts([
       serverWorkout('first', { gym_id: GYM_A }),
       serverWorkout('second', { gym_id: NO_GYM }),
     ]);
-    for (const [workout, gym] of [[withGym, GYM_A], [withoutGym, undefined]]) {
-      let gymInfo = null;
-      new Function('selectedWorkout', 'fetchGym', 'setGymInfo', 'setGymLoading', effect)(
-        workout, async (gymId) => gyms.find((g) => g._id === gymId), (value) => { gymInfo = value; }, () => {}
-      );
-      await flushPromises();
-      assert.strictEqual(gymInfo?._id, gym);
-      assert.strictEqual(Boolean(new Function('selectedWorkout', `return ${isShown}`)(workout)), Boolean(gym));
-    }
+    const details = createDetails();
+    details.open(withGym);
+    assert.strictEqual(details.state.gymLoading, true);
+    await details.answer(GYM_A);
+    assert.deepStrictEqual(details.state, { gymInfo: gyms[1], gymLoading: false });
+    assert.ok(run(`return ${isShown}`, { selectedWorkout: withGym }));
+    details.open(withoutGym);
+    assert.strictEqual(details.state.gymInfo, null);
+    assert.ok(!run(`return ${isShown}`, { selectedWorkout: withoutGym }));
   });
 }
+
+test('History fetches workouts once when the cache has not been fetched', async () => {
+  for (const [response, count] of [[okResponse([serverWorkout('first', { gym_id: GYM_A })]), 1], [errorResponse(404), 0], [errorResponse(500), 0]]) {
+    const store = createHistoryStore();
+    assert.strictEqual(await countFetches(response, () => mountHistory(store)), 0, 'a signed-out page must not fetch');
+    // The user id can arrive after the page mounts.
+    let showsLoading;
+    const fetches = await countFetches(response, () => {
+      store.dispatch(setUser('user'));
+      showsLoading = historyBindings(store).loading;
+    });
+    assert.strictEqual(fetches, 1, 'the page must fetch once, without a loop');
+    assert.strictEqual(showsLoading, true, 'the page must show that it is loading');
+    assert.strictEqual(selectWorkouts(store.getState()).length, count);
+    assert.strictEqual(await countFetches(response, () => mountHistory(store)), 0, 'a fetched cache must be reused');
+  }
+
+  const busy = createHistoryStore();
+  busy.dispatch(setUser('user'));
+  busy.dispatch(pullWorkouts.pending('request'));
+  assert.strictEqual(await countFetches(okResponse([]), () => mountHistory(busy)), 0, 'a running fetch must not be repeated');
+});
+
+test('History refreshes the workouts on request and after a delete', async () => {
+  const store = createHistoryStore();
+  const refresh = historyJsx.match(/onClick=\{\(\) => (dispatch\([^}]*)\}/)[1];
+  assert.strictEqual(await countFetches(okResponse([]), () => {
+    assert.doesNotThrow(() => run(refresh, historyBindings(store)));
+  }), 1);
+
+  const deleteBody = historyJsx.match(/const handleDeleteWorkout = async \(\) => \{([\s\S]*?)\n  \};/)[1];
+  const alerts = [];
+  const fetches = await countFetches(okResponse([]), () => run(`return (async () => {${deleteBody}})()`, {
+    ...historyBindings(store), selectedWorkout: { _id: 'first' }, setSelectedWorkout: () => {},
+    deleteWorkout: async () => ({ ok: true }), window: { alert: (message) => alerts.push(message) },
+  }));
+  assert.deepStrictEqual(alerts, [], 'a successful delete must not report a failure');
+  assert.strictEqual(fetches, 1);
+});
 
 test('History rows do not print a raw gym id', () => {
   assert.ok(!historyJsx.includes('{workout.gym_id}'));
