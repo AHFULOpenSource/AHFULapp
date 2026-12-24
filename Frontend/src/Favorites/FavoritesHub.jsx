@@ -287,7 +287,7 @@ export function FavoritesHub() {
                     <div className="fav-info">
                       <h3>{food.name}</h3>
                       <p className="fav-food-meta">
-                        {(food.calories)} cal/serving × {food.servings} servings = {(food.calories) * food.servings} cal
+                        {(food.calories)} cal/serving × {food.servings} servings = {Math.round(food.calories * food.servings)} cal
                       </p>
                       <span className="fav-food-type">{food.type}</span>
                     </div>
