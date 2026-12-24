@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import "./ExploreWorkouts.css";
 import { CalendarButton } from "../Calendar/CalendarButton.jsx";
 import { fetchGym } from "../Gyms/QueryFunctions-Gym.js";
@@ -9,7 +9,12 @@ import {
   toggleWorkoutFavorite
 } from "../QueryFunctions.js";
 import { GetFirebaseUser } from "../Auth/GetFirebaseUser.js";
-import { selectWorkouts } from "../WorkoutLogger/PullWorkoutSlice.js";
+import {
+  pullWorkouts,
+  selectWorkouts,
+  selectWorkoutsHasFetched,
+  selectWorkoutsLoading,
+} from "../WorkoutLogger/PullWorkoutSlice.js";
 import { API_BASE_URL } from "../ApiConfig.js";
 
 /**
@@ -26,8 +31,8 @@ import { API_BASE_URL } from "../ApiConfig.js";
  */
 export function HistoryPRsPage() {
   // ─── State ────────────────────────────────────────────────────────────────────
+  const dispatch = useDispatch();
   const { user, loading: authLoading } = GetFirebaseUser();
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [selectedWorkout, setSelectedWorkout] = useState(null);
   const [personalExercises, setPersonalExercises] = useState([]);
@@ -47,6 +52,15 @@ export function HistoryPRsPage() {
 
   const userId = useSelector((state) => state.setting.user_id);
   const workouts = useSelector(selectWorkouts);
+  const loading = useSelector(selectWorkoutsLoading);
+  const hasFetched = useSelector(selectWorkoutsHasFetched);
+
+  // Fetch workouts once per session when Redux hasn't attempted a fetch yet
+  useEffect(() => {
+    if (userId && !hasFetched && !loading) {
+      dispatch(pullWorkouts());
+    }
+  }, [dispatch, userId, hasFetched, loading]);
 
   const getUserEmail = () => {
     if (user?.email) return user.email;
@@ -162,23 +176,27 @@ export function HistoryPRsPage() {
 
   // ─── Fetch Gym Info when Workout is Selected ───────────────────────────────────
   useEffect(() => {
+    let isActive = true;
     if (selectedWorkout?.gym_id) {
       const loadGymInfo = async () => {
         setGymLoading(true);
         try {
           const gym = await fetchGym(selectedWorkout.gym_id);
-          setGymInfo(gym);
+          if (isActive) setGymInfo(gym);
         } catch (err) {
           console.error("Failed to fetch gym info:", err);
-          setGymInfo(null);
+          if (isActive) setGymInfo(null);
         } finally {
-          setGymLoading(false);
+          if (isActive) setGymLoading(false);
         }
       };
       loadGymInfo();
     } else {
       setGymInfo(null);
     }
+    return () => {
+      isActive = false;
+    };
   }, [selectedWorkout]);
 
   // ─── Helper Functions ─────────────────────────────────────────────────────────
@@ -326,7 +344,7 @@ export function HistoryPRsPage() {
                         <div className="hisprs-workout-name">
                           {workout.title || "Untitled Workout"}
                         </div>
-                        {/* Workout Metadata (start/end times, gym) */}
+                        {/* Workout Metadata (start/end times) */}
                         <div className="hisprs-workout-meta">
                           {workout.startTime && (
                             <span>Start: {new Date(workout.startTime * 1000).toLocaleDateString()}</span>
@@ -334,7 +352,6 @@ export function HistoryPRsPage() {
                           {workout.endTime && (
                             <span> • End: {new Date(workout.endTime * 1000).toLocaleDateString()}</span>
                           )}
-                          {workout.gym_id && <span> • Workout Gym : {workout.gym_id}</span>}
                           <button
                           type="button"
                           className="hisprs-favorite-btn"
