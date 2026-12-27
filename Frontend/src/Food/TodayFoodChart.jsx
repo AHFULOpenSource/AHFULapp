@@ -99,7 +99,7 @@ export function TodayFoodChart() {
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip formatter={(value) => `${value} cal`} />
+          <Tooltip formatter={(value) => `${Math.round(value)} cal`} />
         </PieChart>
       </ResponsiveContainer>
       <div className="food-chart-legend">
@@ -110,12 +110,12 @@ export function TodayFoodChart() {
               aria-hidden="true"
             />
             <span className="food-chart-legend-text">
-              {item.name}: {item.percent}% ({item.calories} cal)
+              {item.name}: {item.percent}% ({Math.round(item.calories)} cal)
             </span>
           </div>
         ))}
       </div>
-      <p className="food-chart-total">{totalCalories} cal total</p>
+      <p className="food-chart-total">{Math.round(totalCalories)} cal total</p>
     </div>
   );
 }

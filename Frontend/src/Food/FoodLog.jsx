@@ -108,7 +108,7 @@ export function FoodLog() {
     const selectUSDAFood = (food) => {
         setFoodName(food.name || "");
         if (food.calories != null) {
-            setCalories(Math.round(food.calories).toString());
+            setCalories(String(food.calories));
         } else {
             setCalories("");
         }
@@ -168,12 +168,12 @@ export function FoodLog() {
             return;
         }
 
-        if (!calories.trim() || parseInt(calories) <= 0) {
+        if (!calories.trim() || parseFloat(calories) <= 0) {
             setErrors("Please enter a valid calorie amount");
             return;
         }
 
-        if (parseInt(servings) <= 0) {
+        if (parseFloat(servings) <= 0) {
             setErrors("Please enter a valid number of servings");
             return;
         }
@@ -201,8 +201,8 @@ export function FoodLog() {
         try {
             const payload = {
                 name: foodName,
-                calories: parseInt(calories),
-                servings: parseInt(servings),
+                calories: parseFloat(calories),
+                servings: parseFloat(servings),
                 type: mealType,
                 carbs: macroCarbs !== "" ? parseFloat(macroCarbs) : null,
                 fat: macroFat !== "" ? parseFloat(macroFat) : null,
@@ -289,8 +289,8 @@ export function FoodLog() {
     const saveEdit = async () => {
         const payload = {
             name: foodName,
-            calories: parseInt(calories),
-            servings: parseInt(servings),
+            calories: parseFloat(calories),
+            servings: parseFloat(servings),
             type: mealType,
             carbs: macroCarbs !== "" ? parseFloat(macroCarbs) : null,
             fat: macroFat !== "" ? parseFloat(macroFat) : null,
@@ -420,6 +420,7 @@ export function FoodLog() {
                             <input
                                 id="calories"
                                 type="number"
+                                step="any"
                                 placeholder="e.g., 95"
                                 value={calories}
                                 onChange={(e) => setCalories(e.target.value)}
@@ -432,7 +433,8 @@ export function FoodLog() {
                                 id="servings"
                                 type="number"
                                 placeholder="1"
-                                min="1"
+                                min="0"
+                                step="any"
                                 value={servings}
                                 onChange={(e) => setServings(e.target.value)}
                                 className="ahful-input"
@@ -448,7 +450,7 @@ export function FoodLog() {
                                         id="macroCarbs"
                                         type="number"
                                         min="0"
-                                        step="0.1"
+                                        step="any"
                                         placeholder="0"
                                         value={macroCarbs}
                                         onChange={(e) => setMacroCarbs(e.target.value)}
@@ -461,7 +463,7 @@ export function FoodLog() {
                                         id="macroFat"
                                         type="number"
                                         min="0"
-                                        step="0.1"
+                                        step="any"
                                         placeholder="0"
                                         value={macroFat}
                                         onChange={(e) => setMacroFat(e.target.value)}
@@ -474,7 +476,7 @@ export function FoodLog() {
                                         id="macroProtein"
                                         type="number"
                                         min="0"
-                                        step="0.1"
+                                        step="any"
                                         placeholder="0"
                                         value={macroProtein}
                                         onChange={(e) => setMacroProtein(e.target.value)}
@@ -557,7 +559,7 @@ export function FoodLog() {
                       <div className="food-total-display">
                         <span className="food-total-label">Total Calories:</span>
                         <span className="food-total-value">
-                            {periodTotalCalories}
+                            {Math.round(periodTotalCalories)}
                         </span>
                       </div>
                     </div>
@@ -628,7 +630,7 @@ export function FoodLog() {
                                         )}
                                     </div>
                             <div className="food-info">
-                                <span className="food-calories-badge">{food.totalCalories} cal</span>
+                                <span className="food-calories-badge">{Math.round(food.totalCalories)} cal</span>
                                 <span className="food-time-badge">{food.timestamp}</span>
                             </div>
                             <div className="food-item-actions">
@@ -646,10 +648,17 @@ export function FoodLog() {
                                     Edit
                                 </button>
                                 <button
+                                    type="button"
                                     className="food-btn-remove"
-                                    onClick={() => removeFood(food.id)}
+                                    onClick={() => {
+                                        if (window.confirm(`Delete "${food.name}"?`)) {
+                                            removeFood(food.id);
+                                        }
+                                    }}
+                                    title="Delete Food"
+                                    aria-label="Delete Food"
                                 >
-                                    X
+                                    🗑
                                 </button>
                             </div>
                         </div>))}
