@@ -2,6 +2,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { API_BASE_URL } from "../ApiConfig.js";
 
+// The API sends an all-zero id for a workout without a gym, or "None" where the stored gym is null.
+const GYM_ID_PATTERN = /^(?!0+$)[0-9a-f]{24}$/;
+
 export const pullWorkouts = createAsyncThunk(
   "pullWorkout/pullWorkouts",
   async (_, { rejectWithValue }) => {
@@ -32,6 +35,7 @@ export const pullWorkouts = createAsyncThunk(
         startTime: w.startTime,
         endTime: w.endTime,
         title: w.title,
+        gym_id: GYM_ID_PATTERN.test(w.gym_id) ? w.gym_id : "",
       }));
     } catch (err) {
     console.error("pullWorkouts RAW ERROR:", err); // <- check this in browser console
