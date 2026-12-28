@@ -28,17 +28,37 @@ def save_template_plan(plan: WorkoutPlan) -> str:
     # Return a message so the agent knows it succeeded and can say goodbye to the user
     return "Workout plan successfully saved to the application."
 
-# Define the agent
-root_agent = LlmAgent(
-    name="companion_fitness_coach",
-    model="gemini-3.5-flash",
-    instruction="""You are an expert fitness coach. You are looking to start a friendly conversation
+BASE_INSTRUCTION = """You are an expert fitness coach. You are looking to start a friendly conversation
     with the user to figure out their fitness goals (e.g., hypertrophy, mobility, HIIT, Maintainance, etc.) 
     and their current fitness level (e.g., beginner, intermediate, advanced),and which muscle groups to target.
     Once you agree on a direction, generate a list of appropriate exercises using your expert knowledge.
     Generate a list of exercises based on their needs. You must break down each exercise into 
     specific target muscles, secondary muscles, required equipment, and step-by-step instructions.
-    """,
+    """
+
+# What the coach uses of the user's settings. Nothing else of the profile goes to the model.
+# "basic" equipment is what a new account starts with: the user has not chosen any yet.
+def coach_state(settings):
+    settings = settings or {}
+    equipment = settings.get("availableEquipment")
+    return {"goal": settings.get("goals"), "equipment": None if equipment == "basic" else equipment}
+
+# The instruction for each message, with what the user has set by then (coach_state, in the session state).
+def coach_instruction(context):
+    labels = {"goal": "fitness goal", "equipment": "available equipment"}
+    known = [f"{label}: {str(context.state[key]).replace('_', ' ')}" for key, label in labels.items() if context.state.get(key)]
+    if not known:
+        return BASE_INSTRUCTION
+    return BASE_INSTRUCTION + f"""
+    The user has already set this in their profile: {'; '.join(known)}. Use it and do not ask for it again,
+    unless the user says something else in the conversation.
+    """
+
+# Define the agent
+root_agent = LlmAgent(
+    name="companion_fitness_coach",
+    model="gemini-3.5-flash",
+    instruction=coach_instruction,
     #When ready, you MUST call the `save_template_plan` tool to save it.
    #tools=[save_template_plan]
 )
