@@ -6,6 +6,7 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 from Auth.verification import login_required_user, login_required_dev, login_required_admin, login_required_gym_owner
+from Services.UserSettingsDriver import UserSettingsDriver
 
 chatRouteBlueprint = Blueprint("chat", __name__,  url_prefix="/AHFULchats")
 
@@ -45,12 +46,17 @@ async def chat():
     # 3. Retrieve the correct session for the current request
     user_adk_session = active_adk_sessions[actual_user_id]
 
+    # Read for each message, so that a setting changed during the chat counts at once.
+    # Without settings the coach asks the user, as before.
+    settings, _ = UserSettingsDriver.get_user_settings(actual_user_id)
+
     content = types.Content(parts=[types.Part(text=user_message)])
     response_text = ""
     async for event in runner.run_async(
         user_id=user_adk_session.user_id,
         session_id=user_adk_session.id,
         new_message=content,
+        state_delta=character.coach_state(settings),
     ):
         if event.content and event.content.parts and event.content.parts[0].text:
             response_text += event.content.parts[0].text
